@@ -405,16 +405,16 @@ export default async function handler(req, res) {
                             }
                         }
 
-                        // Límite estricto para Medalla 1ra Edición: 7 unidades totales (6 vendidas + 1 restante)
-                        const MAX_M1 = 7;
-                        const dispM1 = Math.max(0, MAX_M1 - totalM1);
+                        // Límite estricto para Medalla 1ra Edición: 6 vendidas. Cerrada permanentemente (SOLD OUT)
+                        const MAX_M1 = 6;
+                        const dispM1 = 0;
 
                         return res.status(200).json({
                             m1: {
                                 totalVendidas: totalM1,
                                 maxStock: MAX_M1,
-                                stockDisponible: dispM1,
-                                agotado: dispM1 <= 0
+                                stockDisponible: 0,
+                                agotado: true
                             },
                             m2: {
                                 totalVendidas: totalM2,
@@ -427,7 +427,7 @@ export default async function handler(req, res) {
                 console.error("Error verificando stock tienda:", e);
             }
             return res.status(200).json({
-                m1: { totalVendidas: 6, maxStock: 7, stockDisponible: 1, agotado: false },
+                m1: { totalVendidas: 6, maxStock: 6, stockDisponible: 0, agotado: true },
                 m2: { totalVendidas: 6, agotado: true }
             });
         }

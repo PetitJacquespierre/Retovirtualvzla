@@ -462,54 +462,39 @@
                     </div>
                 </div>
 
-                <!-- Producto 1: Medalla 1ra Edición (Habilitada para 1 sola compra / Última Unidad) -->
-                <div data-categoria="medallas" class="producto-card bg-[#0d182e] border border-[#00D2FF]/40 hover:border-[#00D2FF] rounded-2xl overflow-hidden flex flex-col justify-between transition-all shadow-lg group medal-card-hover">
+                <!-- Producto 1: Medalla 1ra Edición (Sold Out / Agotado) -->
+                <div data-categoria="medallas" class="producto-card bg-[#0d182e] border border-white/10 hover:border-red-500/40 rounded-2xl overflow-hidden flex flex-col justify-between transition-all shadow-lg group medal-card-hover opacity-90">
                     <div class="relative aspect-square w-full bg-slate-950 overflow-hidden">
                         <span class="absolute top-2.5 left-2.5 bg-blue-600/90 backdrop-blur-sm text-white text-[8px] sm:text-[9px] font-black uppercase px-2.5 py-1 rounded-md shadow z-10">
                             1ra Edición
                         </span>
-                        <span id="badge-stock-m1" class="absolute top-2.5 right-2.5 bg-emerald-500 text-slate-950 text-[8px] sm:text-[9px] font-black uppercase px-2 py-0.5 rounded-md shadow z-10 flex items-center gap-1 animate-pulse">
-                            <i class="fa-solid fa-fire text-amber-900"></i> ¡ÚLTIMA UNIDAD!
+                        <span id="badge-stock-m1" class="absolute top-2.5 right-2.5 bg-red-600 text-white text-[8px] sm:text-[9px] font-black uppercase px-2 py-0.5 rounded-md shadow z-10 flex items-center gap-1">
+                            <i class="fa-solid fa-lock text-white"></i> AGOTADO
                         </span>
-                        <img src="img/medalla1.jpg" alt="Medalla 1ra Edición" width="400" height="400" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        <img src="img/medalla1.jpg" alt="Medalla 1ra Edición" width="400" height="400" loading="lazy" class="w-full h-full object-cover object-center grayscale contrast-125 group-hover:scale-105 transition-transform duration-500">
                     </div>
 
                     <div class="p-3 sm:p-4 flex flex-col justify-between flex-grow">
                         <div>
                             <div class="flex items-center justify-between gap-1 mb-1">
-                                <span class="text-[9px] sm:text-[10px] text-[#00D2FF] font-bold uppercase tracking-wider">Marzo 2026</span>
+                                <span class="text-[9px] sm:text-[10px] text-slate-400 font-bold uppercase tracking-wider">Marzo 2026</span>
                                 <span class="text-[9px] text-amber-400 font-bold flex items-center gap-0.5"><i class="fa-solid fa-star text-[8px]"></i> 5.0</span>
                             </div>
                             <h3 class="text-xs sm:text-sm font-bold text-white leading-snug line-clamp-2">
                                 Medalla Finisher 5K (Montaña)
                             </h3>
-                            <p class="text-[10px] text-amber-300 font-bold mt-1 flex items-center gap-1">
-                                <i class="fa-solid fa-triangle-exclamation"></i> 1 disponible · Máximo 1 por atleta
+                            <p class="text-[10px] text-red-400 font-bold mt-1 flex items-center gap-1">
+                                <i class="fa-solid fa-circle-xmark"></i> Edición finalizada · Sin unidades disponibles
                             </p>
                             <div class="mt-2 flex items-baseline gap-1">
-                                <span class="text-lg sm:text-2xl font-black text-white font-mono">$5</span>
-                                <span class="text-[9px] sm:text-[10px] text-slate-400 font-bold">USD</span>
+                                <span class="text-lg sm:text-2xl font-black text-slate-400 font-mono">$5</span>
+                                <span class="text-[9px] sm:text-[10px] text-slate-500 font-bold">USD</span>
                             </div>
-                        </div>
-
-                        <!-- Contenedor de Compra Activa (1 Unidad Máximo) -->
-                        <div id="contenedor-compra-m1" class="mt-3 pt-2.5 border-t border-white/10 space-y-2">
-                            <div class="flex items-center justify-between gap-1.5 bg-slate-950/90 border border-white/15 rounded-xl p-1">
-                                <button type="button" onclick="cambiarCantidad('m1', -1)" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 active:bg-white/30 text-white text-xs flex items-center justify-center font-black transition-colors">
-                                    -
-                                </button>
-                                <span id="cant-m1" class="text-center text-xs font-black text-[#00D2FF] font-mono">0</span>
-                                <button type="button" onclick="cambiarCantidad('m1', 1)" class="w-8 h-8 rounded-lg bg-[#00D2FF] hover:bg-[#00b8e6] active:scale-95 text-[#001E50] text-xs flex items-center justify-center font-black transition-all" title="Añadir al carrito">
-                                    +
-                                </button>
-                            </div>
-                            <button type="button" onclick="agregarYAbrirCarrito('m1')" class="w-full bg-[#00D2FF]/20 hover:bg-[#00D2FF]/30 border border-[#00D2FF]/40 text-[#00D2FF] text-[10px] sm:text-xs font-black uppercase tracking-wider py-2 px-2 rounded-xl flex items-center justify-center gap-1.5 transition-all">
-                                <i class="fa-solid fa-cart-plus"></i> Añadir al Carrito ($5 USD)
-                            </button>
                         </div>
 
                         <!-- Contenedor Sold Out / Agotado (Triple Candado) -->
-                        <div id="contenedor-agotado-m1" class="mt-3 pt-2.5 border-t border-white/10 hidden">
+                        <div id="contenedor-compra-m1" class="mt-3 pt-2.5 border-t border-white/10 hidden"></div>
+                        <div id="contenedor-agotado-m1" class="mt-3 pt-2.5 border-t border-white/10">
                             <button type="button" disabled class="w-full bg-red-950/60 border border-red-500/40 text-red-300 text-[10px] sm:text-xs font-black uppercase tracking-wider py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 opacity-80 cursor-not-allowed">
                                 <i class="fa-solid fa-lock"></i> AGOTADO / SOLD OUT
                             </button>
@@ -908,7 +893,7 @@
 
         // ========== LÓGICA DE TIENDA, FILTROS Y CARRITO DESPLEGABLE ==========
         let cantidades = { m1: 0, m2: 0, medallero: 0 };
-        let stockM1 = 1; // Stock disponible para Medalla 1ra Edición (inicializado en 1, validado en tiempo real)
+        let stockM1 = 0; // Medalla 1ra Edición cerrada permanentemente (SOLD OUT)
         const PRECIO_MEDALLA = 5;
         const PRECIO_MEDALLERO = 7;
         const PRECIO_FRANELILLA_10K = 10;

@@ -1849,14 +1849,63 @@ function generarDorsalAleatorio() {
     <section id="ediciones" class="py-24 bg-slate-50 reveal">
   <div class="max-w-7xl mx-auto px-4 md:px-12">
 
-    <!-- Encabezado -->
-    <div class="text-center mb-16">
-      <span class="text-[#00D2FF] font-bold text-xs uppercase tracking-[0.4em]">Temporada 2026</span>
-      <h2 class="text-[#001E50] text-5xl font-black uppercase mt-2 mb-2 tracking-tighter">Ruta a la Gloria</h2>
-      <p class="text-slate-400 font-bold text-sm uppercase tracking-[0.3em]">Circuito Virtual 5K · 4 Ediciones · 1 Rompecabezas Nacional</p>
+    <!-- ===== PROTAGONISTA PRINCIPAL: EDICIÓN ESPECIAL 10K (CUPOS ACTIVOS) ===== -->
+    <div class="mb-20 bg-gradient-to-r from-[#00102A] via-[#001E50] to-[#000d24] rounded-[2.5rem] p-8 md:p-12 border-2 border-[#00D2FF]/60 shadow-[0_20px_50px_rgba(0,30,80,0.6)] relative overflow-hidden" style="border-top: 1px solid rgba(255,255,255,0.3);">
+      <div class="absolute -right-20 -top-20 w-96 h-96 bg-[#00D2FF]/15 rounded-full blur-[100px] pointer-events-none"></div>
+      <div class="absolute -left-20 -bottom-20 w-80 h-80 bg-blue-600/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+      <div class="flex flex-col lg:flex-row items-center gap-8 lg:gap-12 justify-between relative z-10">
+        <!-- Imagen y Badge -->
+        <div class="flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left w-full lg:w-auto">
+          <div class="w-36 h-36 md:w-44 md:h-44 rounded-2xl overflow-hidden border-2 border-[#00D2FF]/70 shadow-[0_0_30px_rgba(0,210,255,0.3)] shrink-0 group relative bg-black/40">
+            <img src="img/medalla_real_10k.jpg" alt="Medalla 10K Real en Mano" width="300" height="300" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+            <span class="absolute top-2 left-2 bg-[#001E50]/95 text-[#00D2FF] text-[8px] font-black uppercase px-2 py-0.5 rounded-full border border-[#00D2FF]/50 shadow">
+              <i class="fa-solid fa-certificate mr-1"></i> Oficial
+            </span>
+          </div>
+
+          <div>
+            <div class="inline-flex items-center gap-2 bg-[#00D2FF]/20 border border-[#00D2FF]/50 px-4 py-1.5 rounded-full text-[10px] md:text-xs font-black uppercase tracking-[0.2em] text-[#00D2FF] mb-3 shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+              <i class="fa-solid fa-fire text-amber-400"></i> Temporada 2026 · Edición Especial 10K
+            </div>
+            <h3 class="text-white text-3xl md:text-4xl lg:text-5xl font-black uppercase tracking-tighter leading-none mb-3">
+              ¿Listo para el <span class="text-[#00D2FF] italic">Gran Desafío?</span>
+            </h3>
+            <p class="text-white/80 text-xs md:text-sm max-w-2xl leading-relaxed mb-4" style="text-align: justify; text-justify: inter-word;">
+              El circuito 5K ha concluido con éxito rotundo. Ahora el reto escala a los <strong class="text-white font-bold">10 Kilómetros</strong>: medalla física de metal macizo 3D de alta gama ya producida, opciones con indumentaria técnica oficial y despacho nacional por MRW / ZOOM con cobro a destino a partir del <strong class="text-[#00D2FF] font-bold">11 de Diciembre de 2026</strong>.
+            </p>
+            <div class="flex flex-wrap items-center gap-4 text-[11px] font-mono font-bold text-slate-300">
+              <span class="flex items-center gap-1.5 bg-white/5 border border-white/10 px-3 py-1 rounded-lg">
+                <i class="fa-solid fa-calendar-days text-[#00D2FF]"></i> Apertura: 11 Dic 2026
+              </span>
+              <span class="flex items-center gap-1.5 bg-white/5 border border-white/10 px-3 py-1 rounded-lg">
+                <i class="fa-solid fa-stopwatch text-amber-400"></i> Ventana: 2 semanas (2 fines de semana)
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botón de Acción -->
+        <div class="shrink-0 flex flex-col sm:flex-row lg:flex-col items-center gap-3 w-full lg:w-auto">
+          <a href="inscripcion.html?modo=10K" class="w-full sm:w-auto text-center bg-[#00D2FF] hover:bg-white text-[#001E50] px-8 py-4 rounded-full font-black text-xs uppercase tracking-wider hover:scale-105 transition-all shadow-[0_0_30px_rgba(0,210,255,0.5)] whitespace-nowrap">
+            <i class="fa-solid fa-flag-checkered mr-2 text-xs"></i> Inscribirme en 10K &rarr;
+          </a>
+          <a href="inscripcion.html?modo=ABONO" class="w-full sm:w-auto text-center border border-white/30 hover:border-[#00D2FF] text-white/90 hover:text-white px-6 py-2.5 rounded-full font-bold text-[11px] uppercase tracking-wider hover:bg-white/5 transition-all whitespace-nowrap">
+            <i class="fa-solid fa-receipt mr-1.5 text-[#00D2FF]"></i> Ya me inscribí / Abonar
+          </a>
+        </div>
+      </div>
     </div>
 
-    <!-- Grid de ediciones -->
+    <!-- ===== HISTORIAL Y PRUEBA SOCIAL: CIRCUITO VIRTUAL 5K (CULMINADO) ===== -->
+    <div class="text-center mb-12">
+      <span class="text-slate-400 font-bold text-xs uppercase tracking-[0.35em] block mb-2">Colección Histórica</span>
+      <h2 class="text-[#001E50] text-3xl md:text-4xl font-black uppercase tracking-tighter">Ruta a la Gloria · Circuito 5K</h2>
+      <p class="text-slate-500 font-medium text-xs md:text-sm mt-1">4 Ediciones Completadas · 1 Rompecabezas Nacional Sold Out</p>
+    </div>
+
+    <!-- Grid de ediciones 5K -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-start">
 
       <!-- EDICIÓN 1 — Completada -->
@@ -1929,35 +1978,6 @@ function generarDorsalAleatorio() {
         </div>
       </div>
 
-    </div>
-
-    <!-- ===== DESTACADO VIP: EDICIÓN ESPECIAL 10K (CUPOS ACTIVOS) ===== -->
-    <div class="mt-14 bg-gradient-to-r from-[#00102A] via-[#001E50] to-[#000d24] rounded-[2.5rem] p-8 md:p-12 border-2 border-[#00D2FF]/50 shadow-[0_10px_40px_rgba(0,30,80,0.5)] relative overflow-hidden">
-      <div class="absolute -right-20 -top-20 w-80 h-80 bg-[#00D2FF]/10 rounded-full blur-[100px] pointer-events-none"></div>
-      <div class="flex flex-col lg:flex-row items-center gap-8 justify-between relative z-10">
-        <div class="flex flex-col md:flex-row items-center gap-6 text-center md:text-left">
-          <div class="w-28 h-28 md:w-36 md:h-36 rounded-2xl overflow-hidden border-2 border-[#00D2FF]/60 shadow-2xl shrink-0 group relative">
-            <img src="img/medalla_real_10k.jpg" alt="Medalla 10K Real en Mano" width="300" height="300" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-            <span class="absolute top-2 left-2 bg-[#001E50]/90 text-[#00D2FF] text-[8px] font-black uppercase px-2 py-0.5 rounded-full border border-[#00D2FF]/40">Real</span>
-          </div>
-          <div>
-            <div class="inline-flex items-center gap-2 bg-[#00D2FF]/20 border border-[#00D2FF]/40 px-3.5 py-1 rounded-full text-[10px] font-black uppercase tracking-widest text-[#00D2FF] mb-2.5">
-              <i class="fa-solid fa-fire text-amber-400"></i> Edición Especial 10K · Inscripciones Abiertas
-            </div>
-            <h3 class="text-white text-2xl md:text-3xl font-black uppercase italic tracking-tight">
-              ¿Listo para el Gran Desafío?
-            </h3>
-            <p class="text-white/75 text-xs md:text-sm mt-1.5 max-w-xl leading-relaxed" style="text-align: justify; text-justify: inter-word;">
-              El circuito 5K ha concluido exitosamente, pero la <strong class="text-white font-semibold">Edición Especial 10K</strong> tiene sus inscripciones activas con medallas físicas de metal macizo ya producidas y envíos oficiales <strong>desde el 11 de Diciembre de 2026</strong>.
-            </p>
-          </div>
-        </div>
-        <div class="shrink-0 flex flex-col sm:flex-row items-center gap-3">
-          <a href="inscripcion.html?modo=10K" class="bg-[#00D2FF] text-[#001E50] px-8 py-4 rounded-full font-black text-xs uppercase tracking-wider hover:bg-white hover:scale-105 transition-all shadow-[0_0_25px_rgba(0,210,255,0.4)] whitespace-nowrap">
-            <i class="fa-solid fa-flag-checkered mr-2 text-xs"></i> Inscribirme en 10K &rarr;
-          </a>
-        </div>
-      </div>
     </div>
 
   </div>

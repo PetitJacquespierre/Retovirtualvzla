@@ -268,15 +268,11 @@
             <div class="bg-white p-8 md:p-10 rounded-[2.5rem] shadow-xl border border-slate-100 text-center">
                 <i class="fa-solid fa-magnifying-glass text-3xl text-[#00D2FF] mb-4"></i>
                 <h3 class="text-[#001E50] font-black text-2xl uppercase italic mb-2">Portal de Abonos y Saldos</h3>
-                <p class="text-xs text-slate-400 mb-6 font-bold">Consulta el estatus de tu cuenta en todas las ediciones (5K y 10K) con tu cédula o teléfono.</p>
+                <p class="text-xs text-slate-400 mb-6 font-bold">Consulta el estatus de tu cuenta en todas las ediciones (5K y 10K) con tu cédula de identidad.</p>
                 <div class="flex flex-col gap-4 text-left">
                     <div>
-                        <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">Cédula de Identidad o Teléfono <span class="req">*</span></label>
-                        <input type="text" id="cedulaConsulta" placeholder="Ej: 12345678 o 04121234567" class="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl px-6 py-3.5 font-black text-center text-lg text-[#001E50]">
-                    </div>
-                    <div>
-                        <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">Teléfono Móvil (Opcional - Validación extra)</label>
-                        <input type="text" id="telefonoConsulta" placeholder="Ej: 04121234567" class="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl px-6 py-2.5 font-bold text-center text-sm text-[#001E50]">
+                        <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">Cédula de Identidad <span class="req">*</span></label>
+                        <input type="text" id="cedulaConsulta" placeholder="Ej: 12345678" class="w-full bg-slate-50 border-2 border-slate-200 rounded-2xl px-6 py-3.5 font-black text-center text-xl text-[#001E50] tracking-wider focus:border-[#00D2FF] outline-none">
                     </div>
                     <button id="btnConsultarAbono" onclick="consultarSaldoServidor()" class="w-full bg-[#001E50] text-white py-4 rounded-2xl font-black uppercase tracking-widest text-xs hover:bg-[#00D2FF] transition-all flex items-center justify-center gap-2">
                         <i class="fa-solid fa-receipt"></i> Consultar Estado de Cuenta
@@ -438,14 +434,20 @@
 
             <div id="seccion-upgrade-10k" class="bg-gradient-to-br from-[#00102A] to-slate-900 p-6 rounded-[2rem] text-white">
                 <h3 class="text-[#00D2FF] font-black text-sm uppercase tracking-widest mb-3">Esquema de Pago Especial</h3>
-                <div class="flex flex-col gap-3">
-                    <label class="cursor-pointer flex items-center gap-3 bg-white/5 border p-3 rounded-xl">
-                        <input type="radio" name="opcion10k" value="inicial" onchange="actualizarTotal()" checked class="w-5 h-5 accent-[#00D2FF]">
-                        <span class="text-xs font-bold">Abonar la Inicial HOY <span id="label-abono-dinamico" class="text-[#00D2FF] block font-normal text-[10px]">Calculando...</span></span>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <label id="card-pago-inicial-10k" class="cursor-pointer flex items-start gap-3 bg-[#00D2FF]/15 border-2 border-[#00D2FF] p-4 rounded-2xl transition-all shadow-lg ring-2 ring-[#00D2FF]/30 active:scale-[0.99]">
+                        <input type="radio" name="opcion10k" value="inicial" onchange="actualizarTotal()" checked class="w-6 h-6 mt-0.5 accent-[#00D2FF] cursor-pointer">
+                        <div>
+                            <span class="text-xs md:text-sm font-black text-white uppercase block">Abonar Inicial ($10)</span>
+                            <span id="label-abono-dinamico" class="text-[#00D2FF] block font-bold text-[11px] mt-0.5">Calculando...</span>
+                        </div>
                     </label>
-                    <label class="cursor-pointer flex items-center gap-3 bg-white/5 border p-3 rounded-xl">
-                        <input type="radio" name="opcion10k" value="completo" onchange="actualizarTotal()" class="w-5 h-5 accent-[#00D2FF]">
-                        <span class="text-xs font-black text-[#00D2FF]">Pagar el 100% Completo hoy <span class="text-white/50 block font-normal text-[10px]">Saldas tu inscripción completa el día de hoy.</span></span>
+                    <label id="card-pago-completo-10k" class="cursor-pointer flex items-start gap-3 bg-white/5 border border-white/20 p-4 rounded-2xl transition-all hover:border-[#00D2FF] active:scale-[0.99] opacity-75 hover:opacity-100">
+                        <input type="radio" name="opcion10k" value="completo" onchange="actualizarTotal()" class="w-6 h-6 mt-0.5 accent-[#00D2FF] cursor-pointer">
+                        <div>
+                            <span class="text-xs md:text-sm font-black text-white uppercase block">Pagar 100% Completo</span>
+                            <span class="text-slate-300 block font-medium text-[11px] mt-0.5">Saldas tu inscripción completa hoy.</span>
+                        </div>
                     </label>
                 </div>
 
@@ -586,48 +588,84 @@
                 </div>
             </div>
 
-            <div id="campos-abono-solo" class="hidden-step bg-white p-8 rounded-[2.5rem] shadow-xl border border-slate-100">
-                <h3 class="text-[#001E50] font-black text-xl mb-4 uppercase italic border-b pb-2">Confirmar Datos</h3>
+            <div id="campos-abono-solo" class="hidden-step bg-white p-6 md:p-8 rounded-[2.5rem] shadow-xl border border-slate-100">
+                <div class="flex items-center justify-between border-b pb-3 mb-4">
+                    <h3 class="text-[#001E50] font-black text-xl uppercase italic">Confirmar Datos del Atleta</h3>
+                    <span class="bg-emerald-50 text-emerald-600 border border-emerald-200 text-[10px] font-bold uppercase px-3 py-1 rounded-full flex items-center gap-1 font-mono">
+                        <i class="fa-solid fa-check-circle"></i> Atleta Verificado
+                    </span>
+                </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div class="flex flex-col gap-1"><label class="text-[10px] font-bold text-slate-400">Cédula</label><input type="text" id="cedulaAbono" class="bg-slate-100 border rounded-xl px-4 py-2.5 font-bold text-slate-500" readonly></div>
-                    <div class="flex flex-col gap-1"><label class="text-[10px] font-bold text-slate-400">Nombre</label><input type="text" id="nombreAbono" class="bg-slate-50 border rounded-xl px-4 py-2.5 font-bold" required></div>
-                    <div class="flex flex-col gap-1 md:col-span-2"><label class="text-[10px] font-bold text-slate-400">Teléfono Móvil (WhatsApp)</label><input type="text" id="telefonoAbono" class="bg-slate-50 border rounded-xl px-4 py-2.5 font-bold" required></div>
+                    <div class="flex flex-col gap-1">
+                        <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Cédula de Identidad</label>
+                        <input type="text" id="cedulaAbono" class="bg-slate-100 border border-slate-200 rounded-xl px-4 py-2.5 font-mono font-black text-slate-700 text-sm" readonly>
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Nombre del Atleta</label>
+                        <input type="text" id="nombreAbono" class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 font-black text-[#001E50] text-sm" required>
+                    </div>
+                    <input type="hidden" id="telefonoAbono" value="">
                 </div>
             </div>
 
-            <div id="opciones-pago-abono" class="hidden-step bg-gradient-to-br from-[#00102A] to-slate-900 p-6 rounded-[2rem] text-white mt-6 mb-6 max-w-lg mx-auto border border-[#00D2FF]/30 shadow-2xl">
-                <div class="flex justify-between items-center border-b border-white/10 pb-3 mb-4">
-                    <div>
-                        <h3 class="text-[#00D2FF] font-black text-sm uppercase tracking-widest">Estado de Cuenta Oficial</h3>
-                        <p id="label-atleta-encontrado" class="text-[11px] text-white/70 font-semibold"></p>
+            <div id="opciones-pago-abono" class="hidden-step bg-gradient-to-br from-[#00102A] to-slate-900 p-6 md:p-8 rounded-[2rem] text-white mt-6 mb-6 max-w-lg mx-auto border border-[#00D2FF]/40 shadow-2xl">
+                <!-- Cabecera Destacada del Atleta -->
+                <div class="border-b border-white/15 pb-4 mb-5">
+                    <div class="flex justify-between items-start gap-4">
+                        <div>
+                            <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-[#00D2FF] block mb-1">
+                                <i class="fa-solid fa-file-invoice-dollar mr-1"></i> Estado de Cuenta Oficial
+                            </span>
+                            <h4 id="label-atleta-nombre" class="text-xl md:text-2xl font-black text-white uppercase tracking-tight leading-tight">
+                                Cargando Atleta...
+                            </h4>
+                            <div class="flex flex-wrap items-center gap-2 mt-2">
+                                <span id="label-atleta-cedula" class="inline-flex items-center gap-1.5 bg-white/10 text-white font-mono font-bold text-xs md:text-sm px-3 py-1 rounded-xl border border-white/15">
+                                    <i class="fa-solid fa-id-card text-[#00D2FF]"></i> Cédula: V-XXXXXXXX
+                                </span>
+                                <span id="label-atleta-dorsal-tag" class="inline-flex items-center gap-1.5 bg-[#00D2FF]/20 text-[#00D2FF] font-mono font-black text-xs md:text-sm px-3 py-1 rounded-xl border border-[#00D2FF]/40">
+                                    <i class="fa-solid fa-medal"></i> Dorsal Oficial
+                                </span>
+                            </div>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <span class="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">Total a Pagar</span>
+                            <span class="bg-[#00D2FF]/20 text-[#00D2FF] font-black px-3.5 py-1.5 rounded-xl text-base md:text-lg font-mono inline-block border border-[#00D2FF]/40 shadow-sm mt-0.5">
+                                $<span id="label-deuda-actual">0.00</span> USD
+                            </span>
+                        </div>
                     </div>
-                    <span class="bg-[#00D2FF]/20 text-[#00D2FF] font-black px-3 py-1 rounded-lg text-xs font-mono">Total Deuda: $<span id="label-deuda-actual">0.00</span></span>
                 </div>
 
                 <!-- Desglose por carreras -->
-                <div id="desglose-deudas-container" class="space-y-2 mb-4"></div>
+                <div id="desglose-deudas-container" class="space-y-2.5 mb-5"></div>
 
-                <!-- Aviso Oficial de Fase Final de Producción y Liquidación Completa -->
-                <div class="bg-[#00D2FF]/10 border border-[#00D2FF]/30 rounded-xl p-3.5 mb-4 text-[11px] text-slate-200 leading-relaxed flex items-start gap-3">
-                    <i class="fa-solid fa-truck-fast text-[#00D2FF] text-base mt-0.5 shrink-0"></i>
+                <!-- Aviso Oficial de Fase de Liquidación y Despacho -->
+                <div class="bg-[#00D2FF]/10 border border-[#00D2FF]/30 rounded-2xl p-4 mb-5 text-xs md:text-sm text-slate-200 leading-relaxed flex items-start gap-3">
+                    <div class="w-8 h-8 rounded-xl bg-[#00D2FF]/20 flex items-center justify-center shrink-0 text-[#00D2FF] mt-0.5">
+                        <i class="fa-solid fa-truck-fast text-base"></i>
+                    </div>
                     <div>
-                        <span class="font-black text-white block uppercase tracking-wider text-[10px]">Fase de Confección Textil y Despacho</span>
-                        <p class="text-slate-300 mt-0.5" style="text-align: justify; text-justify: inter-word;">
-                            Para garantizar el corte de tu prenda en taller y procesar tu orden de envío desde el 11 de diciembre, debes liquidar el saldo total pendiente de tu inscripción.
+                        <span class="font-black text-white block uppercase tracking-wider text-xs md:text-sm mb-0.5">Fase de Liquidación y Despacho Oficial</span>
+                        <p class="text-slate-200 text-xs md:text-sm" style="text-align: justify; text-justify: inter-word; hyphens: none; word-break: normal;">
+                            Para procesar tu orden de envío nacional por Zoom o MRW a partir del 11 de diciembre y garantizar la entrega de tu medalla física oficial, debes liquidar el saldo total pendiente de tu inscripción.
                         </p>
                     </div>
                 </div>
 
+                <!-- Tarjeta de Selección Táctil Grande y Clara -->
                 <div class="flex flex-col gap-3">
-                    <label class="cursor-pointer flex items-center justify-between bg-gradient-to-r from-emerald-500/20 to-cyan-500/10 border-2 border-[#00D2FF] p-4 rounded-xl shadow-lg hover:border-white transition-all">
-                        <div class="flex items-center gap-3">
-                            <input type="radio" name="opcionAbono" value="completo" onchange="actualizarTotalAbono()" checked class="w-5 h-5 accent-[#00D2FF]">
+                    <label id="card-opcion-abono-completo" class="cursor-pointer flex items-center justify-between bg-gradient-to-r from-emerald-500/25 to-cyan-500/15 border-2 border-[#00D2FF] p-4 md:p-5 rounded-2xl shadow-xl hover:border-white transition-all ring-2 ring-[#00D2FF]/40 active:scale-[0.99]">
+                        <div class="flex items-center gap-3.5">
+                            <input type="radio" name="opcionAbono" value="completo" onchange="actualizarTotalAbono()" checked class="w-6 h-6 accent-[#00D2FF] cursor-pointer">
                             <div>
-                                <span class="text-xs font-black text-white block uppercase tracking-wide">Liquidar Saldo Total Oficial</span>
-                                <span class="text-[#00D2FF] text-[10px] font-bold">Pagas tu saldo restante y quedas 100% solvente</span>
+                                <span class="text-sm md:text-base font-black text-white block uppercase tracking-wide flex items-center gap-2">
+                                    Liquidar Saldo Total Oficial <span class="bg-emerald-500/30 text-emerald-300 text-[10px] font-bold px-2 py-0.5 rounded-full border border-emerald-400/40 font-mono">SELECCIONADO</span>
+                                </span>
+                                <span class="text-[#00D2FF] text-xs font-bold block mt-0.5">Pagas tu saldo restante y quedas 100% solvente</span>
                             </div>
                         </div>
-                        <span id="label-abono-completo" class="text-sm font-black text-[#00D2FF] font-mono">$0.00 USD</span>
+                        <span id="label-abono-completo" class="text-base md:text-lg font-black text-[#00D2FF] font-mono shrink-0">$0.00 USD</span>
                     </label>
                 </div>
             </div>
@@ -659,20 +697,20 @@
                 </div>
             </div>
 
-            <div class="bg-[#001E50] p-6 rounded-[2rem] text-white">
-                <div class="mb-4 bg-white/5 border border-white/10 p-4 rounded-xl space-y-2">
-                    <div class="flex items-start gap-3 text-xs">
-                        <input id="aceptoReglamento" type="checkbox" class="w-4 h-4 mt-0.5 accent-[#00D2FF] cursor-pointer">
-                        <label for="aceptoReglamento" class="cursor-pointer leading-snug">
-                            He leído y acepto los <a href="https://drive.google.com/file/d/1fvV-3WW2GPp6MX7ubdsqberHklTZp3MD/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="text-[#00D2FF] font-bold underline hover:text-white transition-colors">Términos, Reglamento y Descargo de Responsabilidad Oficial</a>.
+            <div class="bg-[#001E50] p-6 md:p-8 rounded-[2.5rem] text-white shadow-xl">
+                <div class="mb-5 bg-white/5 border-2 border-white/15 p-5 md:p-6 rounded-2xl space-y-3">
+                    <div class="flex items-start gap-3.5">
+                        <input id="aceptoReglamento" type="checkbox" class="w-6 h-6 mt-0.5 accent-[#00D2FF] cursor-pointer shrink-0">
+                        <label for="aceptoReglamento" class="cursor-pointer text-sm md:text-base font-bold text-white leading-snug">
+                            He leído y acepto los <a href="https://drive.google.com/file/d/1fvV-3WW2GPp6MX7ubdsqberHklTZp3MD/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="text-[#00D2FF] font-black underline hover:text-white transition-colors">Términos, Reglamento y Descargo de Responsabilidad Oficial</a>.
                         </label>
                     </div>
-                    <p class="text-[10px] text-slate-300 leading-relaxed pl-7" style="text-align: justify; text-justify: inter-word;">
-                        <i class="fa-solid fa-circle-info text-[#00D2FF] mr-1"></i> Declaro participar voluntariamente en óptimas condiciones de salud. Entiendo y acepto expresamente que <b>la medalla física no será entregada ni enviada sin haber cancelado el 100% de la inscripción</b> y que <b>los pagos o abonos no son reembolsables por ningún motivo</b> al tratarse de producción limitada.
+                    <p class="text-xs md:text-sm text-slate-200 leading-relaxed pl-9 md:pl-10" style="text-align: justify; text-justify: inter-word; hyphens: none; word-break: normal;">
+                        <i class="fa-solid fa-circle-info text-[#00D2FF] mr-1.5 text-sm"></i> Declaro participar voluntariamente en óptimas condiciones de salud. Entiendo y acepto expresamente que <b>la medalla física no será entregada ni enviada sin haber cancelado el 100% de la inscripción</b> y que <b>los pagos o abonos no son reembolsables por ningún motivo</b> al tratarse de producción limitada de colección.
                     </p>
                 </div>
-                <button onclick="procesarInscripcion()" class="w-full bg-[#00D2FF] text-[#001E50] py-4 rounded-xl font-black uppercase text-xs tracking-widest flex items-center justify-center gap-2 transition-transform hover:scale-[1.01]">
-                    ENVIAR REPORTE AL SISTEMA <i class="fa-brands fa-whatsapp"></i>
+                <button onclick="procesarInscripcion()" class="w-full bg-[#00D2FF] text-[#001E50] py-4 md:py-5 rounded-2xl font-black uppercase text-xs md:text-sm tracking-widest flex items-center justify-center gap-2 transition-transform hover:scale-[1.01] active:scale-[0.99] shadow-lg cursor-pointer">
+                    ENVIAR REPORTE AL SISTEMA <i class="fa-brands fa-whatsapp text-base"></i>
                 </button>
                 <div class="mt-4 pt-3 border-t border-white/10 text-center">
                     <p class="text-[11px] text-slate-300">
@@ -1259,8 +1297,21 @@
                     campoNota.classList.remove('hidden');
                 }
 
-                document.getElementById('total-usd').innerText = `$${netoUSD.toFixed(2)}`;
+                document.getElementById('total-usd').innerText = `${netoUSD.toFixed(2)}`;
                 document.getElementById('total-bs').innerText = formatVE(netoUSD * tasaBCV) + " Bs.";
+
+                // Sincronizar estilos visuales de las tarjetas de selección en 10K
+                const cardInicial = document.getElementById('card-pago-inicial-10k');
+                const cardCompleto = document.getElementById('card-pago-completo-10k');
+                if (cardInicial && cardCompleto) {
+                    if (tipoPago === "completo") {
+                        cardCompleto.className = "cursor-pointer flex items-start gap-3 bg-[#00D2FF]/15 border-2 border-[#00D2FF] p-4 rounded-2xl transition-all shadow-lg ring-2 ring-[#00D2FF]/30 active:scale-[0.99]";
+                        cardInicial.className = "cursor-pointer flex items-start gap-3 bg-white/5 border border-white/20 p-4 rounded-2xl transition-all opacity-70 hover:opacity-100 active:scale-[0.99]";
+                    } else {
+                        cardInicial.className = "cursor-pointer flex items-start gap-3 bg-[#00D2FF]/15 border-2 border-[#00D2FF] p-4 rounded-2xl transition-all shadow-lg ring-2 ring-[#00D2FF]/30 active:scale-[0.99]";
+                        cardCompleto.className = "cursor-pointer flex items-start gap-3 bg-white/5 border border-white/20 p-4 rounded-2xl transition-all opacity-70 hover:opacity-100 active:scale-[0.99]";
+                    }
+                }
             }
         }
 
@@ -1282,8 +1333,7 @@
 
         async function consultarSaldoServidor() {
             const ci = document.getElementById('cedulaConsulta').value.replace(/\D/g, '').trim();
-            const telFiltro = document.getElementById('telefonoConsulta') ? document.getElementById('telefonoConsulta').value.replace(/\D/g, '').trim() : '';
-            if (ci.length < 5) return alert("⚠️ Ingresa una cédula válida o número de teléfono.");
+            if (ci.length < 5) return alert("⚠️ Ingresa un número de cédula válido.");
 
             const btn = document.getElementById('btnConsultarAbono');
             if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Consultando...'; }
@@ -1295,7 +1345,7 @@
 
                 // 1. Consultar a través del Endpoint Seguro de Grow Studio en Vercel
                 try {
-                    const resSeguro = await fetch(`${urlConsultaAtleta}?ci=${encodeURIComponent(ci)}&tel=${encodeURIComponent(telFiltro)}&t=${Date.now()}`);
+                    const resSeguro = await fetch(`${urlConsultaAtleta}?ci=${encodeURIComponent(ci)}&t=${Date.now()}`);
                     if (resSeguro.ok) {
                         const dataSegura = await resSeguro.json();
                         if (dataSegura && Array.isArray(dataSegura.registros)) {
@@ -1324,14 +1374,19 @@
                     
                     document.getElementById('cedulaAbono').value = ci;
                     document.getElementById('nombreAbono').value = ultimoRegistro.nombre;
-                    const telLimpiado = (ultimoRegistro.tel && !ultimoRegistro.tel.includes('*')) ? ultimoRegistro.tel : (telFiltro || '');
+                    const telLimpiado = ultimoRegistro.telReal || ((ultimoRegistro.tel && !ultimoRegistro.tel.includes('*')) ? ultimoRegistro.tel : '');
                     document.getElementById('telefonoAbono').value = telLimpiado;
 
                     document.getElementById('tituloRuta').innerText = `ESTADO DE CUENTA - ${ultimoRegistro.nombre.toUpperCase()}`;
                     const lblCarrera = document.getElementById('labelCarreraActual');
                     if (lblCarrera) lblCarrera.innerText = `Cédula Verificada: V-${ci}`;
-                    const labelAtleta = document.getElementById('label-atleta-encontrado');
-                    if (labelAtleta) labelAtleta.innerText = `Atleta: ${ultimoRegistro.nombre} (C.I. ${ci})`;
+                    
+                    const elNombre = document.getElementById('label-atleta-nombre');
+                    if (elNombre) elNombre.innerText = ultimoRegistro.nombre.toUpperCase();
+                    const elCedula = document.getElementById('label-atleta-cedula');
+                    if (elCedula) elCedula.innerHTML = `<i class="fa-solid fa-id-card text-[#00D2FF]"></i> Cédula: V-${ci}`;
+                    const elDorsalTag = document.getElementById('label-atleta-dorsal-tag');
+                    if (elDorsalTag) elDorsalTag.innerHTML = `<i class="fa-solid fa-medal"></i> Dorsal #${escapeHTML(dorsalAbonoActual || 'OFICIAL')}`;
 
                     // Calcular suma total de deudas en todas las ediciones
                     let sumaDeudas = 0;
@@ -1343,12 +1398,12 @@
                         const badgeText = reg.esSolvente ? '✅ SOLVENTE' : `⚠️ DEBE: $${reg.saldoNum.toFixed(2)}`;
                         
                         htmlDesglose += `
-                            <div class="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10 text-xs">
+                            <div class="flex items-center justify-between p-3.5 md:p-4 rounded-2xl bg-white/5 border border-white/15 text-xs md:text-sm shadow-sm">
                                 <div>
-                                    <span class="font-black text-white block">${escapeHTML(reg.carrera)} (Dorsal #${escapeHTML(reg.dorsal)})</span>
-                                    <span class="text-white/40 text-[10px]">${escapeHTML(reg.textil || 'Registro Oficial')}</span>
+                                    <span class="font-black text-white block text-sm md:text-base">${escapeHTML(reg.carrera)} <span class="text-[#00D2FF] font-mono">(Dorsal #${escapeHTML(reg.dorsal)})</span></span>
+                                    <span class="text-white/60 text-xs block mt-0.5">${escapeHTML(reg.textil || 'Registro Oficial')}</span>
                                 </div>
-                                <span class="px-2.5 py-1 rounded-lg font-black border ${badgeColor}">${badgeText}</span>
+                                <span class="px-3 py-1.5 rounded-xl font-black border ${badgeColor} font-mono text-xs md:text-sm">${badgeText}</span>
                             </div>
                         `;
                     });
@@ -1484,8 +1539,8 @@
             if (flujoActual === "ABONO") {
                 cedulaFinal = document.getElementById('cedulaAbono').value;
                 nombre = document.getElementById('nombreAbono').value;
-                tel = document.getElementById('telefonoAbono').value;
-                if(!nombre || !tel) return alert("⚠️ Faltan datos en confirmar datos.");
+                tel = document.getElementById('telefonoAbono') ? document.getElementById('telefonoAbono').value : '';
+                if(!nombre) return alert("⚠️ Falta confirmar el nombre del atleta.");
                 
                 genero = "N/A"; estado = "N/A"; ciudad = "N/A"; agencia = "N/A"; direccion = "N/A";
                 kitTextilFinal = textilAbonoActual || "N/A";

@@ -204,7 +204,40 @@
     <main class="max-w-4xl mx-auto px-6 py-12">
         
         <div id="pantalla-bienvenida" class="space-y-6 animate-fade-in max-w-2xl mx-auto">
-            <h2 class="text-center text-[#001E50] font-black text-2xl uppercase tracking-tighter mb-8 italic">Selecciona tu Trámite</h2>
+            <h2 class="text-center text-[#001E50] font-black text-2xl uppercase tracking-tighter mb-4 italic">Selecciona tu Trámite</h2>
+
+            <!-- FOMO Dinámico en Tiempo Real — Conectado a Base de Datos Google Sheets -->
+            <div class="bg-[#00102A] border border-[#00D2FF]/30 p-4 md:p-5 rounded-2xl shadow-xl max-w-lg mx-auto mb-6 text-white">
+                <div class="flex items-center justify-between gap-3 mb-2.5">
+                    <div class="flex items-center gap-2">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500 shadow-[0_0_8px_#ef4444]"></span>
+                        </span>
+                        <span class="text-xs uppercase font-extrabold tracking-wider text-red-400">
+                            <span class="cupos-pct">79%</span> AGOTADO
+                        </span>
+                    </div>
+                    <span class="text-[11px] font-bold text-white/90 bg-white/10 px-2.5 py-0.5 rounded-full border border-white/10 font-mono">
+                        <span class="cupos-restantes text-cyan-400 font-black">21</span> restantes
+                    </span>
+                </div>
+
+                <!-- Barra de progreso -->
+                <div class="relative w-full rounded-full overflow-hidden bg-white/10 h-2.5 mb-2">
+                    <div class="cupos-barra h-full rounded-full transition-all duration-1000 ease-out"
+                         style="width:79%;background:linear-gradient(90deg, #00D2FF 0%, #ff5757 100%);box-shadow: 0 0 10px rgba(255, 87, 87, 0.5);"></div>
+                </div>
+
+                <!-- Microcopy persuasivo -->
+                <div class="flex items-center justify-between text-[10px] text-white/60 tracking-tight font-medium">
+                    <span class="cupos-meta-text">79 inscritos de 100 cupos</span>
+                    <span class="text-amber-400/90 font-semibold flex items-center gap-1">
+                        <i class="fa-solid fa-stopwatch text-[9px]"></i> Cierre de lote oficial
+                    </span>
+                </div>
+            </div>
+
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div class="bg-slate-100 p-8 rounded-[2rem] border border-slate-200 text-center opacity-70 relative overflow-hidden">
                     <div class="absolute top-3 right-3 bg-red-600 text-white text-[8px] font-black uppercase px-2 py-0.5 rounded-full tracking-wider shadow">
@@ -309,7 +342,7 @@
                         <i class="fa-solid fa-medal text-sm"></i>
                     </div>
                     <p class="text-[11px] font-medium leading-snug" style="text-align: justify; text-justify: inter-word;">
-                        <b class="font-black text-emerald-900">¡Medallas físicas recibidas de fábrica!</b> Producción oficial de 10K en metal macizo esmaltado de alta gama. Stock reservado para despacho a nivel nacional.
+                        <b class="font-black text-emerald-900">¡Medallas físicas recibidas de fábrica!</b> Producción oficial de 10K en metal esmaltado de alta gama. Stock reservado para despacho a nivel nacional.
                     </p>
                 </div>
 
@@ -334,7 +367,7 @@
                     <div class="relative w-full max-w-md h-80 sm:h-96 md:h-[420px] rounded-3xl overflow-hidden bg-[#00102A] border-2 border-slate-100 shadow-2xl flex items-center justify-center">
                         
                         <!-- 1. Foto Real de la Medalla en Mano (Recién llegada de fábrica) -->
-                        <img id="imgMedallaMano" src="img/medalla_real_10k.jpg" alt="Medalla Real 10K en Mano - Metal Macizo Esmaltado" width="600" height="900" class="w-full h-full object-cover">
+                        <img id="imgMedallaMano" src="img/medalla_real_10k.jpg" alt="Medalla Real 10K en Mano - metal esmaltado" width="600" height="900" class="w-full h-full object-cover">
 
                         <!-- 2. Video Real de la Medalla Girando 360° -->
                         <video id="videoKitMedalla" loop muted playsinline poster="img/medallaestatica.jpeg" class="w-full h-full object-cover hidden">
@@ -351,7 +384,7 @@
                         <!-- Badge Superior Izquierda Dinámico -->
                         <div id="badgeKitPreview" class="absolute top-3 left-3 bg-[#001E50]/90 backdrop-blur-md border border-[#00D2FF]/40 text-white text-[10px] md:text-xs font-black uppercase px-3 py-1.5 rounded-full flex items-center gap-2 shadow-lg">
                             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                            <span id="badgeKitTexto">Muestra Real en Mano · Metal Macizo</span>
+                            <span id="badgeKitTexto">Muestra Real en Mano · Metal</span>
                         </div>
 
                         <!-- Badge Inferior Izquierda Dinámico -->
@@ -425,10 +458,42 @@
                                 <span class="bg-[#00D2FF]/20 text-[#00D2FF] text-[9px] px-2 py-0.5 rounded-full border border-[#00D2FF]/40 font-mono">CORTE EN TALLER EN CURSO</span>
                             </p>
                             <p class="text-slate-300">
-                                La lista oficial de confección para franelillas y franelas técnicas ha sido enviada a fábrica para garantizar la producción y entrega a tiempo. Únicamente se encuentran disponibles los últimos cupos para la <strong class="text-emerald-400 font-bold">Medalla Oficial 3D de Colección ($25.00 USD)</strong>, con opción de apartar hoy con solo <strong class="text-[#00D2FF] font-bold">$10.00 USD</strong> hasta agotar el lote de 100 medallas físicas de metal macizo.
+                                La lista oficial de confección para franelillas y franelas técnicas ha sido enviada a fábrica para garantizar la producción y entrega a tiempo. Únicamente se encuentran disponibles los últimos cupos para la <strong class="text-emerald-400 font-bold">Medalla 3D de Colección ($25.00 USD)</strong>, con opción de apartar hoy con solo <strong class="text-[#00D2FF] font-bold">$10.00 USD</strong> hasta agotar el lote de 100 medallas físicas de metal esmaltado.
                             </p>
                         </div>
                     </div>
+                </div>
+            </div>
+
+            <!-- FOMO Dinámico 10K — Conectado a Base de Datos en Tiempo Real -->
+            <div class="bg-[#00102A] border border-[#00D2FF]/30 p-4 md:p-5 rounded-2xl shadow-xl text-white">
+                <div class="flex items-center justify-between gap-3 mb-2.5">
+                    <div class="flex items-center gap-2">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500 shadow-[0_0_8px_#ef4444]"></span>
+                        </span>
+                        <span class="text-xs uppercase font-extrabold tracking-wider text-red-400">
+                            <span class="cupos-pct">79%</span> AGOTADO
+                        </span>
+                    </div>
+                    <span class="text-[11px] font-bold text-white/90 bg-white/10 px-2.5 py-0.5 rounded-full border border-white/10 font-mono">
+                        <span class="cupos-restantes text-cyan-400 font-black">21</span> restantes
+                    </span>
+                </div>
+
+                <!-- Barra de progreso -->
+                <div class="relative w-full rounded-full overflow-hidden bg-white/10 h-2.5 mb-2">
+                    <div class="cupos-barra h-full rounded-full transition-all duration-1000 ease-out"
+                         style="width:79%;background:linear-gradient(90deg, #00D2FF 0%, #ff5757 100%);box-shadow: 0 0 10px rgba(255, 87, 87, 0.5);"></div>
+                </div>
+
+                <!-- Microcopy persuasivo -->
+                <div class="flex items-center justify-between text-[10px] text-white/60 tracking-tight font-medium">
+                    <span class="cupos-meta-text">79 inscritos de 100 cupos</span>
+                    <span class="text-amber-400/90 font-semibold flex items-center gap-1">
+                        <i class="fa-solid fa-stopwatch text-[9px]"></i> Cierre de lote oficial
+                    </span>
                 </div>
             </div>
 
@@ -933,6 +998,48 @@
             "Zulia": ["Maracaibo", "Cabimas", "Ciudad Ojeda", "San Francisco", "Almirante Padilla", "Baralt", "Catatumbo", "Colón", "Francisco Javier Pulgar", "Jesús Enrique Lossada", "Jesús María Semprún", "La Cañada de Urdaneta", "Lagunillas", "Machiques de Perijá", "Mara", "Miranda", "Guajira", "Rosario de Perijá", "Santa Rita", "Simón Bolívar", "Sucre", "Valmore Rodríguez"]
         };
 
+        // ========== MOTOR DE FOMO EN TIEMPO REAL (CONECTADO A GOOGLE SHEETS) ==========
+        async function initCuposFOMO() {
+            const CUPOS_TOTALES = 100;
+            const elsRestantes = document.querySelectorAll('.cupos-restantes');
+            const elsPct       = document.querySelectorAll('.cupos-pct');
+            const elsBarra     = document.querySelectorAll('.cupos-barra');
+            const elsMetaText  = document.querySelectorAll('.cupos-meta-text');
+
+            function renderCupos(inscritos) {
+                const totalInscritos = Math.max(0, parseInt(inscritos, 10) || 0);
+                const restantes = Math.max(0, CUPOS_TOTALES - totalInscritos);
+                const pct = Math.min(Math.round((totalInscritos / CUPOS_TOTALES) * 100), 100);
+
+                elsRestantes.forEach(el => el.textContent = restantes);
+                elsPct.forEach(el => el.textContent = pct + '%');
+                elsMetaText.forEach(el => el.textContent = totalInscritos + ' inscritos de ' + CUPOS_TOTALES + ' cupos');
+                elsBarra.forEach(el => {
+                    setTimeout(() => {
+                        el.style.width = pct + '%';
+                    }, 150);
+                });
+            }
+
+            // 1. Render inmediato con caché o valor por defecto para cero parpadeo
+            const cachedInscritos = sessionStorage.getItem('rv_inscritos_10k') || '79';
+            renderCupos(cachedInscritos);
+
+            // 2. Consulta en vivo al backend conectado con Google Sheets
+            try {
+                const res = await fetch('/api/consultar-atleta?accion=total_dorsales', { cache: 'no-store' });
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data && typeof data.total !== 'undefined') {
+                        sessionStorage.setItem('rv_inscritos_10k', data.total);
+                        renderCupos(data.total);
+                    }
+                }
+            } catch (err) {
+                console.warn('FOMO Cupos: usando caché local', err);
+            }
+        }
+
         window.onload = () => {
             // 1. Activar el formulario de inmediato según la URL (0 milisegundos)
             const urlParams = new URLSearchParams(window.location.search);
@@ -963,7 +1070,10 @@
             // 3. Pintar la tasa INMEDIATAMENTE en pantalla (0 milisegundos)
             actualizarPantallaTasa();
 
-            // 4. Procesos silenciosos en segundo plano (NUNCA bloquean la pantalla)
+            // 4. Iniciar motor FOMO de cupos en tiempo real
+            initCuposFOMO();
+
+            // 5. Procesos silenciosos en segundo plano (NUNCA bloquean la pantalla)
             sincronizarTasaBCV();
             actualizarContadorSilencioso();
         };
@@ -1028,8 +1138,9 @@
                 document.getElementById('tituloRuta').innerText = "EDICION ESPECIAL 10K";
                 document.getElementById('labelCarreraActual').innerText = "Kit General 10K";
                 document.getElementById('textoBannerPrincipal').innerText = "EDICION ESPECIAL 10K";
-                document.getElementById('textoBannerSecundario').innerText = "Medalla de Metal 3D y Prenda Opcional";
+                document.getElementById('textoBannerSecundario').innerText = "Medalla de Metal 3D Esmaltado";
                 cambiarTipoKit10k();
+                initCuposFOMO();
             } 
             else if (modo === 'ABONO') {
                 document.getElementById('seccion-busqueda-abono').classList.remove('hidden-step');
@@ -1168,7 +1279,7 @@
             if (vista === 'medalla_mano') {
                 if (imgMano) imgMano.classList.remove('hidden');
                 if (tabMano) tabMano.className = activeTabClass;
-                if (badgeTexto) badgeTexto.innerText = "Muestra Real en Mano · Metal Macizo";
+                if (badgeTexto) badgeTexto.innerText = "Muestra Real en Mano · Metal";
                 if (subLabel) subLabel.innerText = "Relieve 3D Esmaltado · Producción Oficial";
             } else if (vista === 'medalla_video') {
                 if (videoMedalla) { videoMedalla.classList.remove('hidden'); videoMedalla.play(); }
@@ -1760,7 +1871,7 @@
 
             if (vistaVisualActual === 'medalla_mano') {
                 cont.innerHTML = '<img src="img/medalla_real_10k.jpg" alt="Medalla Real 10K en Mano" class="max-h-[75vh] w-auto max-w-full rounded-2xl object-contain shadow-2xl">';
-                if (caption) caption.innerText = 'Medalla Oficial 10K en Mano · Muestra Física de Fábrica en Metal Macizo Esmaltado';
+                if (caption) caption.innerText = 'Medalla Oficial 10K en Mano · Muestra Física de Fábrica en metal esmaltado';
             } else if (vistaVisualActual === 'medalla_video') {
                 cont.innerHTML = '<video autoplay loop muted playsinline poster="img/medallaestatica.jpeg" class="max-h-[75vh] w-auto max-w-full rounded-2xl shadow-2xl"><source src="img/medallagiratoria.mp4" type="video/mp4"></video>';
                 if (caption) caption.innerText = 'Medalla Oficial 10K · Vista Giratoria 360° Real de Alta Definición';

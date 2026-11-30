@@ -1,4 +1,4 @@
-const CACHE_NAME = 'retovirtual-cache-v31';
+const CACHE_NAME = 'retovirtual-cache-v32';
 
 // Recursos estáticos clave para precachear inmediatamente
 const STATIC_PRECACHE = [

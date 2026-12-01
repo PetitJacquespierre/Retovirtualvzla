@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "historyId": "a21159b2-ed5e-4fba-9799-a21959aebadc",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb",
+      "content": "C:\\Users\\admin\\.cache\\hyperframes\\history\\a21159b2-ed5e-4fba-9799-a21959aebadc\\blobs\\72\\729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb"
+    },
+    "CLAUDE.md": {
+      "hash": "729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb",
+      "content": "C:\\Users\\admin\\.cache\\hyperframes\\history\\a21159b2-ed5e-4fba-9799-a21959aebadc\\blobs\\72\\729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb"
+    },
+    "hyperframes.json": {
+      "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
+      "content": "C:\\Users\\admin\\.cache\\hyperframes\\history\\a21159b2-ed5e-4fba-9799-a21959aebadc\\blobs\\53\\53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+    },
+    "index.html": {
+      "hash": "bf1b846d082f26df19ca7730cdd4fdf6af833dbca8775718ae293701563d5b61",
+      "content": "C:\\Users\\admin\\.cache\\hyperframes\\history\\a21159b2-ed5e-4fba-9799-a21959aebadc\\blobs\\bf\\bf1b846d082f26df19ca7730cdd4fdf6af833dbca8775718ae293701563d5b61"
+    },
+    "logo.webp": {
+      "hash": "42429842a87a4b0efc47eb9d9aa1828866aadb18980ca53147c391124ec1ffb1",
+      "content": "C:\\Users\\admin\\.cache\\hyperframes\\history\\a21159b2-ed5e-4fba-9799-a21959aebadc\\blobs\\42\\42429842a87a4b0efc47eb9d9aa1828866aadb18980ca53147c391124ec1ffb1"
+    },
+    "medalla_frente.webp": {
+      "hash": "688894dc0c32b13f8e35ee434e7bc3ffd96c0dba047d799c3159adace2700ddd",
+      "content": "C:\\Users\\admin\\.cache\\hyperframes\\history\\a21159b2-ed5e-4fba-9799-a21959aebadc\\blobs\\68\\688894dc0c32b13f8e35ee434e7bc3ffd96c0dba047d799c3159adace2700ddd"
+    },
+    "meta.json": {
+      "hash": "4c5295730e6ff715b507037e3a9efcb134c9d1cfd0a0ad72c2c57a1e64144ebf",
+      "content": "C:\\Users\\admin\\.cache\\hyperframes\\history\\a21159b2-ed5e-4fba-9799-a21959aebadc\\blobs\\4c\\4c5295730e6ff715b507037e3a9efcb134c9d1cfd0a0ad72c2c57a1e64144ebf"
+    },
+    "package.json": {
+      "hash": "5e91dfb14747b729324f0a13878c618113b60218a5cd41d4fb73c08b7b2aaa6f",
+      "content": "C:\\Users\\admin\\.cache\\hyperframes\\history\\a21159b2-ed5e-4fba-9799-a21959aebadc\\blobs\\5e\\5e91dfb14747b729324f0a13878c618113b60218a5cd41d4fb73c08b7b2aaa6f"
+    },
+    "medalla.mp4": {
+      "hash": "4c89822d229be68aa2c6aa703905a46071bfd335cc729e64c0767e6aa675e69a",
+      "content": "C:\\Users\\admin\\.cache\\hyperframes\\history\\a21159b2-ed5e-4fba-9799-a21959aebadc\\blobs\\4c\\4c89822d229be68aa2c6aa703905a46071bfd335cc729e64c0767e6aa675e69a"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "08ef48d3-9040-412d-8579-f04b8eaf290e",
+      "completedAt": 1795835745435,
+      "output": "C:\\Users\\admin\\OneDrive\\Documents\\Antigravity v2\\Reto Virtual Vzla\\story-fomo\\fomo_story_retovirtual.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
+}

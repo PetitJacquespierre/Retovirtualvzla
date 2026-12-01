@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="es" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <!-- Tipografías oficiales de Reto Virtual Vzla: Montserrat (Display), Inter y JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Montserrat:ital,wght@0,800;0,900;1,900&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --bg-dark: #07090e;
+        --accent-orange: #ff5500;
+        --accent-red: #ff1e27;
+        --accent-yellow: #ffb703;
+        --ink-white: #ffffff;
+        --ink-gray: #94a3b8;
+        --font-display: 'Montserrat', sans-serif;
+        --font-mono: 'JetBrains Mono', monospace;
+        --font-body: 'Inter', sans-serif;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html, body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background-color: var(--bg-dark);
+        font-family: var(--font-display);
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: radial-gradient(circle at 50% 35%, #1e1108 0%, #08090d 65%, #030407 100%);
+      }
+
+      /* Ruido sutil y viñeta */
+      .vignette {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 50%, transparent 40%, rgba(0, 0, 0, 0.85) 100%);
+        pointer-events: none;
+        z-index: 10;
+      }
+
+      /* Glow pulsante de emergencia detrás de la medalla */
+      .pulse-glow {
+        position: absolute;
+        top: 36%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 650px;
+        height: 650px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(255, 69, 0, 0.45) 0%, rgba(255, 30, 39, 0.15) 50%, transparent 70%);
+        filter: blur(50px);
+        z-index: 1;
+        opacity: 0.3;
+      }
+
+      /* Barra de urgencia superior */
+      .top-banner {
+        position: absolute;
+        top: 70px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 940px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 28px;
+        background: rgba(18, 22, 34, 0.75);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-top: 1px solid rgba(255, 255, 255, 0.35);
+        border-radius: 100px;
+        backdrop-filter: blur(16px);
+        z-index: 20;
+        opacity: 0;
+      }
+      .logo-pill {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .logo-pill img {
+        height: 48px;
+        width: auto;
+      }
+      .live-badge {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(255, 30, 39, 0.2);
+        border: 1px solid rgba(255, 30, 39, 0.6);
+        padding: 8px 18px;
+        border-radius: 50px;
+        font-family: var(--font-mono);
+        font-size: 20px;
+        font-weight: 800;
+        color: #ff4d4d;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .live-dot {
+        width: 12px;
+        height: 12px;
+        background: #ff1e27;
+        border-radius: 50%;
+        box-shadow: 0 0 14px #ff1e27;
+      }
+
+      /* Titular principal FOMO */
+      .headline-box {
+        position: absolute;
+        top: 220px;
+        left: 0;
+        width: 1080px;
+        text-align: center;
+        padding: 0 50px;
+        z-index: 20;
+        opacity: 0;
+      }
+      .headline-pre {
+        font-family: var(--font-mono);
+        font-size: 26px;
+        font-weight: 700;
+        color: var(--accent-yellow);
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+        display: inline-block;
+        padding: 6px 16px;
+        background: rgba(255, 183, 3, 0.12);
+        border: 1px solid rgba(255, 183, 3, 0.3);
+        border-radius: 8px;
+      }
+      .headline-main {
+        font-size: 68px;
+        font-weight: 900;
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+        color: var(--ink-white);
+        text-transform: uppercase;
+        text-shadow: 0 10px 30px rgba(0, 0, 0, 0.9);
+      }
+      .headline-main span.alert {
+        color: var(--accent-orange);
+        background: linear-gradient(135deg, #ff7b00 0%, #ff1e27 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      /* Escena central: Medalla 3D */
+      .medal-container {
+        position: absolute;
+        top: 740px;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 720px;
+        height: 720px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 5;
+        opacity: 0;
+      }
+      .medal-video {
+        width: 680px;
+        height: 680px;
+        object-fit: contain;
+        filter: drop-shadow(0 25px 45px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 35px rgba(255, 85, 0, 0.35));
+        border-radius: 50%;
+      }
+
+      /* Caja flotante de stock crítico */
+      .stock-card {
+        position: absolute;
+        bottom: 390px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 880px;
+        background: rgba(13, 16, 26, 0.85);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-top: 1px solid rgba(255, 85, 0, 0.8);
+        border-radius: 28px;
+        padding: 34px 40px;
+        backdrop-filter: blur(24px);
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7), 0 0 30px rgba(255, 85, 0, 0.15);
+        z-index: 20;
+        opacity: 0;
+      }
+      .stock-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+      .stock-title {
+        font-family: var(--font-body);
+        font-size: 26px;
+        font-weight: 600;
+        color: var(--ink-gray);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      .stock-number-wrap {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+      }
+      .stock-number {
+        font-family: var(--font-mono);
+        font-size: 82px;
+        font-weight: 800;
+        color: var(--ink-white);
+        line-height: 1;
+        letter-spacing: -0.04em;
+      }
+      .stock-label {
+        font-family: var(--font-display);
+        font-size: 28px;
+        font-weight: 800;
+        color: var(--accent-orange);
+        text-transform: uppercase;
+      }
+      /* Barra de progreso de cupos restantes */
+      .progress-track {
+        width: 100%;
+        height: 18px;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 12px;
+        overflow: hidden;
+        position: relative;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      .progress-fill {
+        height: 100%;
+        width: 92%;
+        background: linear-gradient(90deg, #ff7b00, #ff1e27);
+        border-radius: 12px;
+        box-shadow: 0 0 20px #ff3b00;
+      }
+      .progress-caption {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 14px;
+        font-family: var(--font-mono);
+        font-size: 20px;
+        color: var(--ink-gray);
+      }
+
+      /* Llamado a la acción (CTA) inferior */
+      .cta-bar {
+        position: absolute;
+        bottom: 120px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 880px;
+        text-align: center;
+        z-index: 20;
+        opacity: 0;
+      }
+      .cta-button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        width: 100%;
+        height: 100px;
+        background: linear-gradient(135deg, #ff5500 0%, #ff1e27 100%);
+        border: none;
+        border-radius: 24px;
+        color: #ffffff;
+        font-family: var(--font-display);
+        font-size: 38px;
+        font-weight: 900;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        box-shadow: 0 20px 45px rgba(255, 50, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      }
+      .cta-arrow {
+        font-size: 40px;
+        display: inline-block;
+      }
+      .cta-subtext {
+        margin-top: 18px;
+        font-family: var(--font-mono);
+        font-size: 22px;
+        color: rgba(255, 255, 255, 0.7);
+        letter-spacing: 0.04em;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="6"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+    >
+      <div class="vignette"></div>
+      <div id="pulseGlow" class="pulse-glow"></div>
+
+      <!-- Barra superior con badge de alerta -->
+      <div id="topBanner" class="top-banner">
+        <div class="logo-pill">
+          <img src="logo.webp" alt="Reto Virtual Vzla Logo" />
+        </div>
+        <div class="live-badge">
+          <div class="live-dot"></div>
+          <span>ÚLTIMOS CUPOS</span>
+        </div>
+      </div>
+
+      <!-- Titular principal de FOMO -->
+      <div id="headline" class="headline-box">
+        <div class="headline-pre">EDICIÓN 10K ESPECIAL</div>
+        <h1 class="headline-main">¡A PUNTO DE<br><span class="alert">AGOTARSE!</span></h1>
+      </div>
+
+      <!-- Medalla 3D protagonista con timing data-start y data-duration -->
+      <div id="medalBox" class="medal-container">
+        <video id="medalVideo" class="medal-video" src="medalla.mp4" data-start="0" data-duration="6" autoplay loop muted playsinline></video>
+      </div>
+
+      <!-- Tarjeta de stock crítico -->
+      <div id="stockCard" class="stock-card">
+        <div class="stock-header">
+          <div class="stock-title">Disponibilidad en tiempo real</div>
+          <div class="stock-number-wrap">
+            <span class="stock-number" id="counterNumber">25</span>
+            <span class="stock-label">Medallas</span>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <div class="progress-caption">
+          <span>92% Reservado</span>
+          <span style="color: #ff5500; font-weight: 700;">¡Cierre inminente!</span>
+        </div>
+      </div>
+
+      <!-- Botón de acción / Enlace para la historia -->
+      <div id="ctaBar" class="cta-bar">
+        <div class="cta-button" id="ctaBtn">
+          <span>TOCA AQUÍ Y ASEGURA LA TUYA</span>
+          <span class="cta-arrow" id="ctaArrow">⚡</span>
+        </div>
+        <p class="cta-subtext">No te quedes por fuera de la meta</p>
+      </div>
+    </div>
+
+    <script>
+      // Estados iniciales fuera de la timeline con gsap.set
+      gsap.set("#topBanner", { y: -80, opacity: 0 });
+      gsap.set("#headline", { scale: 0.85, opacity: 0 });
+      gsap.set("#medalBox", { scale: 0.6, opacity: 0 });
+      gsap.set("#stockCard", { y: 60, opacity: 0 });
+      gsap.set("#ctaBar", { y: 50, opacity: 0 });
+
+      const tl = gsap.timeline({ paused: true });
+
+      // Segundo 0.0 - 0.8: Entrada cinemática
+      tl.to("#topBanner", { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.05);
+      tl.to("#headline", { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.5)" }, 0.15);
+      tl.to("#medalBox", { scale: 1, opacity: 1, duration: 0.65, ease: "power3.out" }, 0.25);
+      tl.to("#stockCard", { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.45);
+      tl.to("#ctaBar", { y: 0, opacity: 1, duration: 0.45, ease: "back.out(1.4)" }, 0.65);
+
+      // Segundo 0.5 - 2.8: Contador FOMO dinámico (baja de 30 a 24)
+      const counterObj = { val: 30 };
+      tl.to(counterObj, {
+        val: 24,
+        duration: 2.2,
+        ease: "power2.out",
+        onUpdate: function () {
+          const el = document.getElementById("counterNumber");
+          if (el) el.innerText = Math.round(counterObj.val);
+        }
+      }, 0.8);
+
+      // Pulso del resplandor de emergencia
+      tl.to("#pulseGlow", {
+        scale: 1.25,
+        opacity: 0.75,
+        duration: 1.0,
+        repeat: 4,
+        yoyo: true,
+        ease: "sine.inOut"
+      }, 0.5);
+
+      // Palpitación constante en el botón CTA
+      tl.to("#ctaBtn", {
+        scale: 1.03,
+        boxShadow: "0 25px 60px rgba(255, 60, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.5)",
+        duration: 0.6,
+        repeat: 7,
+        yoyo: true,
+        ease: "power1.inOut"
+      }, 1.2);
+
+      tl.to("#ctaArrow", {
+        x: 8,
+        duration: 0.35,
+        repeat: 12,
+        yoyo: true,
+        ease: "power1.inOut"
+      }, 1.2);
+
+      // Registro oficial para el motor HyperFrames
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

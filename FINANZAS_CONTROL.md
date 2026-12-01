@@ -1,7 +1,7 @@
 # 📊 AUDITORÍA Y CONTROL FINANCIERO — RETO VIRTUAL VZLA
 **Dirección Financiera (CFO), Contraloría y Auditoría de Negocio**  
 **Moneda Base:** USD ($) | Tasa BCV Oficial  
-**Fecha de Auditoría:** 04 de Noviembre, 2026 (Liquidación Flete Marítimo China 10K - Air Ocean)
+**Fecha de Auditoría:** 30 de Noviembre, 2026 (Liquidación Empaques Kraft Negros 10K - Mercado Libre)
 
 ---
 
@@ -25,9 +25,12 @@
 | :--- | :--- | :--- | :--- | :--- |
 | **Medallas 5K (Maderitas - 80 und)** | $248.00 USD | $248.00 USD | **$0.00 USD** | **¡100% LIQUIDADO Y CANCELADO!** |
 | **10 Portamedallas (Maderitas)** | $35.00 USD | $35.00 USD | **$0.00 USD** | **¡100% PAGADO!** |
-| **Fábrica Medallas 10K (China)** | Pagadas 100% | Pagadas 100% | **$0.00 USD** | **TOTALMENTE LIQUIDADO** |
-| **Flete Medallas 10K (Air Ocean Import)** | $60.00 USD | $60.00 USD | **$0.00 USD** | **¡100% PAGADO Y LIQUIDADO HOY (04/11)!** |
-| **TOTAL PASIVO INMEDIATO PENDIENTE:** | — | — | **$0.00 USD** | **¡DEUDA CERO ABSOLUTA EN PRODUCCIÓN Y FLETE!** |
+| **Fábrica Medallas 10K (Alibaba - China)** | $248.21 USD | $248.21 USD | **$0.00 USD** | **¡100% PAGADO (31/07/2026)!** Ref: `317496819944` |
+| **Flete Medallas 10K (Air Ocean Import)** | $60.00 USD | $60.00 USD | **$0.00 USD** | **¡100% PAGADO Y LIQUIDADO!** |
+| **Bolsas Kraft Negras (Mercado Libre)** | $50.00 USD | $50.00 USD | **$0.00 USD** | **¡100% PAGADO (30/11)!** |
+| **Confección 63 Franelas (GYG Estampados)** | $491.56 USD | $491.56 USD | **$0.00 USD** | **¡100% LIQUIDADO (23 y 29/11)!** |
+| **Flete/Envío Franelas a Punto Fijo** | Por cotizar | $0.00 USD | **Pendiente** | En espera de guía y costo de envío |
+| **TOTAL PASIVO INMEDIATO PENDIENTE:** | — | — | **$0.00 USD (Solo flete franelas)** | **¡PRODUCCIÓN 100% PAGADA!** |
 
 > 🏆 **DICTAMEN HISTÓRICO DE CONTRALORÍA:**  
 > **¡Reto Virtual Vzla no le debe ni un solo centavo a ningún proveedor en el mundo!**  
@@ -80,20 +83,27 @@
 
 ---
 
-## 📢 4. AUDITORÍA OFICIAL PAUTA META ADS (ZINLI) — CIERRE DEFINITIVO 5K
+## 📢 4. AUDITORÍA OFICIAL PAUTA META ADS (ZINLI) — CONCILIACIÓN EXTRACTO
+* **Medio de Pago:** Tarjeta Zinli Digital Visa.
+* **Comercio Facturador:** `FACEBK *[ID] Dublin IE`.
 
-| Campaña Publicitaria Meta Ads | Fecha de Cierre | Inversión / Gasto Real | Estatus Contable |
-| :--- | :--- | :--- | :--- |
-| **Pauta 1 (Feed / Tráfico Web)** | Finalizada 21 Sep 2026 | **$8.89 USD** | Facturado y pagado |
-| **Pauta 2 ("¡CORRE A TU RITMO...")** | Finalizada 25 Sep 2026 | **$8.97 USD** | Facturado y pagado |
-| **Pauta 3 ("🚨 ÚLTIMOS CUPOS 5K...")** | Finalizada 06 Oct 2026 | **$6.81 USD** | Facturado y pagado |
-| **GASTO TOTAL DEFINITIVO MARKETING 5K:**| — | **$24.67 USD** | **Campaña 5K 100% Finalizada y Cerrada** |
+### Desglose Detallado de Cobros Meta Ads (Comprobantes Zinli):
+| Fecha | Monto ($ USD) | Referencia Zinli | Identificador de Campaña / Comercio | Edición / Campaña Asociada |
+| :--- | :---: | :---: | :--- | :--- |
+| **19/09/2026** | **$2.00 USD** | `715952467367` | `FACEBK *CLD2E727G4` | Pauta 1 (Arranque 5K) |
+| **20/09/2026** | **$2.00 USD** | `806265759278` | `FACEBK *Q79DH727G4` | Pauta 1 (Consolidación 5K) |
+| **21/09/2026** | **$2.00 USD** | `899790000313` | `FACEBK *WQ55D8W6G4` | Pauta 1 (Cierre Pauta 1) |
+| **23/09/2026** | **$2.00 USD** | `404966546556` | `FACEBK *Y5FV28A7G4` | Pauta 2 ("Corre a tu ritmo") |
+| **23/09/2026** | **$2.00 USD** | `304838250482` | `FACEBK *JTAGQ8W6G4` | Pauta 2 (Segundo micro-cobro) |
+| **24/09/2026** | **$2.00 USD** | `540712963290` | `FACEBK *PFQK68A7G4` | Pauta 2 (Refuerzo) |
+| **03/10/2026** | **$6.00 USD** | `062292133199` | `FACEBK *LU748AE7G4` | Pauta 3 ("🚨 Últimos cupos 5K - 3ra Ed.") |
+| **17/10/2026** | **$4.69 USD** | `415608479900` | `FACEBK *6BYL5B67G4` | Saldo residual / Cierre de ciclo 5K |
+| **30/11/2026** | **$6.00 USD** | `452021845241` | `FACEBK *24BWJH67G4` | Pauta Nueva Activa (Campaña 10K) |
+| **TOTAL FACTURADO ZINLI META ADS:** | **$28.69 USD** | — | — | **9 Cobros Conciliados al 100%** |
 
-* **Conciliación de Pagos Zinli:**
-  - Facturado en Septiembre: $14.00 USD (micro-cobros de $2.00).
-  - Facturado el 04 de Octubre (`LU748AE7G4`): $6.00 USD.
-  - Débito final cierre de ciclo: $4.67 USD.
-  - **Saldo Actual Disponible en Tarjeta Zinli:** **$38.50 USD** (100% libre para la gran campaña del 10K).
+* **Distribución por Evento:**
+  - **Inversión Pauta 5K (Finalizada):** **$22.69 USD** ($14.00 sep + $6.00 oct + $4.69 residual).
+  - **Inversión Pauta 10K (En Curso - Noviembre):** **$6.00 USD** (Cobro del 30/11/2026).
 
 ---
 
@@ -313,9 +323,83 @@ En Binance no existen carpetas con nombre personalizado, pero sí existen **Bill
 * **Proveedor:** Air Ocean Import (AOI Logistics).
 * **Factura:** `AOI-2617` (Casillero: `14074229` / Tracking: `800212182824`).
 * **Monto Pagado:** **$60.00 USDT**.
-* **Método de Pago:** Binance Pay (Cuenta de Fondos).
+* **Método de Pago:** Binance Pay (Cuenta de Fondos USDT).
 * **ID de Orden Binance:** `463818432017375232`.
 * **Beneficiario Verificado:** Alias: `AOI María Vanessa` (`mvjvillasmil@gmail.com`).
-* **Estatus Operativo:** Paquete agregado a despacho en Almacén Valencia con destino a Punto Fijo, Falcón.
+* **Estatus Operativo:** Paquete arribado a Almacén Valencia y despachado con destino a Punto Fijo, Falcón.
 
-> 🏁 **ESTATUS DE DEUDA:** **$0.00 USD**. Pasivo internacional completamente cerrado y cancelado.
+> 🏁 **ESTATUS DE DEUDA FLETE:** **$0.00 USD / USDT**. Pasivo de transporte marítimo internacional 100% liquidado y en cero.
+
+---
+
+## 📦 13. COMPRA DE INSUMOS DE EMBALAJE 10K (30/11/2026 - MERCADO LIBRE)
+* **Fecha de Ejecución:** 30 de Noviembre, 2026.
+* **Proveedor:** Mercado Libre Venezuela (Banesco).
+* **Cuenta Origen:** Mercantil en Línea Personas (Tpago Cta Cte `••••4288`).
+* **Tasa Oficial de Cambio Aplicada:** **930,00 Bs / USD**.
+
+### Desglose de Pagos Ejecutados:
+1. **Bolsas Kraft Negras 20x12 (Medallas):**
+   * **Monto en USD:** **$16.00 USD**.
+   * **Monto Pagado en Bs:** **14.880,05 Bs**.
+   * **Nro. Referencia:** `533431980229` (Hora: 05:58:17).
+   * **Beneficiario:** Bolsa Kraft Mercado Libre V - 27.505.848 (0414-••••155 - Banesco).
+   * **Concepto:** `Pago Kraft 20x12`.
+
+2. **Bolsas Kraft Negras 20x30 (Franelas + Medalla / Kit Completo):**
+   * **Monto en USD:** **$34.00 USD**.
+   * **Monto Pagado en Bs:** **31.620,11 Bs**.
+   * **Nro. Referencia:** `633431915081` (Hora: 05:44:15).
+   * **Beneficiario:** Bolsa Kraft Negra V - 13.246.437 (0412-925.29.36 - Banesco).
+   * **Concepto:** `Pago Kraft 20x30`.
+
+### Resumen Contable Embalaje 10K:
+* **Gasto Total en Bolívares:** **46.500,16 Bs**.
+* **Gasto Total Equivalente en USD:** **$50.00 USD**.
+* **Estatus Operativo:** Insumos 100% pagados y cancelados. Fondos descontados del presupuesto operativo de embalaje.
+
+---
+
+## 🎽 14. LIQUIDACIÓN TOTAL CONFECCIÓN DE FRANELAS 10K (GYG ESTAMPADOS)
+* **Proveedor:** GYG Estampados (Giuseppe Pinto - Banesco Cta `*8920`).
+* **Volumen Confeccionado:** **63 piezas** (Franelas con mangas y franelillas olímpicas).
+* **Cuenta Origen:** Mercantil Cta Corriente `*4288` (Jacquespierre Petit).
+
+### Desglose de Pagos (Anticipo + Finiquito):
+1. **Primer Pago / Anticipo (23/11/2026 - 17:43 hrs):**
+   * **Monto en Bs:** **314.127,73 Bs**.
+   * **Nro. Referencia:** `20471334207`.
+   * **Concepto:** `pago 75 de franelas y franeli`.
+2. **Segundo Pago / Liquidación Total (29/11/2026 - 15:33 hrs):**
+   * **Monto en Bs:** **143.024,56 Bs**.
+   * **Nro. Referencia:** `20475729564`.
+   * **Concepto:** `pago total de franelas`.
+
+### Resumen Contable Franelas 10K:
+* **Monto Total Pagado en Bolívares:** **457.152,29 Bs**.
+* **Monto Total Equivalente en USD:** **~$491.56 USD** (a tasa referencia ~930 Bs/$).
+* **Costo Real por Pieza Confeccionada:** **~$7.80 USD c/u**. (¡Excelente precio de taller!).
+* **Estatus de Fabricación:** **100% PAGADO Y LIQUIDADO**.
+* **Pendiente por Registrar:** Costo de la encomienda / flete de las franelas hasta Punto Fijo (MRW / Tealca / ZOOM).
+
+---
+
+## 🏭 15. PRODUCCIÓN Y COMPRA DE MEDALLAS DE METAL 10K (ALIBABA CHINA)
+* **Fecha de Compra:** Viernes 31 de Julio de 2026.
+* **Comercio:** `Alibaba.com Luxembourg LU`.
+* **Monto Inicial Registrado en Zinli:** **$248.21 USD** (Ref: `317496819944`).
+* **Volumen Fabricado:** 100 medallas macizas de metal en relieve 3D + lanyards azules (Edición Especial 10K 2026).
+* **Estatus de Pago:** **100% CANCELADO Y LIQUIDADO**.
+* **Balance de Deuda con Fábrica en China:** **$0.00 USD** (Sin pasivos pendientes).
+* **Flete Internacional Asociado:** **$60.00 USDT** cancelados vía Binance Pay a Air Ocean Import (Sección 12).
+
+---
+
+## 🔢 16. PROYECCIÓN Y PRESUPUESTO DORSALES PERSONALIZADOS (CINDY)
+* **Proveedor:** Cindy (Diseño e impresión de dorsales oficiales numerados).
+* **Costo Estimado:** **$30.00 – $35.00 USD** (por el lote de 100 dorsales con nombre).
+* **Condición Operativa:** Mandar a imprimir una vez cerrada la lista definitiva de los 100 atletas del 10K.
+* **Estatus:** Presupuesto aprobado y pendiente por ejecutar en la fase final de empaque.
+
+
+

@@ -458,7 +458,7 @@
                                 <span class="bg-[#00D2FF]/20 text-[#00D2FF] text-[9px] px-2 py-0.5 rounded-full border border-[#00D2FF]/40 font-mono">CORTE EN TALLER EN CURSO</span>
                             </p>
                             <p class="text-slate-300">
-                                La lista oficial de confección para franelillas y franelas técnicas ha sido enviada a fábrica para garantizar la producción y entrega a tiempo. Únicamente se encuentran disponibles los últimos cupos para la <strong class="text-emerald-400 font-bold">Medalla 3D de Colección ($25.00 USD)</strong>, con opción de apartar hoy con solo <strong class="text-[#00D2FF] font-bold">$10.00 USD</strong> hasta agotar el lote de 100 medallas físicas de metal esmaltado.
+                                La lista oficial de confección para franelillas y franelas técnicas ha sido enviada a fábrica para garantizar la producción y entrega a tiempo. Únicamente se encuentran disponibles los últimos cupos para la <strong class="text-emerald-400 font-bold">Medalla 3D de Colección ($25.00 USD)</strong> en pago completo hasta agotar el lote de 100 medallas físicas de metal esmaltado.
                             </p>
                         </div>
                     </div>
@@ -500,18 +500,23 @@
             <div id="seccion-upgrade-10k" class="bg-gradient-to-br from-[#00102A] to-slate-900 p-6 rounded-[2rem] text-white">
                 <h3 class="text-[#00D2FF] font-black text-sm uppercase tracking-widest mb-3">Esquema de Pago Especial</h3>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    <label id="card-pago-inicial-10k" class="cursor-pointer flex items-start gap-3 bg-[#00D2FF]/15 border-2 border-[#00D2FF] p-4 rounded-2xl transition-all shadow-lg ring-2 ring-[#00D2FF]/30 active:scale-[0.99]">
-                        <input type="radio" name="opcion10k" value="inicial" onchange="actualizarTotal()" checked class="w-6 h-6 mt-0.5 accent-[#00D2FF] cursor-pointer">
-                        <div>
-                            <span class="text-xs md:text-sm font-black text-white uppercase block">Abonar Inicial ($10)</span>
-                            <span id="label-abono-dinamico" class="text-[#00D2FF] block font-bold text-[11px] mt-0.5">Calculando...</span>
+                    <label id="card-pago-inicial-10k" class="cursor-not-allowed flex items-start gap-3 bg-slate-900/80 border border-white/10 p-4 rounded-2xl opacity-55 relative overflow-hidden select-none">
+                        <input type="radio" name="opcion10k" value="inicial" disabled class="w-6 h-6 mt-0.5 accent-slate-500 cursor-not-allowed">
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between gap-2 flex-wrap">
+                                <span class="text-xs md:text-sm font-black text-slate-400 uppercase line-through">Abonar Inicial ($10)</span>
+                                <span class="bg-red-500/20 border border-red-500/40 text-red-400 text-[9px] font-mono font-black uppercase px-2 py-0.5 rounded-full">
+                                    CERRADO · 30 NOV
+                                </span>
+                            </div>
+                            <span id="label-abono-dinamico" class="text-slate-500 block font-medium text-[11px] mt-1 line-through">Plazo de abonos finalizado</span>
                         </div>
                     </label>
-                    <label id="card-pago-completo-10k" class="cursor-pointer flex items-start gap-3 bg-white/5 border border-white/20 p-4 rounded-2xl transition-all hover:border-[#00D2FF] active:scale-[0.99] opacity-75 hover:opacity-100">
-                        <input type="radio" name="opcion10k" value="completo" onchange="actualizarTotal()" class="w-6 h-6 mt-0.5 accent-[#00D2FF] cursor-pointer">
+                    <label id="card-pago-completo-10k" class="cursor-pointer flex items-start gap-3 bg-[#00D2FF]/15 border-2 border-[#00D2FF] p-4 rounded-2xl transition-all shadow-lg ring-2 ring-[#00D2FF]/30 active:scale-[0.99]">
+                        <input type="radio" name="opcion10k" value="completo" onchange="actualizarTotal()" checked class="w-6 h-6 mt-0.5 accent-[#00D2FF] cursor-pointer">
                         <div>
-                            <span class="text-xs md:text-sm font-black text-white uppercase block">Pagar 100% Completo</span>
-                            <span class="text-slate-300 block font-medium text-[11px] mt-0.5">Saldas tu inscripción completa hoy.</span>
+                            <span class="text-xs md:text-sm font-black text-white uppercase block">Pagar 100% Completo ($25)</span>
+                            <span class="text-[#00D2FF] block font-bold text-[11px] mt-0.5">Saldas tu inscripción completa hoy.</span>
                         </div>
                     </label>
                 </div>

@@ -1224,23 +1224,23 @@ function initMedalla3DDrag() {
           <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500 shadow-[0_0_8px_#ef4444]"></span>
         </span>
         <span class="text-xs uppercase font-extrabold tracking-wider text-red-400" id="cupos-badge">
-          <span id="cupos-pct">84%</span> AGOTADO
+          <span id="cupos-pct">87%</span> AGOTADO
         </span>
       </div>
       <span class="text-[11px] font-bold text-white/90 bg-white/10 px-2 py-0.5 rounded-full border border-white/10 font-mono">
-        <span id="cupos-restantes" class="text-cyan-400 font-black">16</span> restantes
+        <span id="cupos-restantes" class="text-cyan-400 font-black">13</span> restantes
       </span>
     </div>
 
     <!-- Barra de progreso -->
     <div class="relative w-full rounded-full overflow-hidden bg-white/10 h-2">
       <div id="cupos-barra" class="h-full rounded-full transition-all duration-1000 ease-out"
-           style="width:84%;background:linear-gradient(90deg, #00D2FF 0%, #ff5757 100%);box-shadow: 0 0 10px rgba(255, 87, 87, 0.5);"></div>
+           style="width:87%;background:linear-gradient(90deg, #00D2FF 0%, #ff5757 100%);box-shadow: 0 0 10px rgba(255, 87, 87, 0.5);"></div>
     </div>
 
     <!-- Microcopy persuasivo para los próximos 2 meses -->
     <div class="flex items-center justify-between text-[10px] text-white/50 tracking-tight font-medium">
-      <span id="cupos-meta-text">84 inscritos de 100 cupos</span>
+      <span id="cupos-meta-text">87 inscritos de 100 cupos</span>
       <span class="text-amber-400/90 font-semibold flex items-center gap-1">
         <i class="fa-solid fa-stopwatch text-[9px]"></i> Cierre de lote oficial
       </span>
@@ -1321,7 +1321,7 @@ function cambiarKitShowcase(tipo) {
   }
 
   // 1. Render inmediato con caché o valor por defecto para cero parpadeo
-  const cachedInscritos = sessionStorage.getItem('rv_inscritos_10k') || '84';
+  const cachedInscritos = sessionStorage.getItem('rv_inscritos_10k') || '87';
   renderCupos(cachedInscritos);
 
   // 2. Consulta en vivo al backend conectado con Google Sheets

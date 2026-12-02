@@ -327,6 +327,22 @@
                 <p id="labelCarreraActual" class="font-black text-sm text-slate-500 mt-1">Procesando...</p>
             </div>
 
+            <!-- Aviso Directo Anti-Duplicados para quienes vienen a Abonar o Liquidar -->
+            <div class="bg-[#00102A] border border-[#00D2FF]/40 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-white shadow-lg">
+                <div class="flex items-center gap-3 text-left">
+                    <div class="w-9 h-9 rounded-xl bg-[#00D2FF]/20 border border-[#00D2FF]/50 flex items-center justify-center shrink-0 text-[#00D2FF]">
+                        <i class="fa-solid fa-money-bill-wave text-sm"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-black uppercase tracking-wide text-[#00D2FF]">¿Ya apartaste tu dorsal anteriormente?</p>
+                        <p class="text-[11px] text-slate-300 font-medium">Si solo vienes a pagar tu saldo restante, no llenes este formulario.</p>
+                    </div>
+                </div>
+                <button type="button" onclick="activarFlujo('ABONO')" class="w-full sm:w-auto bg-[#00D2FF] hover:bg-cyan-300 text-[#001E50] font-black text-[11px] uppercase tracking-wider px-4 py-2.5 rounded-xl transition-all shrink-0 shadow-md cursor-pointer">
+                    Ir a Liquidar Saldo <i class="fa-solid fa-arrow-right ml-1"></i>
+                </button>
+            </div>
+
             <div id="contenedor-visual-kit" class="bg-white p-6 md:p-10 rounded-[2.5rem] shadow-xl border border-slate-100">
                 <div class="flex flex-col items-center mb-4">
                     <span class="text-[#00D2FF] font-black text-xs uppercase tracking-widest mb-1">Edición Especial 10K · The Iron Series</span>
@@ -632,8 +648,23 @@
             <div id="seccion-logistica" class="bg-white p-8 rounded-[2.5rem] shadow-xl border border-slate-100">
                 <h3 class="text-[#001E50] font-black text-xl mb-6 uppercase italic border-b pb-2">Datos de Envío / Logística</h3>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div class="flex flex-col gap-1"><label class="text-[10px] font-bold text-slate-400">Cédula de Identidad <span class="req">*</span></label><input type="text" id="cedulaCampos" class="bg-slate-50 border rounded-xl px-4 py-2.5 font-bold" required></div>
+                    <div class="flex flex-col gap-1"><label class="text-[10px] font-bold text-slate-400">Cédula de Identidad <span class="req">*</span></label><input type="text" id="cedulaCampos" onblur="verificarCedulaDuplicada10K()" oninput="programarVerificacionCedula10K()" class="bg-slate-50 border rounded-xl px-4 py-2.5 font-bold" required></div>
                     <div class="flex flex-col gap-1"><label class="text-[10px] font-bold text-slate-400">Nombre Completo <span class="req">*</span></label><input type="text" id="nombreEnvio" class="bg-slate-50 border rounded-xl px-4 py-2.5 font-bold" required></div>
+                    
+                    <!-- Alerta Dinámica Anti-Duplicados por Cédula -->
+                    <div id="alerta-duplicado-10k" class="hidden md:col-span-2 bg-[#00102A] border-2 border-[#00D2FF] rounded-2xl p-4 text-white shadow-xl animate-fade-in">
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                            <div class="space-y-1">
+                                <p id="titulo-duplicado-10k" class="text-xs font-black uppercase tracking-wide text-[#00D2FF] flex items-center gap-1.5">
+                                    <i class="fa-solid fa-triangle-exclamation text-amber-400"></i> ¡Cédula ya registrada en 10K!
+                                </p>
+                                <p id="texto-duplicado-10k" class="text-[11px] text-slate-200 leading-snug" style="text-align: justify; text-justify: inter-word; hyphens: none; word-break: normal;"></p>
+                            </div>
+                            <button type="button" id="btn-ir-abono-duplicado" onclick="irAAbonoDesdeAlerta()" class="w-full sm:w-auto bg-emerald-400 hover:bg-emerald-300 text-[#001E50] font-black text-[11px] uppercase tracking-wider px-4 py-2.5 rounded-xl transition-all shrink-0 shadow-lg cursor-pointer">
+                                Liquidar mi Saldo <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
                     
                     <div class="flex flex-col gap-1"><label class="text-[10px] font-bold text-slate-400">Género / Sexo <span class="req">*</span></label>
                         <select id="generoAtleta" class="bg-slate-50 border rounded-xl px-4 py-2.5 font-bold">
@@ -1631,6 +1662,75 @@
             }
         }
 
+        let timerVerifCedula10K = null;
+        let registroDuplicado10k = null;
+        let ultimaCedulaVerificada10K = '';
+
+        function programarVerificacionCedula10K() {
+            clearTimeout(timerVerifCedula10K);
+            const ci = (document.getElementById('cedulaCampos')?.value || '').replace(/\D/g, '').trim();
+            if (ci.length < 6) {
+                registroDuplicado10k = null;
+                document.getElementById('alerta-duplicado-10k')?.classList.add('hidden');
+                return;
+            }
+            timerVerifCedula10K = setTimeout(() => verificarCedulaDuplicada10K(), 600);
+        }
+
+        async function verificarCedulaDuplicada10K() {
+            if (flujoActual !== '10K') return;
+            const ci = (document.getElementById('cedulaCampos')?.value || '').replace(/\D/g, '').trim();
+            const alerta = document.getElementById('alerta-duplicado-10k');
+            if (!alerta || ci.length < 6) {
+                registroDuplicado10k = null;
+                if (alerta) alerta.classList.add('hidden');
+                return;
+            }
+            if (ci === ultimaCedulaVerificada10K && registroDuplicado10k !== undefined) return;
+            ultimaCedulaVerificada10K = ci;
+
+            try {
+                const res = await fetch(`${urlConsultaAtleta}?ci=${encodeURIComponent(ci)}&t=${Date.now()}`);
+                if (!res.ok) return;
+                const data = await res.json();
+                const regs = Array.isArray(data.registros) ? data.registros : [];
+                const reg10k = regs.find(r => r.edicion === '10k' || (r.carrera && r.carrera.includes('10K')));
+
+                if (reg10k) {
+                    registroDuplicado10k = reg10k;
+                    const titulo = document.getElementById('titulo-duplicado-10k');
+                    const texto = document.getElementById('texto-duplicado-10k');
+                    const btnIr = document.getElementById('btn-ir-abono-duplicado');
+
+                    if (!reg10k.esSolvente && reg10k.saldoNum > 0) {
+                        titulo.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-amber-400"></i> ¡Ya tienes el Dorsal #${reg10k.dorsal} en esta 10K!`;
+                        texto.innerHTML = `Hola <b>${reg10k.nombre}</b>, detectamos que ya apartaste tu cupo y tienes un saldo pendiente de <b class="text-emerald-400">$${reg10k.saldoNum.toFixed(2)} USD</b>. No llenes una inscripción nueva; liquida tu saldo directo en el Portal de Abonos.`;
+                        btnIr.classList.remove('hidden');
+                    } else {
+                        titulo.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400"></i> ¡Tu Dorsal #${reg10k.dorsal} ya está 100% Solvente!`;
+                        texto.innerHTML = `Hola <b>${reg10k.nombre}</b>, ya estás inscrito(a) y solvente en esta Edición 10K. No necesitas volver a registrarte (si estás inscribiendo a un amigo o familiar, coloca la cédula de esa otra persona).`;
+                        btnIr.classList.add('hidden');
+                    }
+                    alerta.classList.remove('hidden');
+                } else {
+                    registroDuplicado10k = null;
+                    alerta.classList.add('hidden');
+                }
+            } catch (e) {
+                console.warn("Verificación silenciosa de cédula:", e);
+            }
+        }
+
+        function irAAbonoDesdeAlerta() {
+            const ci = (document.getElementById('cedulaCampos')?.value || '').replace(/\D/g, '').trim();
+            activarFlujo('ABONO');
+            const inputConsulta = document.getElementById('cedulaConsulta');
+            if (inputConsulta && ci) {
+                inputConsulta.value = ci;
+                consultarSaldoServidor();
+            }
+        }
+
         function procesarInscripcion() {
             // Protección Anti-Bot Silenciosa (Grow Studio Honeypot)
             const hpVal = document.getElementById('website_url_hp')?.value;
@@ -1646,6 +1746,14 @@
 
             if(!acepto) return alert("⚠️ Acepta el reglamento.");
             if(!refPago || !fechaPago) return alert("⚠️ Faltan datos de pago.");
+
+            if (flujoActual === '10K' && registroDuplicado10k && !registroDuplicado10k.esSolvente && registroDuplicado10k.saldoNum > 0) {
+                const irAbono = confirm(`⚠️ ¡ATENCIÓN ${registroDuplicado10k.nombre}!\n\nYa tienes el Dorsal #${registroDuplicado10k.dorsal} registrado con un saldo pendiente de $${registroDuplicado10k.saldoNum.toFixed(2)} USD.\n\n¿Deseas ir al Portal de Abonos para liquidar ese saldo en lugar de crear una inscripción duplicada?`);
+                if (irAbono) {
+                    irAAbonoDesdeAlerta();
+                    return;
+                }
+            }
 
             let cedulaFinal, nombre, tel, genero, estado, ciudad, agencia, direccion;
             let reservaText = "NO"; 

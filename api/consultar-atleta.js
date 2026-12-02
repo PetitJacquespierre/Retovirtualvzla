@@ -817,6 +817,7 @@ export default async function handler(req, res) {
                         const idxCarrera = headers.findIndex(h => h.includes('carrera'));
                         const idxSaldo = headers.findIndex(h => h.includes('saldopendiente') || h.includes('saldo'));
                         const idxTextil = headers.findIndex(h => h.includes('textil'));
+                        const idxFranelaExtra = headers.findIndex(h => h.includes('franelaextra') || h.includes('extra'));
                         const idxTotal = headers.findIndex(h => h.includes('total'));
                         const idxReserva = headers.findIndex(h => h.includes('reserva'));
                         const idxGeneroAtleta = headers.findIndex(h => h.includes('genero') || h.includes('sexo'));
@@ -877,6 +878,13 @@ export default async function handler(req, res) {
                                 const dFormateado = (col[idxDorsal] && col[idxDorsal] !== 'ABONO') ? String(col[idxDorsal]).replace(/\D/g, '').padStart(3, '0') : (prev ? prev.dorsal : 'S/N');
                                 const nombreFormateado = normalizarNombre(col[idxNombre], filaCI, dFormateado);
 
+                                const rawTextil = (idxTextil !== -1 && col[idxTextil] && col[idxTextil] !== 'N/A') ? col[idxTextil].trim() : '';
+                                const rawExtra = (idxFranelaExtra !== -1 && col[idxFranelaExtra]) ? col[idxFranelaExtra].trim() : '';
+                                const tieneExtra = rawExtra && rawExtra.toLowerCase() !== 'no' && rawExtra.toLowerCase() !== 'n/a';
+                                const textilCombinado = rawTextil
+                                    ? (tieneExtra ? `${rawTextil} + Adicional: ${rawExtra}` : rawTextil)
+                                    : (tieneExtra ? `Adicional: ${rawExtra}` : (prev ? prev.textil : ''));
+
                                 const nuevoReg = {
                                     dorsal: dFormateado,
                                     nombre: nombreFormateado,
@@ -887,7 +895,7 @@ export default async function handler(req, res) {
                                     saldoNum: montoNum,
                                     saldoRaw: valorSaldoRaw,
                                     esSolvente: esSolv || montoNum <= 0,
-                                    textil: (col[idxTextil] && col[idxTextil] !== 'N/A') ? col[idxTextil] : (prev ? prev.textil : ''),
+                                    textil: textilCombinado,
                                     reserva: (idxReserva !== -1 && col[idxReserva] && col[idxReserva] !== 'NO') ? col[idxReserva] : (prev ? prev.reserva : ''),
                                     genero: (rawGen && rawGen !== 'N/A') ? generoFormateado : (prev ? prev.genero : 'MASCULINO')
                                 };

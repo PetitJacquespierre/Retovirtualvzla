@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Descarga tu Dorsal Digital 10K | Reto Virtual Venezuela</title>
+  <meta name="description" content="Ingresa tu cédula y descarga tu dorsal oficial digital de la Edición Especial 10K de Reto Virtual Venezuela listo para compartir en redes." />
+  <meta property="og:title" content="Descarga tu Dorsal Oficial 10K | Reto Virtual VZLA" />
+  <meta property="og:description" content="Busca tu número con tu cédula, descarga tu dorsal digital en alta resolución y compártelo en tus historias." />
+  <meta property="og:image" content="https://www.retovirtualvzla.com/img/og-banner.jpeg" />
+  <link rel="icon" type="image/webp" href="img/favicon.webp" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Montserrat:ital,wght@0,700;0,800;0,900;1,900&family=Oswald:wght@700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-obsidian: #070709;
+      --surface: rgba(15, 17, 24, 0.88);
+      --border-top: rgba(255, 255, 255, 0.18);
+      --border-side: rgba(255, 255, 255, 0.06);
+      --border-bottom: rgba(255, 255, 255, 0.05);
+      --titanium: #F4F4F6;
+      --muted: #9499A6;
+      --cyan: #00D2FF;
+      --magenta: #FF007F;
+      --navy: #0B132B;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-obsidian);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(0, 210, 255, 0.14), transparent 70%),
+        radial-gradient(ellipse 60% 40% at 90% 100%, rgba(255, 0, 127, 0.10), transparent 70%);
+      color: var(--titanium);
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Film Grain sutil (2.5%) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Top bar arquitectónica */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 20px;
+      margin-bottom: 36px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--titanium);
+    }
+
+    .brand img {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .brand-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      padding: 5px 12px;
+      border: 1px solid rgba(0, 210, 255, 0.28);
+      border-radius: 999px;
+      background: rgba(0, 210, 255, 0.07);
+    }
+
+    .back-link {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 8px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      transition: all 0.25s ease;
+    }
+
+    .back-link:hover {
+      color: var(--titanium);
+      border-color: rgba(255, 255, 255, 0.25);
+      transform: translateY(-1px);
+    }
+
+    /* Layout Asimétrico (Editorial Suizo / Bento 5 + 7) */
+    .grid-main {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .grid-main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Tarjeta con iluminación física cenital */
+    .card-studio {
+      background: linear-gradient(180deg, rgba(22, 24, 34, 0.78) 0%, rgba(11, 12, 18, 0.94) 100%);
+      border: 1px solid var(--border-side);
+      border-top-color: var(--border-top);
+      border-bottom-color: var(--border-bottom);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow:
+        0 1px 0 0 rgba(255, 255, 255, 0.05) inset,
+        0 24px 48px -18px rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(16px);
+    }
+
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot-live {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10B981;
+      box-shadow: 0 0 8px #10B981;
+    }
+
+    h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    h1 span {
+      color: var(--magenta);
+    }
+
+    .lead {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--muted);
+      margin-bottom: 24px;
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: none;
+      word-break: normal;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .input-ci {
+      width: 100%;
+      background: #06080E;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 14px 16px;
+      color: var(--titanium);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .input-ci:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(0, 210, 255, 0.16);
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, #00D2FF 0%, #0099FF 100%);
+      color: #040814;
+      border: none;
+      border-radius: 12px;
+      padding: 15px 20px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 25px -6px rgba(0, 210, 255, 0.45);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .status-box {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.5;
+      display: none;
+    }
+
+    .status-box.is-error {
+      display: block;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #FCA5A5;
+    }
+
+    .status-box.is-success {
+      display: block;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6EE7B7;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+    }
+
+    .meta-specs {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .spec-item {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .spec-item strong {
+      display: block;
+      color: var(--titanium);
+      font-size: 13px;
+      margin-top: 2px;
+    }
+
+    /* Panel derecho: Lienzo del Dorsal */
+    .preview-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .preview-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .canvas-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 14 / 9.5;
+      background: #0B0D14;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    #dorsalCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .actions-row {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .actions-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .btn-download {
+      background: linear-gradient(135deg, #FF007F 0%, #D9006C 100%);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 12px;
+      padding: 15px 22px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-download:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 26px -6px rgba(255, 0, 127, 0.5);
+    }
+
+    .btn-download:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--titanium);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 15px 18px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .footer-note {
+      margin-top: 32px;
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: rgba(148, 153, 166, 0.7);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <a href="index.html" class="brand">
+        <img src="img/RV_logo_horizontal_oficial.webp" alt="Reto Virtual Venezuela" onerror="this.style.display='none'" />
+        <span class="brand-tag">Dorsal Digital // 10K</span>
+      </a>
+      <a href="index.html" class="back-link">← Volver al inicio</a>
+    </header>
+
+    <main class="grid-main">
+      <!-- Columna Izquierda: Buscador por Cédula -->
+      <section class="card-studio">
+        <div class="eyebrow">
+          <span class="dot-live"></span>
+          <span>Edición Especial 10K • 11 Dic 2026</span>
+        </div>
+
+        <h1>Descarga tu <span>Dorsal</span> Oficial</h1>
+
+        <p class="lead">
+          Ingresa tu número de cédula sin puntos ni guiones para generar al instante tu dorsal personalizado en alta resolución y compartirlo en tus historias.
+        </p>
+
+        <form id="dorsalForm" novalidate>
+          <div class="form-group">
+            <label for="ciInput">Cédula de Identidad</label>
+            <input
+              id="ciInput"
+              class="input-ci"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              placeholder="Ej: 24567890"
+              maxlength="12"
+              required
+            />
+          </div>
+
+          <button type="submit" id="btnBuscar" class="btn-primary">
+            Buscar mi Dorsal
+          </button>
+        </form>
+
+        <div id="statusBox" class="status-box" role="status" aria-live="polite"></div>
+
+        <div class="meta-specs">
+          <div class="spec-item">
+            FORMATO
+            <strong>PNG Alta Res (14×9.5)</strong>
+          </div>
+          <div class="spec-item">
+            ARRANQUE OFICIAL
+            <strong>11 DIC 2026</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- Columna Derecha: Vista Previa en Vivo & Descarga -->
+      <section class="card-studio">
+        <div class="preview-header">
+          <span class="preview-title" id="previewLabel">[ VISTA PREVIA // MODELO OFICIAL ]</span>
+          <span class="brand-tag" id="badgeDorsal">DORSAL #000</span>
+        </div>
+
+        <div class="canvas-frame">
+          <canvas id="dorsalCanvas" width="1654" height="1122"></canvas>
+        </div>
+
+        <div class="actions-row">
+          <button type="button" id="btnDescargar" class="btn-download" disabled>
+            Descargar mi Dorsal (PNG)
+          </button>
+          <button type="button" id="btnCopiarLink" class="btn-secondary">
+            Copiar Link
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer-note">
+      Reto Virtual Venezuela • Fundado por Jacquespierre Petit (Grow Studio)
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('dorsalCanvas');
+      const ctx = canvas.getContext('2d');
+      const form = document.getElementById('dorsalForm');
+      const ciInput = document.getElementById('ciInput');
+      const btnBuscar = document.getElementById('btnBuscar');
+      const btnDescargar = document.getElementById('btnDescargar');
+      const btnCopiarLink = document.getElementById('btnCopiarLink');
+      const statusBox = document.getElementById('statusBox');
+      const previewLabel = document.getElementById('previewLabel');
+      const badgeDorsal = document.getElementById('badgeDorsal');
+
+      // Mapa curado de dorsales oficiales (Primer Nombre + Primer Apellido)
+      const DORSALES_CURADOS = {
+        "000": "JACQUESPIERRE PETIT",
+        "001": "AMÉRICA CORREA",
+        "002": "VANESSA HENRÍQUEZ",
+        "003": "DINA BERGO",
+        "004": "JHONY PARRA",
+        "005": "OSWALDO GUANIPA",
+        "006": "ZARAHYT PAEZ",
+        "007": "JEICAR NORIEGA",
+        "008": "LEO VERA",
+        "009": "MARÍA ÁVILA",
+        "010": "EFRAÍN OLIVARES",
+        "011": "JOSE VIZCAYA",
+        "012": "ELVIS GARCÍA",
+        "014": "MIGUEL REYES",
+        "015": "LUIS VILLEGAS",
+        "016": "MATYOLY MOLINA",
+        "017": "ESTHER GARCÍA",
+        "018": "ERICK VENTURA",
+        "019": "HOWIE GUEVARA",
+        "020": "LENIS RODRÍGUEZ",
+        "021": "ANGELO REVILLA",
+        "022": "KATHERINE CASTILLO",
+        "023": "ARMANDO GARCÍA",
+        "024": "SIMON RAMIREZ",
+        "025": "CARLOS GOITIA",
+        "026": "PETER SYMONS",
+        "027": "GLENDA LOWRY",
+        "028": "CAROL PUCHALSKI",
+        "029": "JOSÉ AYRAM",
+        "030": "ISABEL CARREÑO",
+        "031": "JUAN COY",
+        "032": "DEIRYS GRATEROL",
+        "033": "YINI BARON",
+        "034": "JHOAN RODRÍGUEZ",
+        "035": "YOSKANI GONZÁLEZ",
+        "036": "ALONSO MELENDEZ",
+        "037": "YSIS CORONADO",
+        "038": "DIGNA RUIZ",
+        "039": "JENNY LAMON",
+        "040": "LUIS VALDIVIESO",
+        "041": "FRANCHESCA VILLANUEVA",
+        "042": "JUAN TOLOZA",
+        "043": "JULLY POLANCO",
+        "044": "EGLIC AGUILLON",
+        "045": "CARLOS HENRIQUEZ",
+        "046": "INDIRA GUTIERREZ",
+        "047": "IBRAHIM JIMÉNEZ",
+        "048": "LUIS ESCOBAR",
+        "049": "ANDRÉS MENDEZ",
+        "050": "CARLOS NATERA",
+        "051": "KELLY CASTRO",
+        "052": "MIGUEL VANEGAS",
+        "053": "YOMAIRA MOGOLLÓN",
+        "054": "RAINER LOPEZ",
+        "055": "KARIN ABREU",
+        "056": "MARÍA ORTEGA",
+        "057": "ADDEL PERDOMO",
+        "058": "MARYOLY SEMEJAL",
+        "059": "HENYER MOLINA",
+        "060": "PEDRO MEDINA",
+        "061": "SANDER MOLINA",
+        "062": "ÁNGEL GODOY",
+        "063": "ARAMIS VERA",
+        "064": "ELIZABETH PAREDES",
+        "065": "KARLA PEREZ",
+        "066": "LUIS GARCÍA",
+        "067": "CÉSAR SANGUINO",
+        "068": "NODIL MOYA",
+        "069": "LUIS SULBARAN",
+        "070": "EDWARD DI MURO",
+        "071": "ANDREA MALTESE",
+        "072": "BREIDENBACH ADRIAN",
+        "073": "YASELYS GARCIA",
+        "074": "SANTIAGO GUZMAN",
+        "075": "GUSTAVO GOMEZ",
+        "076": "MARIELY UZCÁTEGUI",
+        "077": "HECTOR MELENDEZ",
+        "078": "ARGENIS FERNANDEZ",
+        "079": "DARCY PAREDES",
+        "080": "ALBERTO ISTÚRIZ",
+        "081": "LISBETH MILANES",
+        "082": "JUAN MONTES",
+        "083": "RAFAEL VARGAS-FALCON",
+        "084": "JESÚS PARRA",
+        "085": "XAMARA VILLARREAL",
+        "086": "MARÍA MONTERO",
+        "087": "LEVER MATOS"
+      };
+
+      const bgImg = new Image();
+      bgImg.src = 'img/dorsal-10k-limpio.jpg';
+
+      let currentDorsal = '000';
+      let currentName = 'NOMBRE APELLIDO';
+      let isReadyToDownload = false;
+
+      function extraerPrimerNombreApellido(nombreCompleto) {
+        const partes = String(nombreCompleto || '').trim().split(/\s+/).filter(Boolean);
+        if (partes.length === 0) return 'CORREDOR';
+        if (partes.length <= 2) return partes.join(' ').toUpperCase();
+        // Si tiene 3 palabras, suele ser 1 nombre + 2 apellidos o 2 nombres + 1 apellido;
+        // si tiene 4+, tomamos palabra 1 (primer nombre) y palabra 3 (primer apellido).
+        if (partes.length >= 4) {
+          return `${partes[0]} ${partes[2]}`.toUpperCase();
+        }
+        return `${partes[0]} ${partes[1]}`.toUpperCase();
+      }
+
+      async function renderDorsal(numero, nombre) {
+        await document.fonts.ready;
+        try {
+          await Promise.all([
+            document.fonts.load('460px "Anton"'),
+            document.fonts.load('700 116px "Oswald"')
+          ]);
+        } catch (_) {}
+
+        const W = canvas.width;   // 1654
+        const H = canvas.height;  // 1122
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, W, H);
+
+        // Dibujar plantilla limpia recortando bordes negros laterales y franja inferior,
+        // manteniendo el borde superior intacto (mismo encuadre 109% x 108% del PDF).
+        if (bgImg.complete && bgImg.naturalWidth > 0) {
+          const drawW = W * 1.09;
+          const drawH = H * 1.08;
+          const drawX = (W - drawW) / 2;
+          const drawY = 0;
+          ctx.drawImage(bgImg, drawX, drawY, drawW, drawH);
+        }
+
+        // 1. Número del dorsal (Anton italic, #0B132B con resplandor celeste)
+        ctx.save();
+        ctx.font = 'italic 460px "Anton", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#0B132B';
+        ctx.shadowColor = 'rgba(0, 212, 255, 0.78)';
+        ctx.shadowBlur = 26;
+        ctx.shadowOffsetX = 0;
+        ctx.shadowOffsetY = 0;
+
+        // Ligera inclinación paralela al diseño original
+        ctx.translate(W / 2, H * 0.51);
+        ctx.transform(1, 0, -0.07, 1, 0, 0);
+        ctx.fillText(numero, 0, 0);
+        ctx.restore();
+
+        // 2. Nombre y Apellido (Oswald bold, #FF007F, más alto y centrado)
+        const textoNombre = String(nombre || '').toUpperCase().trim();
+        if (textoNombre) {
+          let fontSize = 116;
+          if (textoNombre.length > 20) fontSize = 88;
+          else if (textoNombre.length > 16) fontSize = 100;
+
+          ctx.save();
+          ctx.font = `700 ${fontSize}px "Oswald", sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = '#FF007F';
+          ctx.translate(W / 2, H * 0.75);
+          ctx.scale(1, 1.14);
+          ctx.fillText(textoNombre, 0, 0, W * 0.84);
+          ctx.restore();
+        }
+      }
+
+      bgImg.onload = () => {
+        renderDorsal(currentDorsal, currentName);
+      };
+      if (bgImg.complete) {
+        renderDorsal(currentDorsal, currentName);
+      }
+
+      function showStatus(msg, type) {
+        statusBox.textContent = msg;
+        statusBox.className = 'status-box ' + (type === 'error' ? 'is-error' : 'is-success');
+      }
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const ci = ciInput.value.replace(/\D/g, '').trim();
+        if (ci.length < 5) {
+          showStatus('Por favor ingresa un número de cédula válido.', 'error');
+          return;
+        }
+
+        btnBuscar.disabled = true;
+        btnBuscar.textContent = 'Buscando...';
+        statusBox.className = 'status-box';
+
+        try {
+          const resp = await fetch(`/api/consultar-atleta?edicion=10k&ci=${encodeURIComponent(ci)}`);
+          if (!resp.ok) throw new Error('Error de conexión con el servidor.');
+          const data = await resp.json();
+
+          if (!data.encontrado || !data.registros || data.registros.length === 0) {
+            showStatus('No encontramos ningún dorsal 10K asociado a esa cédula. Verifica los dígitos o contáctanos por WhatsApp.', 'error');
+            btnDescargar.disabled = true;
+            isReadyToDownload = false;
+            return;
+          }
+
+          const reg = data.registros[0];
+          const numDorsal = (reg.dorsal && reg.dorsal !== 'S/N') ? String(reg.dorsal).padStart(3, '0') : 'S/N';
+          if (numDorsal === 'S/N') {
+            showStatus('Tu inscripción aparece en proceso sin número de dorsal asignado aún. Escríbenos por WhatsApp para asignarlo.', 'error');
+            btnDescargar.disabled = true;
+            return;
+          }
+
+          const nombreFinal = DORSALES_CURADOS[numDorsal] || extraerPrimerNombreApellido(reg.nombre);
+
+          currentDorsal = numDorsal;
+          currentName = nombreFinal;
+          await renderDorsal(currentDorsal, currentName);
+
+          previewLabel.textContent = `[ DORSAL OFICIAL // ${currentName} ]`;
+          badgeDorsal.textContent = `DORSAL #${currentDorsal}`;
+          btnDescargar.disabled = false;
+          isReadyToDownload = true;
+
+          showStatus(`¡Listo! Dorsal #${currentDorsal} encontrado para ${currentName}. Ya puedes descargarlo.`, 'success');
+        } catch (err) {
+          showStatus('No pudimos consultar en este momento. Intenta de nuevo en unos segundos.', 'error');
+        } finally {
+          btnBuscar.disabled = false;
+          btnBuscar.textContent = 'Buscar mi Dorsal';
+        }
+      });
+
+      btnDescargar.addEventListener('click', () => {
+        if (!isReadyToDownload) return;
+        const safeName = currentName.replace(/\s+/g, '-').replace(/[^A-Z0-9\-ÁÉÍÓÚÑ]/gi, '');
+        const link = document.createElement('a');
+        link.download = `Dorsal-${currentDorsal}-${safeName}.png`;
+        link.href = canvas.toDataURL('image/png', 1.0);
+        link.click();
+      });
+
+      btnCopiarLink.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          const orig = btnCopiarLink.textContent;
+          btnCopiarLink.textContent = '¡Link copiado!';
+          setTimeout(() => { btnCopiarLink.textContent = orig; }, 2000);
+        } catch (_) {}
+      });
+    })();
+  </script>
+</body>
+</html>

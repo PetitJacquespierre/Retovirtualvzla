@@ -13,6 +13,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Montserrat:ital,wght@0,700;0,800;0,900;1,900&family=Oswald:wght@700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 
   <style>
     :root {
@@ -58,38 +60,13 @@
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    .container {
+    .container-dorsal {
       position: relative;
       z-index: 1;
       max-width: 1120px;
       margin: 0 auto;
-      padding: 28px 20px 64px;
-    }
-
-    /* Top bar arquitectónica */
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 20px;
-      margin-bottom: 36px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: var(--titanium);
-    }
-
-    .brand img {
-      height: 36px;
-      width: auto;
-      object-fit: contain;
+      padding: 40px 20px 64px;
+      width: 100%;
     }
 
     .brand-tag {
@@ -104,21 +81,10 @@
       background: rgba(0, 210, 255, 0.07);
     }
 
-    .back-link {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      color: var(--muted);
-      text-decoration: none;
-      padding: 8px 14px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 10px;
-      transition: all 0.25s ease;
-    }
-
-    .back-link:hover {
-      color: var(--titanium);
-      border-color: rgba(255, 255, 255, 0.25);
-      transform: translateY(-1px);
+    .chameleon-text {
+      background: linear-gradient(90deg, #00D2FF, #FFFFFF, #FF007F);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     /* Layout Asimétrico (Editorial Suizo / Bento 5 + 7) */
@@ -405,15 +371,94 @@
     }
   </style>
 </head>
-<body>
-  <div class="container">
-    <header class="topbar">
-      <a href="index.html" class="brand">
-        <img src="img/RV_logo_horizontal_oficial.webp" alt="Reto Virtual Venezuela" onerror="this.style.display='none'" />
-        <span class="brand-tag">Dorsal Digital // 10K</span>
-      </a>
-      <a href="index.html" class="back-link">← Volver al inicio</a>
-    </header>
+<body class="flex flex-col min-h-screen">
+  <div class="bg-[#001E50] text-white py-2 text-center text-[10px] font-bold uppercase tracking-[0.4em] z-50 relative border-b border-white/10">
+      DORSAL DIGITAL OFICIAL 10K • RETO VIRTUAL VZLA
+  </div>
+
+  <nav class="bg-[#001E50] sticky top-0 z-50 shadow-2xl">
+      <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+          <div class="flex justify-between items-center h-20 md:h-28">
+              <div class="flex items-center gap-3 md:gap-5 cursor-pointer group -ml-2 md:-ml-4" onclick="location.href='index.html'">
+                  <img src="img/RV-Isotipo-sinfondo.webp" alt="Reto Virtual" class="h-12 w-auto object-contain brightness-125 md:hidden">
+                  <img src="img/RV Texto Sin fondo.webp" alt="Reto Virtual" class="hidden md:block h-20 lg:h-28 w-auto object-contain brightness-125">
+              </div>
+
+              <div class="hidden lg:flex items-center space-x-4 xl:space-x-6">
+                  <a href="index.html" class="text-white/80 hover:text-[#00D2FF] text-[10px] xl:text-xs font-bold uppercase tracking-widest transition-all">Inicio</a>
+                  <a href="index.html#ediciones" class="text-white/80 hover:text-[#00D2FF] text-[10px] xl:text-xs font-bold uppercase tracking-widest transition-all">Calendario</a>
+                  <a href="evidencias2.html" class="text-white/80 hover:text-[#00D2FF] text-[10px] xl:text-xs font-bold uppercase tracking-widest transition-all">Evidencia</a>
+                  <a href="resultados.html" class="text-white/80 hover:text-[#00D2FF] text-[10px] xl:text-xs font-bold uppercase tracking-widest transition-all">Resultados</a>
+                  <a href="entrenador.html" class="text-white/80 hover:text-[#00D2FF] text-[10px] xl:text-xs font-bold uppercase tracking-widest transition-all">Entrenador IA</a>
+
+                  <div class="relative group">
+                      <button class="flex items-center text-white/80 group-hover:text-[#00D2FF] text-[10px] xl:text-xs font-bold uppercase tracking-widest transition-all">
+                          Info <i class="fa-solid fa-chevron-down ml-2 text-[8px]"></i>
+                      </button>
+                      <div class="absolute right-0 mt-2 w-56 bg-[#001E50] border border-white/10 rounded-xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300">
+                          <div class="p-2">
+                              <a href="faq.html" class="flex items-center px-4 py-4 text-xs font-bold text-white/80 hover:text-[#00D2FF] hover:bg-white/5 rounded-lg transition-all">
+                                  <i class="fa-solid fa-circle-question mr-3 text-sm opacity-70"></i> Preguntas Frecuentes
+                              </a>
+                              <a href="aliados.html" class="flex items-center px-4 py-4 text-xs font-bold text-white/80 hover:text-[#00D2FF] hover:bg-white/5 rounded-lg transition-all">
+                                  <i class="fa-solid fa-handshake mr-3 text-sm opacity-70"></i> Aliados
+                              </a>
+                              <a href="tienda.html" class="flex items-center px-4 py-4 text-xs font-bold text-white/80 hover:text-[#00D2FF] hover:bg-white/5 rounded-lg transition-all">
+                                  <i class="fa-solid fa-shop mr-3 text-sm opacity-70"></i> Tienda
+                              </a>
+                          </div>
+                      </div>
+                  </div>
+
+                  <div class="relative group">
+                      <button class="border-2 border-white text-white px-5 py-2.5 rounded-full font-black text-[10px] xl:text-xs uppercase tracking-widest hover:bg-white hover:text-[#001E50] transition-all shadow-lg flex items-center gap-2">
+                          INSCRIBIRME <i class="fa-solid fa-chevron-down text-[8px]"></i>
+                      </button>
+                      <div class="absolute right-0 mt-2 w-64 bg-[#001E50] border border-white/10 rounded-xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300">
+                          <div class="p-2 space-y-1">
+                              <button onclick="window.location.href='inscripcion.html?modo=5K'" class="w-full flex items-center px-4 py-3 text-xs font-bold text-white/80 hover:text-[#00D2FF] hover:bg-white/5 rounded-lg text-left transition-all">
+                                  <i class="fa-solid fa-person-running mr-3 text-sm"></i> Tercera Edición 5K / Combo
+                              </button>
+                              <button onclick="window.location.href='inscripcion.html?modo=10K'" class="w-full flex items-center px-4 py-3 text-xs font-bold text-white/80 hover:text-[#00D2FF] hover:bg-white/5 rounded-lg text-left transition-all">
+                                  <i class="fa-solid fa-medal mr-3 text-sm"></i> Edición Especial 10K
+                              </button>
+                              <button onclick="window.location.href='inscripcion.html?modo=ABONO'" class="w-full flex items-center px-4 py-3 text-xs font-bold text-[#00D2FF] hover:bg-white/5 rounded-lg text-left transition-all border-t border-white/10 pt-2">
+                                  <i class="fa-solid fa-money-bill-wave mr-3 text-sm"></i> Consultar Saldo / Abonar
+                              </button>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+
+              <button id="menuToggle" class="lg:hidden text-white text-2xl focus:outline-none z-50">
+                  <i class="fa-solid fa-bars-staggered"></i>
+              </button>
+          </div>
+      </div>
+
+      <div id="mobileMenu" class="fixed inset-0 bg-[#001E50] z-40 transform translate-x-full transition-transform duration-300 lg:hidden">
+          <div class="flex flex-col items-center justify-center h-full space-y-5 px-8">
+              <a href="index.html" class="text-white text-lg font-bold uppercase tracking-widest hover:text-[#00D2FF]">Inicio</a>
+              <a href="index.html#ediciones" class="text-white text-lg font-bold uppercase tracking-widest hover:text-[#00D2FF]">Calendario</a>
+              <a href="evidencias2.html" class="text-white text-lg font-bold uppercase tracking-widest hover:text-[#00D2FF]">Evidencia</a>
+              <a href="resultados.html" class="text-white text-lg font-bold uppercase tracking-widest hover:text-[#00D2FF]">Resultados</a>
+              <a href="entrenador.html" class="text-white text-lg font-bold uppercase tracking-widest hover:text-[#00D2FF]">Entrenador IA</a>
+
+              <div class="flex flex-wrap justify-center gap-4 mt-2">
+                  <a href="faq.html" class="text-white/60 text-sm font-bold uppercase tracking-widest">FAQ</a>
+                  <a href="aliados.html" class="text-white/60 text-sm font-bold uppercase tracking-widest">Aliados</a>
+                  <a href="tienda.html" class="text-white/60 text-sm font-bold uppercase tracking-widest">Tienda</a>
+              </div>
+              <div class="border-t border-white/20 w-full pt-5 flex flex-col gap-3 text-center">
+                  <a href="inscripcion.html?modo=5K" class="btn-nav-movil text-white text-lg font-bold uppercase tracking-widest hover:text-[#00D2FF] transition-colors">Tercera Edición 5K / Combo</a>
+                  <a href="inscripcion.html?modo=10K" class="btn-nav-movil text-white text-lg font-bold uppercase tracking-widest hover:text-[#00D2FF] transition-colors">Edición Especial 10K</a>
+                  <a href="inscripcion.html?modo=ABONO" class="btn-nav-movil text-white text-lg font-bold uppercase tracking-widest hover:text-white transition-colors">Consultar Saldo / Abonar</a>
+              </div>
+          </div>
+      </div>
+  </nav>
+
+  <div class="container-dorsal flex-1">
 
     <main class="grid-main">
       <!-- Columna Izquierda: Buscador por Cédula -->
@@ -484,11 +529,62 @@
         </div>
       </section>
     </main>
-
-    <footer class="footer-note">
-      Reto Virtual Venezuela • Fundado por Jacquespierre Petit (Grow Studio)
-    </footer>
   </div>
+
+  <footer class="bg-[#001E50] py-20 px-4 border-t border-white/5 relative z-10">
+      <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-16 text-center md:text-left">
+          <div>
+              <img src="img/RV-Isotipo-sinfondo.webp" class="h-14 mx-auto md:mx-0 mb-6 grayscale brightness-200 opacity-40" alt="Reto Virtual">
+              <p class="text-white/30 text-[10px] uppercase tracking-[0.4em] leading-relaxed">
+                  Reto Virtual VZLA es una producción <br>
+                  <span class="text-white/60 font-bold">Nacional Independiente</span>. <br>
+                  &copy; <span class="current-year">2026</span> Reto Virtual VZLA. Todos los derechos reservados.
+              </p>
+          </div>
+          <div class="flex flex-col items-center justify-center gap-6">
+              <h4 class="text-[#00D2FF] font-bold text-[10px] uppercase tracking-[0.3em]">Síguenos en la ruta</h4>
+              <div class="flex gap-8">
+                  <a href="https://whatsapp.com/channel/0029VbD2Dmi7IUYZR6nmh60z" target="_blank" class="text-white/40 hover:text-[#00D2FF] text-3xl transition-all transform hover:scale-110" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i></a>
+                  <a href="https://www.instagram.com/retovirtual.vzla/" target="_blank" class="text-white/40 hover:text-[#00D2FF] text-3xl transition-all transform hover:scale-110" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a>
+                  <a href="https://www.tiktok.com/@retovirtual.vzla" target="_blank" class="text-white/40 hover:text-[#00D2FF] text-3xl transition-all transform hover:scale-110" rel="noopener noreferrer"><i class="fa-brands fa-tiktok"></i></a>
+                  <a href="https://www.strava.com/clubs/1859944" target="_blank" class="text-white/40 hover:text-[#00D2FF] text-3xl transition-all transform hover:scale-110" rel="noopener noreferrer"><i class="fa-brands fa-strava"></i></a>
+              </div>
+          </div>
+          <div class="flex flex-col md:items-end items-center justify-center gap-4 pt-8 md:pt-0 border-t border-white/10 md:border-none md:border-l md:pl-8 col-span-1 text-center md:text-right">
+              <span class="text-[#64748b] text-[10px] uppercase tracking-[0.3em] font-bold">Desarrollado por</span>
+              <a href="https://growstudioweb.vercel.app/" target="_blank" class="flex items-center justify-center md:justify-end gap-3 hover:scale-105 transition-transform cursor-pointer group" rel="noopener noreferrer">
+                  <span class="chameleon-text font-black text-base md:text-lg tracking-[0.1em]">GROW STUDIO</span>
+                  <img src="img/grow-logo.png" alt="Grow Studio" class="h-7 md:h-8 object-contain drop-shadow-[0_0_8px_rgba(0,210,255,0.6)] group-hover:drop-shadow-[0_0_15px_rgba(0,210,255,0.9)] transition-all">
+              </a>
+          </div>
+      </div>
+  </footer>
+
+  <script>
+    // Menú móvil hamburguesa
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (menuToggle && mobileMenu) {
+      const menuIcon = menuToggle.querySelector('i');
+      menuToggle.addEventListener('click', () => {
+        mobileMenu.classList.toggle('translate-x-full');
+        if (mobileMenu.classList.contains('translate-x-full')) {
+          menuIcon.classList.remove('fa-xmark');
+          menuIcon.classList.add('fa-bars-staggered');
+        } else {
+          menuIcon.classList.remove('fa-bars-staggered');
+          menuIcon.classList.add('fa-xmark');
+        }
+      });
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('translate-x-full');
+          menuIcon.classList.remove('fa-xmark');
+          menuIcon.classList.add('fa-bars-staggered');
+        });
+      });
+    }
+  </script>
 
   <script>
     (function () {

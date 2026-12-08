@@ -821,6 +821,10 @@ export default async function handler(req, res) {
                         const idxTotal = headers.findIndex(h => h.includes('total'));
                         const idxReserva = headers.findIndex(h => h.includes('reserva'));
                         const idxGeneroAtleta = headers.findIndex(h => h.includes('genero') || h.includes('sexo'));
+                        const idxEstado = headers.findIndex(h => h.includes('estado'));
+                        const idxCiudad = headers.findIndex(h => h.includes('ciudad'));
+                        const idxAgencia = headers.findIndex(h => h.includes('agencia'));
+                        const idxDireccion = headers.findIndex(h => h.includes('direccion') || h.includes('dirección'));
 
                         let registros10KMap = new Map();
 
@@ -897,7 +901,11 @@ export default async function handler(req, res) {
                                     esSolvente: esSolv || montoNum <= 0,
                                     textil: textilCombinado,
                                     reserva: (idxReserva !== -1 && col[idxReserva] && col[idxReserva] !== 'NO') ? col[idxReserva] : (prev ? prev.reserva : ''),
-                                    genero: (rawGen && rawGen !== 'N/A') ? generoFormateado : (prev ? prev.genero : 'MASCULINO')
+                                    genero: (rawGen && rawGen !== 'N/A') ? generoFormateado : (prev ? prev.genero : 'MASCULINO'),
+                                    estado: (idxEstado !== -1 && col[idxEstado]) ? col[idxEstado].trim() : (prev ? prev.estado : ''),
+                                    ciudad: (idxCiudad !== -1 && col[idxCiudad]) ? col[idxCiudad].trim() : (prev ? prev.ciudad : ''),
+                                    agencia: (idxAgencia !== -1 && col[idxAgencia]) ? col[idxAgencia].trim() : (prev ? prev.agencia : ''),
+                                    direccion: (idxDireccion !== -1 && col[idxDireccion]) ? col[idxDireccion].trim() : (prev ? prev.direccion : '')
                                 };
 
                                 registros10KMap.set(keyCarrera, nuevoReg);

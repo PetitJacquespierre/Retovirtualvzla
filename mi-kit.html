@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultar Mi Kit y Estatus 10K | Reto Virtual Venezuela</title>
+    <meta name="description" content="Verifica con tu cédula tu número de dorsal, estatus de pago, talla de prenda y dirección de envío MRW o ZOOM en el Reto Virtual Venezuela 10K.">
+    <link rel="icon" type="image/webp" href="img/favicon.webp">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;0,800;0,900;1,900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #020611;
+            color: #f8fafc;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .font-display { font-family: 'Montserrat', sans-serif; }
+        .font-mono-tech { font-family: 'JetBrains Mono', monospace; }
+        .specular-card {
+            background: rgba(0, 16, 42, 0.85);
+            backdrop-filter: blur(18px);
+            border-top: 1px solid rgba(255, 255, 255, 0.18);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            border-left: 1px solid rgba(255, 255, 255, 0.08);
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .film-grain {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.025;
+            z-index: 1;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body class="relative flex flex-col justify-between">
+    <div class="film-grain"></div>
+
+    <!-- Header Minimalista -->
+    <nav class="relative z-20 bg-[#00102A]/90 border-b border-white/10 backdrop-blur-md sticky top-0">
+        <div class="max-w-4xl mx-auto px-4 py-3.5 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2.5 group">
+                <img src="img/RV-Isotipo-sinfondo.webp" alt="Reto Virtual Vzla" class="h-9 w-auto object-contain brightness-125">
+                <div>
+                    <span class="font-display font-black text-xs uppercase tracking-wider text-white block leading-none">Reto Virtual Vzla</span>
+                    <span class="font-mono-tech text-[9px] text-[#00D2FF] uppercase tracking-widest">Verificador de Kit 10K</span>
+                </div>
+            </a>
+            <a href="index.html" class="text-[11px] font-bold uppercase tracking-wider text-slate-300 hover:text-[#00D2FF] transition-colors flex items-center gap-1.5">
+                <i class="fa-solid fa-house text-xs"></i> Inicio
+            </a>
+        </div>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <main class="relative z-10 max-w-xl w-full mx-auto px-4 py-8 md:py-12 flex-1">
+        <div class="text-center mb-6">
+            <span class="inline-flex items-center gap-2 bg-[#00D2FF]/10 border border-[#00D2FF]/30 text-[#00D2FF] px-3 py-1 rounded-full text-[10px] font-mono-tech font-bold uppercase tracking-widest mb-3">
+                <i class="fa-solid fa-shield-check"></i> Consulta en Tiempo Real
+            </span>
+            <h1 class="font-display font-black text-2xl md:text-4xl uppercase italic tracking-tight text-white">
+                Verifica tu Dorsal y Envío
+            </h1>
+            <p class="text-xs md:text-sm text-slate-400 mt-2 max-w-md mx-auto" style="text-align: justify; text-justify: inter-word; hyphens: none; word-break: normal;">
+                Ingresa tu número de cédula para confirmar tu estatus de pago, la prenda incluida en tu kit y la agencia MRW o ZOOM registrada para tu despacho.
+            </p>
+        </div>
+
+        <!-- Buscador por Cédula -->
+        <div class="specular-card rounded-3xl p-5 md:p-7 shadow-2xl">
+            <form id="formConsultaKit" onsubmit="consultarMiKit(event)" class="space-y-3">
+                <label for="inputCedulaKit" class="block text-[10px] font-mono-tech font-bold uppercase tracking-widest text-slate-400">
+                    Cédula de Identidad (Solo números)
+                </label>
+                <div class="flex flex-col sm:flex-row gap-2.5">
+                    <input type="text" id="inputCedulaKit" inputmode="numeric" placeholder="Ej: 18310514" required
+                           class="flex-1 bg-[#070d1f] border border-white/15 focus:border-[#00D2FF] rounded-2xl px-4 py-3.5 text-base font-mono-tech font-bold text-white outline-none transition-all">
+                    <button type="submit" id="btnBuscarKit"
+                            class="bg-[#00D2FF] hover:bg-cyan-300 text-[#001E50] font-display font-black text-xs uppercase tracking-wider px-6 py-3.5 rounded-2xl transition-all shadow-lg cursor-pointer shrink-0 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-magnifying-glass"></i> Verificar Datos
+                    </button>
+                </div>
+            </form>
+
+            <!-- Mensaje de Error / No encontrado -->
+            <div id="boxErrorKit" class="hidden mt-5 p-4 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-200 text-xs leading-relaxed">
+                <p class="font-bold flex items-center gap-2 text-red-400 mb-1">
+                    <i class="fa-solid fa-circle-exclamation"></i> No encontramos esa cédula en el Reto 10K
+                </p>
+                <p style="text-align: justify; text-justify: inter-word; hyphens: none; word-break: normal;">
+                    Verifica que hayas escrito los números sin puntos ni letras. Si ya pagaste y no apareces, escríbenos directo a WhatsApp para validarlo de inmediato.
+                </p>
+                <a href="https://wa.me/584127732710?text=Hola,%20busqué%20mi%20cédula%20en%20el%20verificador%2010K%20y%20no%20aparezco" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1.5 mt-2.5 text-emerald-400 font-bold hover:underline">
+                    <i class="fa-brands fa-whatsapp"></i> Soporte por WhatsApp
+                </a>
+            </div>
+
+            <!-- Resultado del Atleta -->
+            <div id="boxResultadoKit" class="hidden mt-6 space-y-4 animate-fade-in">
+                <!-- Cabecera Dorsal & Nombre -->
+                <div class="p-4 rounded-2xl bg-[#070d1f] border border-white/10 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <span class="text-[10px] font-mono-tech uppercase tracking-widest text-slate-400 block">Atleta Registrado</span>
+                        <h2 id="resNombre" class="font-display font-black text-lg md:text-xl uppercase text-white leading-tight mt-0.5">—</h2>
+                    </div>
+                    <div class="bg-[#001E50] border border-[#00D2FF]/50 px-3.5 py-2 rounded-xl text-center">
+                        <span class="block text-[9px] font-mono-tech uppercase text-[#00D2FF]">Dorsal</span>
+                        <span id="resDorsal" class="font-mono-tech font-black text-lg text-white leading-none">#000</span>
+                    </div>
+                </div>
+
+                <!-- Estatus de Pago -->
+                <div id="cardEstatusPago" class="p-4 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <span class="text-[10px] font-mono-tech uppercase tracking-widest block opacity-80">Estatus de Cuenta</span>
+                        <p id="resEstatusTexto" class="font-display font-black text-base uppercase mt-0.5">—</p>
+                    </div>
+                    <a id="btnIrAbono" href="inscripcion.html?modo=ABONO"
+                       class="hidden bg-emerald-400 hover:bg-emerald-300 text-[#001E50] font-display font-black text-xs uppercase tracking-wider px-4 py-2.5 rounded-xl shadow-lg text-center transition-all shrink-0">
+                        Liquidar Saldo Ahora <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+
+                <!-- Detalles del Kit y Prenda -->
+                <div class="p-4 rounded-2xl bg-[#070d1f] border border-white/10 space-y-2">
+                    <span class="text-[10px] font-mono-tech uppercase tracking-widest text-[#00D2FF] flex items-center gap-1.5">
+                        <i class="fa-solid fa-box-open"></i> Contenido de tu Kit
+                    </span>
+                    <p id="resKitDetalle" class="font-bold text-sm text-white">—</p>
+                    <p id="resGeneroKit" class="text-xs text-slate-400 font-medium hidden"></p>
+                </div>
+
+                <!-- Datos de Envío / Logística -->
+                <div class="p-4 rounded-2xl bg-[#070d1f] border border-white/10 space-y-2">
+                    <span class="text-[10px] font-mono-tech uppercase tracking-widest text-[#00D2FF] flex items-center gap-1.5">
+                        <i class="fa-solid fa-truck-fast"></i> Datos de Envío Registrados
+                    </span>
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                        <div class="bg-white/5 p-2.5 rounded-xl">
+                            <span class="text-[9px] uppercase text-slate-400 block font-mono-tech">Agencia</span>
+                            <span id="resAgencia" class="font-black text-white">—</span>
+                        </div>
+                        <div class="bg-white/5 p-2.5 rounded-xl">
+                            <span class="text-[9px] uppercase text-slate-400 block font-mono-tech">Ciudad / Estado</span>
+                            <span id="resUbicacion" class="font-black text-white">—</span>
+                        </div>
+                    </div>
+                    <div class="bg-white/5 p-2.5 rounded-xl text-xs">
+                        <span class="text-[9px] uppercase text-slate-400 block font-mono-tech mb-0.5">Dirección / Taquilla</span>
+                        <p id="resDireccion" class="text-slate-200 leading-snug" style="text-align: justify; text-justify: inter-word; hyphens: none; word-break: normal;">—</p>
+                    </div>
+                </div>
+
+                <!-- Aviso de corrección por WhatsApp -->
+                <div class="text-center pt-1">
+                    <a id="linkCorregirDatos" href="https://wa.me/584127732710" target="_blank" rel="noopener noreferrer"
+                       class="text-[11px] text-slate-400 hover:text-[#00D2FF] font-semibold inline-flex items-center gap-1.5 transition-colors">
+                        <i class="fa-brands fa-whatsapp text-emerald-400"></i> ¿Necesitas corregir tu talla o agencia de envío? Escríbenos aquí
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="relative z-10 text-center py-5 text-[10px] text-slate-500 font-mono-tech uppercase tracking-widest border-t border-white/5">
+        Reto Virtual Venezuela 2026 · Grow Studio
+    </footer>
+
+    <script>
+        async function consultarMiKit(e) {
+            if (e) e.preventDefault();
+            const ci = (document.getElementById('inputCedulaKit').value || '').replace(/\D/g, '').trim();
+            if (ci.length < 5) {
+                alert('⚠️ Por favor ingresa un número de cédula válido.');
+                return;
+            }
+
+            const btn = document.getElementById('btnBuscarKit');
+            const boxErr = document.getElementById('boxErrorKit');
+            const boxRes = document.getElementById('boxResultadoKit');
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Buscando...';
+            boxErr.classList.add('hidden');
+            boxRes.classList.add('hidden');
+
+            try {
+                const res = await fetch(`/api/consultar-atleta?ci=${encodeURIComponent(ci)}&t=${Date.now()}`);
+                if (!res.ok) throw new Error('Error de red');
+                const data = await res.json();
+                const regs = Array.isArray(data.registros) ? data.registros : [];
+                const reg10k = regs.find(r => r.edicion === '10k' || (r.carrera && r.carrera.includes('10K')));
+
+                if (!reg10k) {
+                    boxErr.classList.remove('hidden');
+                    return;
+                }
+
+                // Llenar datos del atleta
+                document.getElementById('resNombre').textContent = reg10k.nombre || 'Atleta';
+                document.getElementById('resDorsal').textContent = '#' + (reg10k.dorsal || 'S/N');
+
+                // Estatus de pago
+                const cardPago = document.getElementById('cardEstatusPago');
+                const txtPago = document.getElementById('resEstatusTexto');
+                const btnAbono = document.getElementById('btnIrAbono');
+
+                if (reg10k.esSolvente || (reg10k.saldoNum || 0) <= 0) {
+                    cardPago.className = 'p-4 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+                    txtPago.innerHTML = '<i class="fa-solid fa-circle-check mr-1"></i> 100% SOLVENTE';
+                    btnAbono.classList.add('hidden');
+                } else {
+                    cardPago.className = 'p-4 rounded-2xl border border-amber-400/50 bg-amber-500/15 text-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+                    txtPago.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-amber-400 mr-1"></i> SALDO PENDIENTE: $${Number(reg10k.saldoNum).toFixed(2)} USD`;
+                    btnAbono.href = `inscripcion.html?modo=ABONO`;
+                    btnAbono.classList.remove('hidden');
+                }
+
+                // Prenda y Género
+                const textil = reg10k.textil || 'Solo Medalla 3D';
+                const esSoloMedalla = textil.toLowerCase().includes('solo medalla');
+                const genLabel = (reg10k.genero || '').toUpperCase().startsWith('F') ? 'DAMA' : 'CABALLERO';
+
+                document.getElementById('resKitDetalle').textContent = esSoloMedalla
+                    ? '🏅 Medalla Física 3D + Dorsal + Certificado Digital'
+                    : `👕 ${textil} + 🏅 Medalla 3D + Dorsal`;
+
+                const elGen = document.getElementById('resGeneroKit');
+                if (!esSoloMedalla) {
+                    elGen.textContent = `Corte de Prenda: ${genLabel}`;
+                    elGen.classList.remove('hidden');
+                } else {
+                    elGen.classList.add('hidden');
+                }
+
+                // Envío y Dirección
+                document.getElementById('resAgencia').textContent = reg10k.agencia || 'Por confirmar';
+                const ubi = [reg10k.ciudad, reg10k.estado].filter(Boolean).join(', ');
+                document.getElementById('resUbicacion').textContent = ubi || 'Venezuela';
+                document.getElementById('resDireccion').textContent = reg10k.direccion || 'Sin dirección especificada';
+
+                // Enlace WhatsApp personalizado
+                const msgWa = encodeURIComponent(`Hola, verifiqué mi Dorsal #${reg10k.dorsal} (${reg10k.nombre}, CI: ${ci}) en mi-kit.html y necesito actualizar un dato.`);
+                document.getElementById('linkCorregirDatos').href = `https://wa.me/584127732710?text=${msgWa}`;
+
+                boxRes.classList.remove('hidden');
+            } catch (err) {
+                console.error(err);
+                boxErr.classList.remove('hidden');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-magnifying-glass"></i> Verificar Datos';
+            }
+        }
+
+        // Permitir ?ci= en la URL
+        window.addEventListener('DOMContentLoaded', () => {
+            const p = new URLSearchParams(window.location.search);
+            const ciParam = p.get('ci');
+            if (ciParam) {
+                document.getElementById('inputCedulaKit').value = ciParam;
+                consultarMiKit();
+            }
+        });
+    </script>
+</body>
+</html>

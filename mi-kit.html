@@ -158,15 +158,24 @@
                     </div>
                 </div>
 
-                <!-- Aviso de corrección por WhatsApp -->
-                <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-400/30 text-center space-y-2.5">
+                <!-- Confirmación o Edición de Datos -->
+                <div class="p-4 rounded-2xl bg-[#070d1f] border border-white/15 text-center space-y-3">
                     <p class="text-xs text-slate-200 leading-relaxed" style="text-align: justify; text-justify: inter-word; hyphens: none; word-break: normal;">
-                        ¿Tienes algún inconveniente o necesitas editar algún dato de tu dirección de envío o talla? Escríbenos a nuestro WhatsApp <b class="text-emerald-300 font-mono-tech">0412-7732710</b> enviando tu <b class="text-white">número de dorsal y cédula</b> para actualizarlo de inmediato.
+                        Verifica arriba tu talla, agencia y dirección de envío. Si todo está bien, confírmalo aquí mismo; si necesitas corregir algún dato, escríbenos por WhatsApp enviando tu <b class="text-white">número de dorsal y cédula</b>.
                     </p>
-                    <a id="linkCorregirDatos" href="https://wa.me/584127732710" target="_blank" rel="noopener noreferrer"
-                       class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-[#001E50] font-display font-black text-xs uppercase tracking-wider px-5 py-2.5 rounded-xl shadow-lg transition-all">
-                        <i class="fa-brands fa-whatsapp text-base"></i> Editar Datos por WhatsApp (0412-7732710)
-                    </a>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <button type="button" id="btnConfirmarDatosOk" onclick="confirmarDatosCorrectos()"
+                                class="w-full inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-[#001E50] font-display font-black text-xs uppercase tracking-wider px-4 py-3 rounded-xl shadow-lg transition-all cursor-pointer">
+                            <i class="fa-solid fa-circle-check text-sm"></i> Todo correcto con mis datos
+                        </button>
+                        <a id="linkCorregirDatos" href="https://wa.me/584127732710" target="_blank" rel="noopener noreferrer"
+                           class="w-full inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-[#001E50] font-display font-black text-xs uppercase tracking-wider px-4 py-3 rounded-xl shadow-lg transition-all">
+                            <i class="fa-brands fa-whatsapp text-base"></i> Editar mis datos (0412-7732710)
+                        </a>
+                    </div>
+                    <p id="msgConfirmadoOk" class="hidden text-xs font-bold text-emerald-300 bg-emerald-500/15 border border-emerald-400/30 rounded-xl p-2.5">
+                        ✅ ¡Perfecto! Tus datos quedaron confirmados para el despacho. No necesitas escribirnos por WhatsApp.
+                    </p>
                 </div>
             </div>
         </div>
@@ -254,6 +263,7 @@
                 document.getElementById('linkCorregirDatos').href = `https://wa.me/584127732710?text=${msgWa}`;
 
                 boxRes.classList.remove('hidden');
+                document.getElementById('msgConfirmadoOk')?.classList.add('hidden');
             } catch (err) {
                 console.error(err);
                 boxErr.classList.remove('hidden');
@@ -261,6 +271,11 @@
                 btn.disabled = false;
                 btn.innerHTML = '<i class="fa-solid fa-magnifying-glass"></i> Verificar Datos';
             }
+        }
+
+        function confirmarDatosCorrectos() {
+            const msg = document.getElementById('msgConfirmadoOk');
+            if (msg) msg.classList.remove('hidden');
         }
 
         // Permitir ?ci= en la URL

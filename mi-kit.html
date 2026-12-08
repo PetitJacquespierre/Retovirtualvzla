@@ -252,8 +252,10 @@
                     elGen.classList.add('hidden');
                 }
 
-                // Envío y Dirección
-                document.getElementById('resAgencia').textContent = reg10k.agencia || 'Por confirmar';
+                // Envío y Dirección + Código de Agencia MRW
+                const agRaw = reg10k.agencia || 'Por confirmar';
+                const codAgencia = resolverCodigoAgencia(reg10k.direccion || '', reg10k.ciudad || '', reg10k.estado || '', agRaw);
+                document.getElementById('resAgencia').textContent = codAgencia ? `${agRaw} · Cód. ${codAgencia}` : agRaw;
                 const ubi = [reg10k.ciudad, reg10k.estado].filter(Boolean).join(', ');
                 document.getElementById('resUbicacion').textContent = ubi || 'Venezuela';
                 document.getElementById('resDireccion').textContent = reg10k.direccion || 'Sin dirección especificada';
@@ -271,6 +273,35 @@
                 btn.disabled = false;
                 btn.innerHTML = '<i class="fa-solid fa-magnifying-glass"></i> Verificar Datos';
             }
+        }
+
+        function resolverCodigoAgencia(dir, ciudad, estado, agencia) {
+            if (!agencia || !agencia.toUpperCase().includes('MRW')) return '';
+            const m = (dir || '').match(/\b(0\d{4,6}|1\d{4,6}|2\d{4,6}|3\d{4,6})\b/);
+            if (m) return m[1];
+            const m4 = (dir || '').match(/\bcódigo\s*(0\d{3})\b/i);
+            if (m4) return m4[1] + '0';
+            const txt = `${dir} ${ciudad} ${estado}`.toLowerCase();
+            if (txt.includes('altamira')) return '0115000';
+            if (txt.includes('paraiso') || txt.includes('paraíso')) return '0107000';
+            if (txt.includes('cementerio')) return '0126000';
+            if (txt.includes('santa monica') || txt.includes('santa mónica') || txt.includes('santamonica') || txt.includes('sta monica')) return '0130000';
+            if (txt.includes('chacaito') || txt.includes('chacaíto')) return '0148000';
+            if (txt.includes('cafetal') || txt.includes('plaza las americas') || txt.includes('plaza las américas')) return '0103100';
+            if (txt.includes('barquisimeto') && txt.includes('15')) return '1300000';
+            if (txt.includes('san fernando') || txt.includes('apure')) return '0402000';
+            if (txt.includes('milla') || txt.includes('lora')) return '1405000';
+            if (txt.includes('prebo') || txt.includes('reda')) return '08140';
+            if (txt.includes('puerto cabello')) return '08030';
+            if (txt.includes('valencia') && txt.includes('bolivar')) return '08000';
+            if (txt.includes('charallave')) return '1501000';
+            if (txt.includes('colón') || txt.includes('colon')) return '24150';
+            if (txt.includes('nueva granada') || txt.includes('gran sabana') || txt.includes('ciudad bolivar') || txt.includes('ciudad bolívar')) return '0708000';
+            if (txt.includes('caja de agua') || txt.includes('san felipe') || txt.includes('cocorote')) return '2300000';
+            if (txt.includes('ejido') || txt.includes('fernandez peña') || txt.includes('fernández peña')) return '14040';
+            if (txt.includes('paramillo')) return '20110';
+            if (txt.includes('democracia') || txt.includes('ayacucho')) return '0510000';
+            return '';
         }
 
         function confirmarDatosCorrectos() {

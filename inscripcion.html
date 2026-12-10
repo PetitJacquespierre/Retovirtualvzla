@@ -539,8 +539,8 @@
                     </label>
                 </div>
 
-                <!-- Motor de Cupones VIP (Grow Studio x Reto Virtual VZLA) -->
-                <div class="mt-4 p-4 rounded-2xl bg-[#070a14] border-t border-[#00D2FF]/40 border-b border-white/5 border-x border-white/10 shadow-xl">
+                <!-- Motor de Cupones VIP (Grow Studio x Reto Virtual VZLA) — Oculto salvo por enlace VIP -->
+                <div id="contenedor-cupon-vip" class="hidden mt-4 p-4 rounded-2xl bg-[#070a14] border-t border-[#00D2FF]/40 border-b border-white/5 border-x border-white/10 shadow-xl">
                     <div class="flex items-center justify-between mb-2">
                         <span class="text-[9px] font-mono font-bold uppercase tracking-widest text-[#00D2FF]">
                             <i class="fa-solid fa-ticket mr-1"></i> Código VIP / Cortesía
@@ -1094,6 +1094,8 @@
                 activarFlujo('10K');
             }
             if (vipURL) {
+                const boxVip = document.getElementById('contenedor-cupon-vip');
+                if (boxVip) boxVip.classList.remove('hidden');
                 aplicarCupon10k(vipURL);
             }
 

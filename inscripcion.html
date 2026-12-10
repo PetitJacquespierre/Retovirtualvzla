@@ -450,14 +450,16 @@
                         <select id="tipoTextil10k" onchange="cambiarTipoKit10k()" class="bg-white border rounded-xl px-4 py-3 font-bold text-sm text-[#001E50]">
                             <option value="Solo Medalla" selected>Solo Medalla de Metal 3D + Dorsal ($25.00)</option>
                             <option value="Franelilla Oscura" disabled class="text-slate-400 bg-slate-100">🔒 Kit Completo + Franelilla Olímpica ($35.00) — [CONFECCIÓN CERRADA]</option>
-                            <option value="Franela Oscura" disabled class="text-slate-400 bg-slate-100">🔒 Kit Completo + Franela con mangas ($40.00) — [CONFECCIÓN CERRADA]</option>
+                            <option value="Franela Oscura">🔥 Kit Completo + Franela con Mangas Caballero Talla XL ($40.00) — [ÚLTIMA EN STOCK]</option>
                         </select>
                     </div>
                     <div id="contenedor-talla-10k" class="hidden flex-col gap-2">
-                        <label class="text-[10px] font-bold uppercase text-slate-400">Talla de Prenda <span class="req">*</span></label>
+                        <label class="text-[10px] font-bold uppercase text-slate-400">Talla Disponible (Caballero) <span class="req">*</span></label>
                         <select id="tallaTextil10k" class="bg-white border rounded-xl px-4 py-3 font-bold text-sm text-[#001E50]">
-                            <option value="" disabled selected>Elegir talla...</option>
-                            <option value="S">S</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option>
+                            <option value="S" disabled class="text-slate-400 bg-slate-100">S (Agotada)</option>
+                            <option value="M" disabled class="text-slate-400 bg-slate-100">M (Agotada)</option>
+                            <option value="L" disabled class="text-slate-400 bg-slate-100">L (Agotada)</option>
+                            <option value="XL" selected>XL — Caballero (Única disponible)</option>
                         </select>
                     </div>
                 </div>
@@ -474,7 +476,7 @@
                                 <span class="bg-[#00D2FF]/20 text-[#00D2FF] text-[9px] px-2 py-0.5 rounded-full border border-[#00D2FF]/40 font-mono">CORTE EN TALLER EN CURSO</span>
                             </p>
                             <p class="text-slate-300">
-                                La lista oficial de confección para franelillas y franelas técnicas ha sido enviada a fábrica para garantizar la producción y entrega a tiempo. Únicamente se encuentran disponibles los últimos cupos para la <strong class="text-emerald-400 font-bold">Medalla 3D de Colección ($25.00 USD)</strong> en pago completo hasta agotar el lote de 100 medallas físicas de metal esmaltado.
+                                La lista oficial de confección para franelillas y franelas técnicas ha sido enviada a fábrica para garantizar la producción y entrega a tiempo. Actualmente están disponibles los últimos cupos para la <strong class="text-emerald-400 font-bold">Medalla 3D de Colección ($25.00 USD)</strong> y <strong class="text-cyan-400 font-bold">1 última unidad en stock físico de Franela con Mangas Caballero Talla XL ($40.00 USD)</strong> en pago completo hasta agotar inventario.
                             </p>
                         </div>
                     </div>
@@ -1346,8 +1348,8 @@
                     imgTextil.classList.remove('hidden');
                 }
                 if (tabPrenda) tabPrenda.className = activeTabClass;
-                if (badgeTexto) badgeTexto.innerText = "Kit + Franela con Mangas (Referencia)";
-                if (subLabel) subLabel.innerText = "Frontal & Dorsal · Confección Cerrada";
+                if (badgeTexto) badgeTexto.innerText = "Kit + Franela con Mangas ($40)";
+                if (subLabel) subLabel.innerText = "Caballero Talla XL · ¡Última Disponible!";
                 const optFranela = selectTipo ? selectTipo.querySelector('option[value="Franela Oscura"]') : null;
                 if (selectTipo && optFranela && !optFranela.disabled && selectTipo.value !== "Franela Oscura") {
                     selectTipo.value = "Franela Oscura";
@@ -1359,6 +1361,7 @@
         function cambiarTipoKit10k(autoSwitchVista = true) {
             const tipo = document.getElementById('tipoTextil10k').value;
             const contTalla = document.getElementById('contenedor-talla-10k');
+            const selectTalla = document.getElementById('tallaTextil10k');
             
             if (tipo === "Solo Medalla") {
                 if (contTalla) {
@@ -1372,6 +1375,9 @@
                 if (contTalla) {
                     contTalla.classList.remove('hidden');
                     contTalla.classList.add('flex');
+                }
+                if (selectTalla && tipo === "Franela Oscura") {
+                    selectTalla.value = "XL";
                 }
                 if (autoSwitchVista) {
                     if (tipo === "Franelilla Oscura") {
@@ -1815,9 +1821,10 @@
                     let preTextil = document.getElementById('tipoTextil10k').value;
                     let costoKitCompleto = 25;
 
-                    // CANDADO OPERATIVO (Cierre de Confección Textil)
-                    if (preTextil !== "Solo Medalla") {
-                        alert("⚠️ CONFECCIÓN TEXTIL CERRADA:\n\nLa lista oficial de franelas y franelillas ya fue enviada a corte en taller.\n\nÚnicamente están habilitadas las inscripciones en modalidad 'Solo Medalla de Metal 3D ($25.00 USD)'. Tu selección ha sido ajustada automáticamente.");
+                    // CANDADO OPERATIVO (Cierre de Confección Textil — Solo Medalla o Franela Caballero XL en stock)
+                    const tallSeleccionada = document.getElementById('tallaTextil10k')?.value;
+                    if (preTextil !== "Solo Medalla" && !(preTextil === "Franela Oscura" && tallSeleccionada === "XL")) {
+                        alert("⚠️ CONFECCIÓN TEXTIL CERRADA:\n\nLa lista oficial de franelillas y demás tallas ya fue enviada a corte en taller.\n\nÚnicamente están disponibles 'Solo Medalla de Metal 3D ($25.00 USD)' o la última unidad en stock de 'Franela con Mangas Caballero Talla XL ($40.00 USD)'. Tu selección ha sido ajustada.");
                         document.getElementById('tipoTextil10k').value = "Solo Medalla";
                         cambiarTipoKit10k();
                         return;

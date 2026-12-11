@@ -141,22 +141,19 @@
             text-shadow: 0 0 22px rgba(245, 158, 11, 0.75), 0 0 45px rgba(234, 88, 12, 0.35);
         }
         .diploma-card.edicion-10k {
-            border-color: #00D2FF;
-            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.95), 0 0 50px rgba(0, 210, 255, 0.55);
-            background: 
-                radial-gradient(ellipse at 85% 15%, rgba(0, 210, 255, 0.35) 0%, transparent 45%),
-                radial-gradient(ellipse at 15% 85%, rgba(14, 165, 233, 0.28) 0%, transparent 45%),
-                radial-gradient(circle at 50% 50%, rgba(0, 210, 255, 0.12) 0%, transparent 60%),
-                linear-gradient(135deg, #041426 0%, #020914 50%, #00040a 100%);
+            border: 2px solid rgba(212, 175, 55, 0.55);
+            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.95), 0 0 45px rgba(0, 210, 255, 0.35);
+            background: url('img/fondo-certificado-10k.jpg') center/cover no-repeat #05070B;
+            padding: 44px 56px;
         }
-        .diploma-card.edicion-10k .diploma-splash-1 {
-            background: radial-gradient(circle, rgba(0, 210, 255, 0.5) 0%, rgba(14, 165, 233, 0.25) 45%, transparent 75%);
+        .diploma-card.edicion-10k .diploma-splash-1,
+        .diploma-card.edicion-10k .diploma-splash-2,
+        .diploma-card.edicion-10k .diploma-splash-3,
+        .diploma-card.edicion-10k .diploma-inner-border {
+            display: none;
         }
-        .diploma-card.edicion-10k .diploma-splash-2 {
-            background: radial-gradient(circle, rgba(56, 189, 248, 0.45) 0%, rgba(0, 210, 255, 0.2) 50%, transparent 75%);
-        }
-        .diploma-card.edicion-10k .diploma-splash-3 {
-            background: radial-gradient(circle, rgba(0, 210, 255, 0.3) 0%, transparent 70%);
+        .diploma-card.edicion-10k .diploma-watermark {
+            opacity: 0.08;
         }
         .diploma-card.edicion-10k .texto-atleta-diploma {
             text-shadow: 0 0 25px rgba(0, 210, 255, 0.9), 0 0 50px rgba(14, 165, 233, 0.5);
@@ -2186,7 +2183,7 @@
                         if (modEl) modEl.className = "block text-[8px] md:text-[9px] text-[#00D2FF] uppercase tracking-widest mt-0.5 font-bold";
                         if (dirCargoEl) dirCargoEl.className = "block text-[8px] md:text-[9px] font-bold uppercase tracking-[0.2em] text-[#00D2FF]";
                         if (leyendaEl) {
-                            leyendaEl.innerText = "Por forjar leyenda en el asfalto y conquistar los 10 Kilómetros con determinación, temple de acero y constancia, coronando con honor la Edición Especial 10K de Reto Virtual VZLA.";
+                            leyendaEl.innerText = "Por demostrar que los límites solo existen hasta que decides cruzarlos. Con disciplina, corazón y cada paso de superación, conquistaste los 10 Kilómetros de la Edición Especial de Reto Virtual Venezuela.";
                         }
                     } else {
                         badgeEd.className = "inline-block text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full bg-[#00D2FF]/20 text-[#00D2FF] border border-[#00D2FF]/40 mt-1 shadow-sm";

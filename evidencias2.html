@@ -2164,7 +2164,7 @@
 
                 let nombreFinal = atleta.nombre || '';
                 const dorsalLimpio = String(atleta.dorsal || '').replace(/\D/g, '').padStart(3, '0');
-                if (dorsalLimpio === '070' || nombreFinal.toUpperCase().includes('CARLOS ANTONIO NATER')) {
+                if (nombreFinal.toUpperCase().includes('CARLOS ANTONIO NATER')) {
                     nombreFinal = 'CARLOS ANTONIO NATERA CANELO';
                 }
 

@@ -173,7 +173,7 @@ export default async function handler(req, res) {
                 const estatus = (rawEstatus && rawEstatus.trim().length > 0) ? rawEstatus.trim() : 'Pendiente';
 
                 const dPad = String(dorsal).replace(/\D/g, '').padStart(3, '0');
-                if ((!es10K && dPad === '070') || nombre.toUpperCase().includes('CARLOS ANTONIO NATER')) {
+                if (nombre.toUpperCase().includes('CARLOS ANTONIO NATER')) {
                     nombre = 'CARLOS ANTONIO NATERA CANELO';
                 }
 
@@ -515,8 +515,8 @@ export default async function handler(req, res) {
         const normalizarNombre = (nombre, ciAtleta, dorsalAtleta) => {
             if (!nombre) return 'Atleta';
             let nom = nombre.trim();
-            // Corrección específica para Carlos Antonio Natera Canelo (dorsal 070 / CI 19503931)
-            if (ciAtleta === '19503931' || dorsalAtleta === '070' || nom.toUpperCase().includes('CARLOS ANTONIO NATER')) {
+            // Corrección específica para Carlos Antonio Natera Canelo (CI 19503931)
+            if (ciAtleta === '19503931' || nom.toUpperCase().includes('CARLOS ANTONIO NATER')) {
                 return 'CARLOS ANTONIO NATERA CANELO';
             }
             return nom;

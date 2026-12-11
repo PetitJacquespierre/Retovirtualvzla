@@ -862,6 +862,9 @@
                 <button id="btn-descargar-cert-hd" onclick="descargarImagenCertificado()" class="inline-flex items-center gap-3 bg-[#00D2FF] text-[#001E50] px-8 py-4 rounded-full font-black uppercase tracking-widest text-xs shadow-2xl hover:scale-105 active:scale-95 transition-all cursor-pointer">
                     <i class="fa-solid fa-download text-[#001E50]"></i> Descargar Certificado en Alta Resolución
                 </button>
+                <button id="btn-descargar-historia-ig" type="button" onclick="descargarHistoriaIG()" class="inline-flex items-center gap-2.5 bg-gradient-to-r from-[#00D2FF]/20 to-pink-500/20 hover:from-[#00D2FF]/35 hover:to-pink-500/35 text-white border-t border-white/25 border-x border-white/10 border-b border-white/5 px-6 py-4 rounded-full font-black uppercase tracking-widest text-xs shadow-xl hover:scale-105 active:scale-95 transition-all cursor-pointer">
+                    <i class="fa-brands fa-instagram text-pink-400 text-sm"></i> Descargar para Historia IG
+                </button>
                 <button type="button" onclick="abrirZoomCertificado()" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 px-5 py-4 rounded-full font-bold uppercase tracking-widest text-xs transition-all cursor-pointer">
                     <i class="fa-solid fa-magnifying-glass-plus text-[#00D2FF]"></i> Ampliar Vista
                 </button>
@@ -878,9 +881,60 @@
                     <i class="fa-solid fa-spinner fa-spin"></i> Preparando vista HD...
                 </p>
                 <img id="img-zoom-certificado" src="" alt="Certificado Oficial Ampliado" class="hidden max-w-full max-h-[78vh] rounded-2xl shadow-2xl border border-white/15 object-contain">
-                <button type="button" onclick="descargarImagenCertificado()" class="inline-flex items-center gap-3 bg-[#00D2FF] text-[#001E50] px-7 py-3.5 rounded-full font-black uppercase tracking-widest text-xs shadow-2xl hover:scale-105 active:scale-95 transition-all cursor-pointer">
-                    <i class="fa-solid fa-download text-[#001E50]"></i> Descargar Certificado en Alta Resolución
-                </button>
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <button type="button" onclick="descargarImagenCertificado()" class="inline-flex items-center gap-3 bg-[#00D2FF] text-[#001E50] px-7 py-3.5 rounded-full font-black uppercase tracking-widest text-xs shadow-2xl hover:scale-105 active:scale-95 transition-all cursor-pointer">
+                        <i class="fa-solid fa-download text-[#001E50]"></i> Descargar Certificado en Alta Resolución
+                    </button>
+                    <button type="button" onclick="descargarHistoriaIG()" class="inline-flex items-center gap-2 bg-gradient-to-r from-[#00D2FF]/25 to-pink-500/25 text-white border border-white/20 px-6 py-3.5 rounded-full font-black uppercase tracking-widest text-xs shadow-xl hover:scale-105 active:scale-95 transition-all cursor-pointer">
+                        <i class="fa-brands fa-instagram text-pink-400"></i> Historia IG (9:16)
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PLANTILLA VERTICAL OFF-SCREEN PARA HISTORIA IG (540x960 -> 1080x1920 Full HD a escala 2x) -->
+        <div style="position: fixed; left: -9999px; top: 0; pointer-events: none; z-index: -1;">
+            <div id="historia-ig-card" style="width: 540px; height: 960px; background: url('img/fondo-certificado-10k.jpg') center/cover no-repeat #05070B; font-family: 'Montserrat', sans-serif; color: #F4F4F6; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 54px 44px; box-sizing: border-box; border: 2px solid rgba(212,175,55,0.55);">
+                <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,7,11,0.58) 0%, rgba(5,7,11,0.35) 50%, rgba(5,7,11,0.72) 100%); pointer-events: none;"></div>
+
+                <!-- Cabecera Story -->
+                <div style="position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px;">
+                    <img src="img/RV-Isotipo-sinfondo.webp" alt="Reto Virtual VZLA" style="height: 68px; width: auto; object-fit: contain;">
+                    <span style="font-size: 13px; font-weight: 900; letter-spacing: 0.35em; text-transform: uppercase; color: #ffffff;">RETO VIRTUAL VZLA</span>
+                    <span id="story-edicion-badge" style="display: inline-block; padding: 6px 18px; border-radius: 999px; background: rgba(0, 210, 255, 0.16); border: 1px solid rgba(0, 210, 255, 0.45); color: #00D2FF; font-size: 11px; font-weight: 900; letter-spacing: 0.22em; text-transform: uppercase;">EDICIÓN ESPECIAL 10K</span>
+                </div>
+
+                <!-- Centro Protagonista: Medalla + Nombre + Tiempo -->
+                <div style="position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px;">
+                    <img id="story-medalla-img" src="img/medalla-frente.webp" alt="Medalla Oficial 10K" style="height: 185px; width: auto; object-fit: contain; filter: drop-shadow(0 18px 30px rgba(0,0,0,0.8)); margin-bottom: 4px;">
+                    <span style="font-size: 11px; font-weight: 900; letter-spacing: 0.4em; text-transform: uppercase; color: #F59E0B;">FINISHER OFICIAL</span>
+                    <h2 id="story-nombre" style="font-size: 34px; line-height: 1.12; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; color: #ffffff; text-shadow: 0 0 26px rgba(0,210,255,0.75); margin: 0; max-width: 440px; word-break: break-word;">ATLETA RETO VIRTUAL</h2>
+
+                    <!-- Tarjeta principal de Tiempo Oficial -->
+                    <div style="width: 100%; background: rgba(10, 14, 24, 0.78); border-top: 1px solid rgba(255,255,255,0.22); border-left: 1px solid rgba(255,255,255,0.08); border-right: 1px solid rgba(255,255,255,0.08); border-bottom: 1px solid rgba(255,255,255,0.05); border-radius: 22px; padding: 18px 24px; margin-top: 6px; box-sizing: border-box;">
+                        <span style="display: block; font-size: 10px; font-weight: 800; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(255,255,255,0.55); margin-bottom: 4px;">TIEMPO OFICIAL</span>
+                        <span id="story-tiempo" style="display: block; font-size: 52px; line-height: 1; font-weight: 900; font-family: monospace; color: #ffffff; letter-spacing: 0.04em;">00:00:00</span>
+                    </div>
+
+                    <!-- Dorsal + Distancia -->
+                    <div style="width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+                        <div style="background: rgba(10, 14, 24, 0.75); border-top: 1px solid rgba(255,255,255,0.2); border-left: 1px solid rgba(255,255,255,0.08); border-right: 1px solid rgba(255,255,255,0.08); border-bottom: 1px solid rgba(255,255,255,0.05); border-radius: 18px; padding: 14px 12px;">
+                            <span style="display: block; font-size: 9px; font-weight: 800; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(255,255,255,0.55); margin-bottom: 4px;">DORSAL</span>
+                            <span id="story-dorsal" style="display: block; font-size: 26px; font-weight: 900; color: #00D2FF;">#000</span>
+                        </div>
+                        <div style="background: rgba(10, 14, 24, 0.75); border-top: 1px solid rgba(255,255,255,0.2); border-left: 1px solid rgba(255,255,255,0.08); border-right: 1px solid rgba(255,255,255,0.08); border-bottom: 1px solid rgba(255,255,255,0.05); border-radius: 18px; padding: 14px 12px;">
+                            <span style="display: block; font-size: 9px; font-weight: 800; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(255,255,255,0.55); margin-bottom: 4px;">DISTANCIA</span>
+                            <span id="story-distancia" style="display: block; font-size: 26px; font-weight: 900; color: #F59E0B;">10.00 KM</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pie Viral Story -->
+                <div style="position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 16px;">
+                    <span id="story-modalidad" style="font-size: 10px; font-weight: 800; letter-spacing: 0.28em; text-transform: uppercase; color: #00D2FF;">MODALIDAD RUNNING • TEMPORADA 2026</span>
+                    <span style="font-size: 15px; font-weight: 900; letter-spacing: 0.08em; color: #ffffff;">@retovirtual.vzla</span>
+                    <span style="font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.45);">RETOVIRTUALVZLA.COM</span>
+                </div>
             </div>
         </div>
 
@@ -2357,6 +2411,71 @@
             } catch (err) {
                 console.error("Error al generar imagen de certificado:", err);
                 alert("Ocurrió un detalle al descargar el certificado. Por favor intenta de nuevo.");
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = originalHTML;
+                }
+            }
+        }
+
+        async function descargarHistoriaIG() {
+            const btn = document.getElementById('btn-descargar-historia-ig');
+            const originalHTML = btn ? btn.innerHTML : '';
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin text-pink-400"></i> Generando Historia HD...';
+            }
+
+            try {
+                const es1ra = (edicionActual === '1ra');
+                const nombre = es1ra
+                    ? (document.getElementById('cert-1ra-nombre')?.innerText || 'ATLETA RETO VIRTUAL')
+                    : (document.getElementById('cert-nombre')?.innerText || 'ATLETA RETO VIRTUAL');
+                const dorsal = es1ra
+                    ? ('#' + (document.getElementById('cert-1ra-dorsal')?.innerText || '000').replace('#', ''))
+                    : (document.getElementById('cert-dorsal')?.innerText || '#000');
+                const tiempo = es1ra
+                    ? (document.getElementById('cert-1ra-tiempo')?.innerText || '00:00:00')
+                    : (document.getElementById('cert-tiempo')?.innerText || '00:00:00');
+                const distancia = (edicionActual === '10k') ? '10.00 KM' : '5.00 KM';
+                const edicionTxt = es1ra
+                    ? '1RA EDICIÓN 5K'
+                    : (document.getElementById('cert-edicion-badge')?.innerText || 'EDICIÓN ESPECIAL 10K');
+                const modTxt = (document.getElementById('cert-modalidad-badge')?.innerText || 'MODALIDAD RUNNING').toUpperCase();
+
+                document.getElementById('story-nombre').innerText = nombre;
+                document.getElementById('story-dorsal').innerText = dorsal;
+                document.getElementById('story-tiempo').innerText = tiempo;
+                document.getElementById('story-distancia').innerText = distancia;
+                document.getElementById('story-edicion-badge').innerText = edicionTxt.toUpperCase();
+                document.getElementById('story-modalidad').innerText = `${modTxt} • TEMPORADA 2026`;
+
+                const medallaEl = document.getElementById('story-medalla-img');
+                if (medallaEl) {
+                    medallaEl.style.display = (edicionActual === '10k') ? 'block' : 'none';
+                }
+
+                await new Promise(r => setTimeout(r, 80));
+                const storyCard = document.getElementById('historia-ig-card');
+                const canvas = await html2canvas(storyCard, {
+                    scale: 2,
+                    width: 540,
+                    height: 960,
+                    useCORS: true,
+                    backgroundColor: '#05070B',
+                    logging: false
+                });
+
+                const numDorsal = dorsal.replace('#', '').trim();
+                const nombreLimpio = nombre.trim().replace(/\s+/g, '_');
+                const enlace = document.createElement('a');
+                enlace.download = `Historia_IG_${edicionActual}_${nombreLimpio}_Dorsal${numDorsal}.png`;
+                enlace.href = canvas.toDataURL('image/png');
+                enlace.click();
+            } catch (err) {
+                console.error("Error al generar historia IG:", err);
+                alert("Ocurrió un detalle al generar la historia. Por favor intenta de nuevo.");
             } finally {
                 if (btn) {
                     btn.disabled = false;

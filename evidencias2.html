@@ -814,7 +814,7 @@
                             </div>
                             <div class="bg-white/5 border border-white/10 rounded-2xl px-6 py-3 text-center min-w-[110px] backdrop-blur-sm">
                                 <span class="block text-[9px] md:text-[10px] uppercase font-black tracking-widest text-white/50">Distancia</span>
-                                <span class="text-lg md:text-2xl font-black text-amber-400">5.00 KM</span>
+                                <span id="cert-distancia" class="text-lg md:text-2xl font-black text-amber-400">10.00 KM</span>
                             </div>
                         </div>
                     </div>
@@ -2128,8 +2128,10 @@
                     const badgeEd = document.getElementById('cert-edicion-badge');
                     const fechaEl = document.getElementById('cert-fecha');
                     const modEl = document.getElementById('cert-modalidad-badge');
+                    const distEl = document.getElementById('cert-distancia');
                     const leyendaEl = document.getElementById('cert-leyenda-edicion');
                     const qrImg = document.getElementById('cert-qr-img');
+                    if (distEl) distEl.innerText = (edicionActual === '10k') ? '10.00 KM' : '5.00 KM';
 
                     const urlValidacion = `https://www.retovirtualvzla.com/evidencias2.html?edicion=${edicionActual}&dorsal=${dorsalLimpio}`;
                     if (qrImg) {

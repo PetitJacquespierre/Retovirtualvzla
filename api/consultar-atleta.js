@@ -121,10 +121,6 @@ export default async function handler(req, res) {
             let resp;
             if (es10K) {
                 resp = await fetch(`${CSV_BASE}sheet=${encodeURIComponent(sheetName)}&t=${Date.now()}`);
-                if (!resp.ok) {
-                    // Fallback a Evidencias_3ra donde Apps Script pudo registrar evidencias con columna Edición = '10k'
-                    resp = await fetch(`https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/export?format=csv&gid=453355916&t=${Date.now()}`, { headers: { 'User-Agent': 'Vercel-Serverless-Fetcher' } });
-                }
             } else {
                 resp = await fetch(`https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/export?format=csv&gid=${gidEv}&t=${Date.now()}`, { headers: { 'User-Agent': 'Vercel-Serverless-Fetcher' } });
                 if (!resp.ok) {
@@ -315,10 +311,6 @@ export default async function handler(req, res) {
             let url = `${CSV_BASE}sheet=${encodeURIComponent(sheetName)}&t=${Date.now()}`;
             
             let resp = await fetch(url);
-            if (!resp.ok && es10K) {
-                url = `${CSV_BASE}sheet=Evidencias_3ra&t=${Date.now()}`;
-                resp = await fetch(url);
-            }
             if (!resp.ok) {
                 return res.status(502).json({ error: 'No se pudo consultar evidencias' });
             }

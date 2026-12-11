@@ -404,21 +404,21 @@
                     <span class="flex items-center gap-1.5"><i class="fa-solid fa-bolt text-xs text-sky-400"></i> 2da Edición 5K</span>
                     <span class="text-[9px] px-2 py-0.5 rounded-full bg-white/10 text-sky-300 font-bold">Junio 2026</span>
                 </button>
-                <button onclick="seleccionarEdicion('3ra')" id="btn-ed-3ra" class="px-6 py-3.5 rounded-2xl font-black text-xs uppercase tracking-widest transition-all bg-[#00D2FF] text-[#001E50] shadow-lg shadow-[#00D2FF]/20 flex flex-col sm:flex-row items-center gap-2">
+                <button onclick="seleccionarEdicion('3ra')" id="btn-ed-3ra" class="px-5 py-3 rounded-2xl font-black text-xs uppercase tracking-widest transition-all bg-white/10 text-white/70 hover:text-white hover:bg-white/20 border border-white/10 flex flex-col sm:flex-row items-center gap-2">
                     <span class="flex items-center gap-2"><i class="fa-solid fa-person-running text-sm"></i> 3ra Edición 5K</span>
-                    <span class="text-[9px] px-2 py-0.5 rounded-full bg-[#001E50] text-[#00D2FF] font-bold">Activa • Por Defecto</span>
+                    <span class="text-[9px] px-2 py-0.5 rounded-full bg-white/10 text-slate-300 font-bold">Edición 5K</span>
                 </button>
                 <button onclick="seleccionarEdicion('4ta')" id="btn-ed-4ta" class="px-5 py-3 rounded-2xl font-black text-xs uppercase tracking-widest transition-all bg-white/10 text-white/70 hover:text-white hover:bg-white/20 border border-white/10 flex flex-col sm:flex-row items-center gap-2">
                     <span class="flex items-center gap-1.5"><i class="fa-solid fa-fire-flame-curved text-sm text-amber-400"></i> 4ta Edición 5K</span>
                     <span class="text-[9px] px-2 py-0.5 rounded-full bg-white/10 text-amber-300 font-bold">Hasta Diciembre</span>
                 </button>
-                <button onclick="seleccionarEdicion('10k')" id="btn-ed-10k" class="px-5 py-3 rounded-2xl font-black text-xs uppercase tracking-widest transition-all bg-white/10 text-white/70 hover:text-white hover:bg-white/20 border border-white/10 flex flex-col sm:flex-row items-center gap-2">
-                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-medal text-sm text-[#00D2FF]"></i> 10K Especial</span>
-                    <span class="text-[9px] px-2 py-0.5 rounded-full bg-white/10 text-cyan-300 font-bold">Desde 11 Dic</span>
+                <button onclick="seleccionarEdicion('10k')" id="btn-ed-10k" class="px-6 py-3.5 rounded-2xl font-black text-xs uppercase tracking-widest transition-all bg-[#00D2FF] text-[#001E50] shadow-lg shadow-[#00D2FF]/20 flex flex-col sm:flex-row items-center gap-2">
+                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-medal text-sm"></i> 10K Especial</span>
+                    <span class="text-[9px] px-2 py-0.5 rounded-full bg-[#001E50] text-[#00D2FF] font-bold">Activa • Por Defecto</span>
                 </button>
             </div>
             <p id="subtexto-selector-edicion" class="text-center text-[11px] text-white/40 mt-3 font-semibold">
-                ⚠️ Estás situado en la <strong class="text-[#00D2FF]">3ra Edición 5K</strong> por defecto. Si adquiriste el <strong class="text-white">Combo Dúo (3ra + 4ta)</strong>, envía una evidencia en 3ra y otra seleccionando la 4ta Edición.
+                🏆 Estás situado en la <strong class="text-[#00D2FF]">Edición Especial 10K</strong> por defecto. Valida tu tiempo oficial en una sola actividad continua (no acumulable), compite en el ranking nacional y descarga tu certificado.
             </p>
         </div>
     </header>
@@ -438,7 +438,7 @@
                 <div class="text-center mb-8">
                     <div class="flex flex-wrap items-center justify-center gap-2 mb-3">
                         <span id="badge-edicion-form" class="inline-block bg-[#001E50] text-[#00D2FF] font-black text-[10px] uppercase tracking-[0.25em] px-4 py-1.5 rounded-full border border-[#00D2FF]/30">
-                            Reportando para 3ra Edición 5K
+                            Reportando para Edición Especial 10K (Desde 11 de Diciembre)
                         </span>
                         <span class="inline-flex items-center gap-1.5 bg-[#00D2FF]/10 text-[#00D2FF] font-black text-[10px] uppercase tracking-[0.2em] px-3.5 py-1.5 rounded-full border border-[#00D2FF]/40 shadow-[0_0_15px_rgba(0,210,255,0.25)]">
                             <i class="fa-solid fa-microchip animate-pulse text-[#00D2FF]"></i> Validación por IA Activa
@@ -570,8 +570,8 @@
                                     </div>
                                     <span class="font-bold text-sm text-white block">Toca para seleccionar tus capturas</span>
                                     <span class="text-[11px] text-slate-400 block mt-1">Puedes subir 1 o varias capturas (Resumen principal + Tabla de parciales/splits) • Máx. 3 fotos</span>
-                                    <span class="inline-block mt-2 px-3 py-1 rounded-full bg-[#00D2FF]/10 text-[#00D2FF] text-[10px] font-bold">
-                                        ⚡ La IA calcula tu 5K exacto y promedia splits si la distancia es mayor a 5 km
+                                    <span id="badge-ia-distancia" class="inline-block mt-2 px-3 py-1 rounded-full bg-[#00D2FF]/10 text-[#00D2FF] text-[10px] font-bold">
+                                        ⚡ La IA valida tu 10K en una sola actividad continua (no acumulable)
                                     </span>
                                 </div>
 
@@ -914,7 +914,7 @@
         // CONFIGURACIÓN MAESTRA
         const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyO9tDp2GreaVR-PVRIUS7zbJRQYydOv2S6mgPcYwyqHVM6-v0-TSQ1y-5UlWk6KVN8CA/exec";
         
-        let edicionActual = '3ra'; // '3ra' | '4ta'
+        let edicionActual = '10k'; // '1ra' | '2da' | '3ra' | '4ta' | '10k'
         let filtroGeneroActual = 'GENERAL';
         let modalidadActividad = 'CORRIENDO'; // 'CORRIENDO' | 'CAMINANDO'
         let atletasRanking = [];
@@ -945,10 +945,10 @@
                 '3ra': {
                     btnId: 'btn-ed-3ra',
                     label: '<span class="flex items-center gap-2"><i class="fa-solid fa-person-running text-sm"></i> 3ra Edición 5K</span>',
-                    sub: 'Activa • Por Defecto',
+                    sub: 'Edición 5K',
                     badgeForm: 'Reportando para 3ra Edición 5K (Edición Principal Activa)',
                     tituloRanking: 'Ranking 3ra Edición 5K',
-                    subtexto: '⚠️ Estás situado en la <strong class="text-[#00D2FF]">3ra Edición 5K</strong> por defecto. Si adquiriste el <strong class="text-white">Combo Dúo (3ra + 4ta)</strong>, envía una evidencia aquí y otra seleccionando la 4ta Edición.'
+                    subtexto: '⚠️ Estás situado en la <strong class="text-[#00D2FF]">3ra Edición 5K</strong>. Si adquiriste el <strong class="text-white">Combo Dúo (3ra + 4ta)</strong>, envía una evidencia aquí y otra seleccionando la 4ta Edición.'
                 },
                 '4ta': {
                     btnId: 'btn-ed-4ta',
@@ -960,11 +960,11 @@
                 },
                 '10k': {
                     btnId: 'btn-ed-10k',
-                    label: '<span class="flex items-center gap-1.5"><i class="fa-solid fa-medal text-sm text-[#00D2FF]"></i> 10K Especial</span>',
-                    sub: 'Desde 11 Dic',
-                    badgeForm: 'Reportando para Edición Especial 10K • The Iron Series (Desde 11 de Diciembre)',
+                    label: '<span class="flex items-center gap-1.5"><i class="fa-solid fa-medal text-sm"></i> 10K Especial</span>',
+                    sub: 'Activa • Por Defecto',
+                    badgeForm: 'Reportando para Edición Especial 10K (Desde 11 de Diciembre)',
                     tituloRanking: 'Ranking Oficial Edición Especial 10K',
-                    subtexto: '🏆 Estás situado en la <strong class="text-[#00D2FF]">Edición Especial 10K</strong>. Valida tu tiempo oficial con IA, compite en el ranking nacional y descarga tu certificado de finisher conmemorativo.'
+                    subtexto: '🏆 Estás situado en la <strong class="text-[#00D2FF]">Edición Especial 10K</strong> por defecto. Valida tu tiempo oficial en una sola actividad continua (no acumulable), compite en el ranking nacional y descarga tu certificado.'
                 }
             };
 
@@ -987,6 +987,12 @@
             document.getElementById('titulo-ranking').innerText = actualCfg.tituloRanking;
             const subEl = document.getElementById('subtexto-selector-edicion');
             if (subEl) subEl.innerHTML = actualCfg.subtexto;
+            const badgeIaDist = document.getElementById('badge-ia-distancia');
+            if (badgeIaDist) {
+                badgeIaDist.innerText = edicion === '10k'
+                    ? '⚡ La IA valida tu 10K en una sola actividad continua (no acumulable)'
+                    : '⚡ La IA calcula tu 5K exacto y promedia splits si la distancia es mayor a 5 km';
+            }
 
             // Ocultar certificado previo al cambiar de edición para que regenere con el diseño correspondiente
             const contCert = document.getElementById('contenedor-certificado');
@@ -1170,7 +1176,8 @@
             ocrBox.classList.remove('hidden');
             ocrLoading.classList.remove('hidden');
             ocrSuccess.classList.add('hidden');
-            ocrLoading.querySelector('span').innerText = `IA analizando ${listaCapturas.length} captura${listaCapturas.length > 1 ? 's' : ''} (Resumen, splits y parciales 5K)...`;
+            const distLabel = edicionActual === '10k' ? '10K' : '5K';
+            ocrLoading.querySelector('span').innerText = `IA analizando ${listaCapturas.length} captura${listaCapturas.length > 1 ? 's' : ''} (Resumen, splits y parciales ${distLabel})...`;
 
             // INTENTO 1: IA de Visión en el Servidor (Gemini 2.5 Flash / Groq Vision con imágenes combinadas)
             try {
@@ -1178,6 +1185,8 @@
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
+                        edicion: edicionActual,
+                        distanciaObjetivo: edicionActual === '10k' ? 10 : 5,
                         imagenes: listaCapturas.map(img => ({ base64: img.base64, mimeType: img.mimeType }))
                     })
                 });
@@ -1220,25 +1229,32 @@
                         }
 
                         // Mensajes explicativos según la fuente detectada
+                        const fmtTiempo = (hh, mm, ss) => (hh > 0 ? `${String(hh).padStart(2, '0')}:` : '') + `${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
+                        const tiempoFmt = fmtTiempo(r.hh, r.mm, r.ss);
+                        const ritmoFmt = r.ritmo_oficial || r.ritmo_5k;
+                        const distObj = r.distancia_objetivo || (edicionActual === '10k' ? 10 : 5);
                         let mensaje = '';
                         let origenBadge = '';
 
-                        if (r.fuente === 'mejor_5k') {
-                            mensaje = `🏅 Récord Personal 5K (PR): ${String(r.mm).padStart(2, '0')}:${String(r.ss).padStart(2, '0')} (Ritmo: ${r.ritmo_5k} min/km). Auto-completado con éxito.`;
+                        if (r.fuente === 'mejor_10k') {
+                            mensaje = `🏅 Récord Personal 10K (PR): ${tiempoFmt} (Ritmo: ${ritmoFmt} min/km). Auto-completado con éxito.`;
+                            origenBadge = 'Mejor Esfuerzo 10K (Strava PR)';
+                        } else if (r.fuente === 'mejor_5k') {
+                            mensaje = `🏅 Récord Personal 5K (PR): ${tiempoFmt} (Ritmo: ${ritmoFmt} min/km). Auto-completado con éxito.`;
                             origenBadge = 'Mejor Esfuerzo 5K (Strava PR)';
                         } else if (r.fuente === 'parciales') {
-                            mensaje = `📊 Suma oficial de los primeros 5 km (Splits): ${String(r.mm).padStart(2, '0')}:${String(r.ss).padStart(2, '0')} (Ritmo promedio: ${r.ritmo_5k} min/km). Auto-completado con éxito.`;
-                            origenBadge = 'Suma de Parciales 1K a 5K';
+                            mensaje = `📊 Suma oficial de los primeros ${distObj} km (Splits): ${tiempoFmt} (Ritmo promedio: ${ritmoFmt} min/km). Auto-completado con éxito.`;
+                            origenBadge = `Suma de Parciales 1K a ${distObj}K`;
                         } else if (r.fuente === 'resumen') {
                             const distTxt = r.distancia_km ? ` (Distancia: ${r.distancia_km.toFixed(2)} km)` : '';
-                            mensaje = `⏱️ Tiempo en movimiento oficial${distTxt}: ${String(r.mm).padStart(2, '0')}:${String(r.ss).padStart(2, '0')} (Ritmo: ${r.ritmo_5k} min/km).`;
+                            mensaje = `⏱️ Tiempo en movimiento oficial${distTxt}: ${tiempoFmt} (Ritmo: ${ritmoFmt} min/km).`;
                             origenBadge = 'Tiempo en Movimiento Oficial';
                         } else if (r.fuente === 'estimado') {
-                            const totTxt = r.tiempo_total_hms ? ` (Total: ${String(r.tiempo_total_hms.mm).padStart(2, '0')}:${String(r.tiempo_total_hms.ss).padStart(2, '0')} en ${r.distancia_km?.toFixed(2)} km)` : '';
-                            mensaje = `⚡ Distancia mayor detectada (${r.distancia_km?.toFixed(2)} km): Calculado tiempo exacto para los primeros 5K a ritmo promedio: ${String(r.mm).padStart(2, '0')}:${String(r.ss).padStart(2, '0')}${totTxt}.`;
-                            origenBadge = 'Primeros 5K Calculados a Ritmo Promedio';
+                            const totTxt = r.tiempo_total_hms ? ` (Total: ${fmtTiempo(r.tiempo_total_hms.hh, r.tiempo_total_hms.mm, r.tiempo_total_hms.ss)} en ${r.distancia_km?.toFixed(2)} km)` : '';
+                            mensaje = `⚡ Distancia mayor detectada (${r.distancia_km?.toFixed(2)} km): Calculado tiempo exacto para los primeros ${distObj}K a ritmo promedio: ${tiempoFmt}${totTxt}.`;
+                            origenBadge = `Primeros ${distObj}K Calculados a Ritmo Promedio`;
                         } else {
-                            mensaje = `Tiempo detectado: ${String(r.hh).padStart(2, '0')}:${String(r.mm).padStart(2, '0')}:${String(r.ss).padStart(2, '0')} (Ritmo: ${r.ritmo_5k} min/km).`;
+                            mensaje = `Tiempo detectado: ${String(r.hh).padStart(2, '0')}:${String(r.mm).padStart(2, '0')}:${String(r.ss).padStart(2, '0')} (Ritmo: ${ritmoFmt} min/km).`;
                             origenBadge = 'Tiempo Detectado por IA';
                         }
 
@@ -1697,16 +1713,17 @@
                 if (respAtleta.ok) {
                     const dataAtleta = await respAtleta.json();
                     if (dataAtleta.encontrado && dataAtleta.registros && dataAtleta.registros.length > 0) {
-                        // Buscar el registro correspondiente a la edición activa (1ra, 2da, 3ra o 4ta)
+                        // Buscar el registro correspondiente a la edición activa (1ra, 2da, 3ra, 4ta o 10k)
                         const reg = dataAtleta.registros.find(r => {
                             if (edicionActual === '1ra') return (r.edicion === '1ra') || (r.carrera && r.carrera.includes('1ra'));
                             if (edicionActual === '2da') return (r.edicion === '2da') || (r.carrera && r.carrera.includes('2da'));
                             if (edicionActual === '3ra') return (r.edicion === '3ra') || (r.carrera && (r.carrera.includes('3ra') || r.carrera.includes('Combo')));
                             if (edicionActual === '4ta') return (r.edicion === '4ta') || (r.carrera && (r.carrera.includes('4ta') || r.carrera.includes('Combo')));
+                            if (edicionActual === '10k') return (r.edicion === '10k') || (r.carrera && r.carrera.toUpperCase().includes('10K'));
                             return true;
                         });
 
-                        const mapEdLabel = { '1ra': '1ra Edición', '2da': '2da Edición', '3ra': '3ra Edición', '4ta': '4ta Edición' };
+                        const mapEdLabel = { '1ra': '1ra Edición', '2da': '2da Edición', '3ra': '3ra Edición', '4ta': '4ta Edición', '10k': 'Edición Especial 10K' };
 
                         if (!reg) {
                             // Está registrado en otra distancia (ej. 10K) pero NO en esta edición de 5K
@@ -2249,7 +2266,7 @@
             }
         });
 
-        // Inicialización al cargar la página (Por defecto siempre en 3ra Edición)
+        // Inicialización al cargar la página (Por defecto en Edición Especial 10K)
         window.addEventListener('DOMContentLoaded', () => {
             try {
                 const urlParams = new URLSearchParams(window.location.search);
@@ -2257,7 +2274,7 @@
                 if (edicionUrl === '1ra' || edicionUrl === '2da' || edicionUrl === '3ra' || edicionUrl === '4ta' || edicionUrl === '10k' || edicionUrl === '10K') {
                     seleccionarEdicion(edicionUrl.toLowerCase());
                 } else {
-                    seleccionarEdicion('3ra');
+                    seleccionarEdicion('10k');
                 }
             } catch (err) {
                 console.warn("Error no bloqueante al cargar ranking inicial:", err);

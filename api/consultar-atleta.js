@@ -115,16 +115,21 @@ export default async function handler(req, res) {
             // Caso B: 3ra, 4ta o 10K Edición (Evidencias en Vivo)
             const es10K = (edicion.toLowerCase() === '10k');
             const es4ta = (edicion.toLowerCase() === '4ta');
-            const gidEv = es10K ? '453355916' : (es4ta ? '449902333' : '453355916');
+            const gidEv = es4ta ? '449902333' : '453355916';
             const carreraLabel = es10K ? 'Edición Especial 10K' : (es4ta ? '4ta Edición 5K' : '3ra Edición 5K');
             const sheetName = es10K ? 'Evidencias_10k' : (es4ta ? 'Evidencias_4ta' : 'Evidencias_3ra');
-            let resp = await fetch(`https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/export?format=csv&gid=${gidEv}&t=${Date.now()}`, { headers: { 'User-Agent': 'Vercel-Serverless-Fetcher' } });
-            if (!resp.ok) {
+            let resp;
+            if (es10K) {
                 resp = await fetch(`${CSV_BASE}sheet=${encodeURIComponent(sheetName)}&t=${Date.now()}`);
-            }
-            if (!resp.ok && es10K) {
-                // Fallback a Evidencias_3ra donde Apps Script registra evidencias con columna Edición = '10k'
-                resp = await fetch(`https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/export?format=csv&gid=453355916&t=${Date.now()}`, { headers: { 'User-Agent': 'Vercel-Serverless-Fetcher' } });
+                if (!resp.ok) {
+                    // Fallback a Evidencias_3ra donde Apps Script pudo registrar evidencias con columna Edición = '10k'
+                    resp = await fetch(`https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/export?format=csv&gid=453355916&t=${Date.now()}`, { headers: { 'User-Agent': 'Vercel-Serverless-Fetcher' } });
+                }
+            } else {
+                resp = await fetch(`https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/export?format=csv&gid=${gidEv}&t=${Date.now()}`, { headers: { 'User-Agent': 'Vercel-Serverless-Fetcher' } });
+                if (!resp.ok) {
+                    resp = await fetch(`${CSV_BASE}sheet=${encodeURIComponent(sheetName)}&t=${Date.now()}`);
+                }
             }
             if (!resp.ok) {
                 return res.status(502).json({ error: 'No se pudo conectar con la hoja de evidencias' });
@@ -172,7 +177,7 @@ export default async function handler(req, res) {
                 const estatus = (rawEstatus && rawEstatus.trim().length > 0) ? rawEstatus.trim() : 'Pendiente';
 
                 const dPad = String(dorsal).replace(/\D/g, '').padStart(3, '0');
-                if (dPad === '070' || nombre.toUpperCase().includes('CARLOS ANTONIO NATER')) {
+                if ((!es10K && dPad === '070') || nombre.toUpperCase().includes('CARLOS ANTONIO NATER')) {
                     nombre = 'CARLOS ANTONIO NATERA CANELO';
                 }
 
@@ -307,7 +312,7 @@ export default async function handler(req, res) {
             const es10K = (edicion.toLowerCase() === '10k');
             const es4ta = (edicion.toLowerCase() === '4ta');
             const sheetName = es10K ? 'Evidencias_10k' : (es4ta ? 'Evidencias_4ta' : 'Evidencias_3ra');
-            const url = `${CSV_BASE}sheet=${encodeURIComponent(sheetName)}&t=${Date.now()}`;
+            let url = `${CSV_BASE}sheet=${encodeURIComponent(sheetName)}&t=${Date.now()}`;
             
             let resp = await fetch(url);
             if (!resp.ok && es10K) {

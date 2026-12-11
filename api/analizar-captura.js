@@ -26,12 +26,13 @@ Reglas importantes:
 - "distancia_km": distancia total de la actividad en km (usa punto decimal, ej 5.53 o 10.02). Si está en millas, conviértela a km.
 - IGNORA: kilometraje de zapatillas (ej "Zapatillas ... (30,3 km)"), desnivel, calorías, frecuencia cardiaca, cadencia, hora del día, fecha, récords históricos de otras actividades.
 - "mejor_5k": SOLO si la captura muestra una lista de "Mejores tiempos" / "Mejores esfuerzos" / "Best efforts" con una fila de 5 km o 5K (ej "5 km (28:20)"). Copia ese tiempo.
+- "mejor_10k": SOLO si la captura muestra una lista de "Mejores tiempos" / "Mejores esfuerzos" / "Best efforts" con una fila de 10 km o 10K (ej "10 km (58:10)"). Copia ese tiempo.
 - "parciales": si hay una tabla de parciales / splits / vueltas por kilómetro en cualquiera de las imágenes, copia TODAS las filas en orden. "km" es el valor de la primera columna tal cual (1, 2, 3... o una fracción como 0.53 en la última fila). "ritmo" es el ritmo de esa fila (M:SS). "tiempo" solo si la tabla muestra el tiempo de la vuelta.
 - Formato de tiempos: "H:MM:SS" o "MM:SS" o "Xmin Ys" tal como se ve.
 - "es_captura_deportiva": false si ninguna de las imágenes es una captura de actividad deportiva.
 
 Responde ÚNICAMENTE con un objeto JSON con estas claves:
-{"es_captura_deportiva": boolean, "app": string|null, "tipo_captura": "resumen"|"parciales"|"mejores_tiempos"|"reloj"|"combinado"|"otro", "distancia_km": number|null, "tiempo_movimiento": string|null, "tiempo_transcurrido": string|null, "ritmo_promedio": string|null, "mejor_5k": string|null, "parciales": [{"km": number, "ritmo": string|null, "tiempo": string|null}], "notas": string|null}`;
+{"es_captura_deportiva": boolean, "app": string|null, "tipo_captura": "resumen"|"parciales"|"mejores_tiempos"|"reloj"|"combinado"|"otro", "distancia_km": number|null, "tiempo_movimiento": string|null, "tiempo_transcurrido": string|null, "ritmo_promedio": string|null, "mejor_5k": string|null, "mejor_10k": string|null, "parciales": [{"km": number, "ritmo": string|null, "tiempo": string|null}], "notas": string|null}`;
 
 const SCHEMA = {
     type: 'object',
@@ -44,6 +45,7 @@ const SCHEMA = {
         tiempo_transcurrido: { type: ['string', 'null'] },
         ritmo_promedio: { type: ['string', 'null'] },
         mejor_5k: { type: ['string', 'null'] },
+        mejor_10k: { type: ['string', 'null'] },
         parciales: {
             type: 'array',
             items: {
@@ -113,59 +115,63 @@ function extraerJSON(texto) {
     return null;
 }
 
-// ---------- Cálculo determinista del tiempo oficial 5K ----------
-function calcularTiempo5K(d) {
+// ---------- Cálculo determinista del tiempo oficial (5K o 10K) ----------
+function calcularTiempoObjetivo(d, distObj = 5) {
     const advertencias = [];
     const distancia = typeof d.distancia_km === 'number' && d.distancia_km > 0 ? d.distancia_km : null;
     const movimiento = aSegundos(d.tiempo_movimiento);
     const transcurrido = aSegundos(d.tiempo_transcurrido);
     const ritmo = aSegundos(d.ritmo_promedio);
-    const mejor5k = aSegundos(d.mejor_5k);
-    const rangoValido = s => s !== null && s >= 780 && s <= 8100; // 13 min a 2h15
+    const mejorObjetivo = distObj === 10 ? aSegundos(d.mejor_10k) : aSegundos(d.mejor_5k);
+    const minSeg = distObj === 10 ? 1560 : 780;   // 10K: 26 min | 5K: 13 min
+    const maxSeg = distObj === 10 ? 13500 : 8100; // 10K: 3h45  | 5K: 2h15
+    const rangoValido = s => s !== null && s >= minSeg && s <= maxSeg;
 
-    // 1) Mejor esfuerzo 5K (Strava "Mejores tiempos") -> exacto
-    if (rangoValido(mejor5k)) {
-        return { segundos: mejor5k, fuente: 'mejor_5k', exacto: true, distancia_km: 5, advertencias };
+    // 1) Mejor esfuerzo (Strava "Mejores tiempos") -> exacto
+    if (rangoValido(mejorObjetivo)) {
+        return { segundos: mejorObjetivo, fuente: distObj === 10 ? 'mejor_10k' : 'mejor_5k', exacto: true, distancia_km: distObj, advertencias };
     }
 
-    // 2) Suma de los primeros 5 parciales de 1 km -> exacto
+    // 2) Suma de los primeros N parciales de 1 km -> exacto
     const parciales = Array.isArray(d.parciales) ? d.parciales : [];
     const completos = parciales.filter(p => {
         const km = Number(p.km);
         return Number.isFinite(km) && Number.isInteger(km) && km >= 1;
     });
-    if (completos.length >= 5) {
+    if (completos.length >= distObj) {
         let suma = 0;
         let ok = true;
-        for (const p of completos.slice(0, 5)) {
+        for (const p of completos.slice(0, distObj)) {
             const seg = aSegundos(p.tiempo) ?? aSegundos(p.ritmo);
             if (seg === null || seg < 120 || seg > 1200) { ok = false; break; }
             suma += seg;
         }
         if (ok && rangoValido(suma)) {
-            return { segundos: suma, fuente: 'parciales', exacto: true, distancia_km: 5, advertencias };
+            return { segundos: suma, fuente: 'parciales', exacto: true, distancia_km: distObj, advertencias };
         }
     } else if (parciales.length > 0) {
-        advertencias.push(`Solo se ven ${completos.length} parciales completos de 1 km; se necesitan 5 para calcular el 5K exacto.`);
+        advertencias.push(`Solo se ven ${completos.length} parciales completos de 1 km; se necesitan ${distObj} para calcular el ${distObj}K exacto.`);
     }
 
     // 3) Tiempo del resumen
     const tiempoBase = movimiento ?? transcurrido;
     const etiquetaBase = movimiento !== null ? 'movimiento' : 'transcurrido';
+    const minDist = distObj === 10 ? 9.90 : 4.95;
+    const maxDist = distObj === 10 ? 10.15 : 5.05;
     if (tiempoBase !== null && distancia !== null) {
-        if (distancia >= 4.95 && distancia <= 5.05) {
+        if (distancia >= minDist && distancia <= maxDist) {
             if (rangoValido(tiempoBase)) {
                 return { segundos: tiempoBase, fuente: 'resumen', exacto: true, distancia_km: distancia, tiempo_total: tiempoBase, etiqueta_tiempo: etiquetaBase, advertencias };
             }
-        } else if (distancia > 5.05) {
-            // Estimado de los primeros 5 km a ritmo promedio
+        } else if (distancia > maxDist) {
+            // Estimado de los primeros N km a ritmo promedio
             const ritmoUsado = ritmo ?? (tiempoBase / distancia);
-            const estimado = ritmoUsado * 5;
+            const estimado = ritmoUsado * distObj;
             if (rangoValido(estimado)) {
                 return { segundos: estimado, fuente: 'estimado', exacto: false, distancia_km: distancia, tiempo_total: tiempoBase, etiqueta_tiempo: etiquetaBase, advertencias };
             }
         } else {
-            advertencias.push(`La actividad marca ${distancia.toFixed(2)} km, menos de los 5 km requeridos.`);
+            advertencias.push(`La actividad marca ${distancia.toFixed(2)} km, menos de los ${distObj} km requeridos.`);
             if (rangoValido(tiempoBase)) {
                 return { segundos: tiempoBase, fuente: 'distancia_insuficiente', exacto: false, distancia_km: distancia, tiempo_total: tiempoBase, etiqueta_tiempo: etiquetaBase, advertencias };
             }
@@ -174,13 +180,13 @@ function calcularTiempo5K(d) {
 
     // 4) Solo tiempo sin distancia
     if (rangoValido(tiempoBase)) {
-        advertencias.push('No se pudo leer la distancia; verifica que sea de al menos 5 km.');
+        advertencias.push(`No se pudo leer la distancia; verifica que sea de al menos ${distObj} km.`);
         return { segundos: tiempoBase, fuente: 'resumen_sin_distancia', exacto: false, distancia_km: null, tiempo_total: tiempoBase, etiqueta_tiempo: etiquetaBase, advertencias };
     }
 
     // 5) Solo ritmo
-    if (ritmo !== null && rangoValido(ritmo * 5)) {
-        return { segundos: ritmo * 5, fuente: 'estimado', exacto: false, distancia_km: distancia, advertencias };
+    if (ritmo !== null && rangoValido(ritmo * distObj)) {
+        return { segundos: ritmo * distObj, fuente: 'estimado', exacto: false, distancia_km: distancia, advertencias };
     }
 
     return null;
@@ -314,7 +320,8 @@ export default async function handler(req, res) {
     if (req.method === 'OPTIONS') return res.status(200).end();
     if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'Método no permitido' });
 
-    const { imageBase64, mimeType, imagenes: imagenesRaw } = req.body || {};
+    const { imageBase64, mimeType, imagenes: imagenesRaw, edicion, distanciaObjetivo } = req.body || {};
+    const distObj = (Number(distanciaObjetivo) === 10 || String(edicion || '').toLowerCase() === '10k') ? 10 : 5;
     
     // Normalizar lista de imágenes (soporta una sola imagen o un array de hasta 3 capturas)
     let imagenes = [];
@@ -362,15 +369,18 @@ export default async function handler(req, res) {
         });
     }
 
-    const resultado = analisis.datos.es_captura_deportiva === false ? null : calcularTiempo5K(analisis.datos);
+    const resultado = analisis.datos.es_captura_deportiva === false ? null : calcularTiempoObjetivo(analisis.datos, distObj);
     let salida = null;
     if (resultado) {
         const t = formatoHMS(resultado.segundos);
+        const ritmoCalc = formatoRitmo(resultado.segundos / distObj);
         salida = {
             ...resultado,
             segundos: Math.round(resultado.segundos),
             hh: t.hh, mm: t.mm, ss: t.ss,
-            ritmo_5k: formatoRitmo(resultado.segundos / 5),
+            ritmo_5k: ritmoCalc,
+            ritmo_oficial: ritmoCalc,
+            distancia_objetivo: distObj,
             tiempo_total_hms: resultado.tiempo_total ? formatoHMS(resultado.tiempo_total) : null
         };
     }

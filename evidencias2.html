@@ -904,9 +904,12 @@
                     <span id="story-edicion-badge" style="display: inline-block; padding: 6px 18px; border-radius: 999px; background: rgba(0, 210, 255, 0.16); border: 1px solid rgba(0, 210, 255, 0.45); color: #00D2FF; font-size: 11px; font-weight: 900; letter-spacing: 0.22em; text-transform: uppercase;">EDICIÓN ESPECIAL 10K</span>
                 </div>
 
-                <!-- Centro Protagonista: Medalla + Nombre + Tiempo -->
-                <div style="position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px;">
-                    <img id="story-medalla-img" src="img/medalla-frente.webp" alt="Medalla Oficial 10K" style="height: 185px; width: auto; object-fit: contain; filter: drop-shadow(0 18px 30px rgba(0,0,0,0.8)); margin-bottom: 4px;">
+                <!-- Centro Protagonista: Ambas Caras de la Medalla + Nombre + Tiempo -->
+                <div style="position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px;">
+                    <div id="story-medallas-box" style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 4px;">
+                        <img src="img/medalla-frente.webp" alt="Medalla 10K Frente" style="height: 170px; width: auto; object-fit: contain; transform: rotate(-5deg); filter: drop-shadow(0 16px 26px rgba(0,0,0,0.85));">
+                        <img src="img/medalla-trasera.webp" alt="Medalla 10K Reverso" style="height: 170px; width: auto; object-fit: contain; transform: rotate(5deg); filter: drop-shadow(0 16px 26px rgba(0,0,0,0.85));">
+                    </div>
                     <span style="font-size: 11px; font-weight: 900; letter-spacing: 0.4em; text-transform: uppercase; color: #F59E0B;">FINISHER OFICIAL</span>
                     <h2 id="story-nombre" style="font-size: 34px; line-height: 1.12; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; color: #ffffff; text-shadow: 0 0 26px rgba(0,210,255,0.75); margin: 0; max-width: 440px; word-break: break-word;">ATLETA RETO VIRTUAL</h2>
 
@@ -2451,9 +2454,9 @@
                 document.getElementById('story-edicion-badge').innerText = edicionTxt.toUpperCase();
                 document.getElementById('story-modalidad').innerText = `${modTxt} • TEMPORADA 2026`;
 
-                const medallaEl = document.getElementById('story-medalla-img');
-                if (medallaEl) {
-                    medallaEl.style.display = (edicionActual === '10k') ? 'block' : 'none';
+                const medallasBox = document.getElementById('story-medallas-box');
+                if (medallasBox) {
+                    medallasBox.style.display = (edicionActual === '10k') ? 'flex' : 'none';
                 }
 
                 await new Promise(r => setTimeout(r, 80));

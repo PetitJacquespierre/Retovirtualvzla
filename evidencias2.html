@@ -65,18 +65,20 @@
         /* Estilos del Certificado Vectorial HD para html2canvas */
         .contenedor-diploma-wrapper {
             width: 100%;
-            max-width: 950px;
+            max-width: 880px;
             margin: 0 auto;
             display: none;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            padding-bottom: 12px;
+            overflow: hidden;
+            position: relative;
+            cursor: zoom-in;
+            border-radius: 20px;
         }
         .diploma-card {
-            width: 100%;
-            min-width: 760px; /* Garantiza proporción apaisada horizontal idéntica a PC en cualquier teléfono */
-            aspect-ratio: 16 / 11;
-            min-height: 520px;
+            width: 880px;
+            height: 605px;
+            min-width: 880px;
+            min-height: 605px;
+            transform-origin: top left;
             position: relative;
             background: 
                 radial-gradient(ellipse at 85% 15%, rgba(0, 210, 255, 0.28) 0%, transparent 45%),
@@ -144,7 +146,7 @@
             border: 2px solid rgba(212, 175, 55, 0.55);
             box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.95), 0 0 45px rgba(0, 210, 255, 0.35);
             background: url('img/fondo-certificado-10k.jpg') center/cover no-repeat #05070B;
-            padding: 44px 56px;
+            padding: 50px 64px;
         }
         .diploma-card.edicion-10k .diploma-splash-1,
         .diploma-card.edicion-10k .diploma-splash-2,
@@ -737,21 +739,21 @@
                     <input type="text" id="inputBuscarCert" placeholder="Ingresa Cédula o Dorsal (ej: 001)" 
                            class="flex-grow bg-white/10 border border-white/20 rounded-2xl px-6 py-4 text-center text-white font-black text-sm focus:outline-none focus:border-[#00D2FF]">
                     <button onclick="generarCertificado()" class="bg-[#00D2FF] text-[#001E50] font-black px-8 py-4 rounded-2xl uppercase tracking-widest text-xs hover:bg-white transition-all shadow-lg">
-                        Generar Diploma
+                        Generar Certificado
                     </button>
                 </div>
                 <p class="text-[11px] text-white/50 pt-1">
-                    ¿Problemas con tu diploma o datos? <a href="https://wa.me/584127732710?text=Hola,%20tengo%20un%20inconveniente%20con%20mi%20certificado%20de%20carrera" target="_blank" rel="noopener noreferrer" class="text-[#00D2FF] hover:underline font-bold inline-flex items-center gap-1.5"><i class="fa-brands fa-whatsapp text-sm text-[#25D366]"></i> Soporte WhatsApp</a>
+                    ¿Problemas con tu certificado o datos? <a href="https://wa.me/584127732710?text=Hola,%20tengo%20un%20inconveniente%20con%20mi%20certificado%20de%20carrera" target="_blank" rel="noopener noreferrer" class="text-[#00D2FF] hover:underline font-bold inline-flex items-center gap-1.5"><i class="fa-brands fa-whatsapp text-sm text-[#25D366]"></i> Soporte WhatsApp</a>
                 </p>
             </div>
 
-            <!-- Indicador para móviles (solo visible en pantallas pequeñas) -->
-            <p id="hint-rotar-cert" class="hidden text-[11px] text-[#00D2FF] font-bold mt-6 mb-2 sm:hidden items-center justify-center gap-2 animate-pulse">
-                <i class="fa-solid fa-arrows-left-right"></i> Desliza horizontalmente o gira tu pantalla para ver el diploma completo
+            <!-- Indicador de Zoom Interactivo -->
+            <p id="hint-rotar-cert" class="hidden text-[11px] text-[#00D2FF] font-bold mt-6 mb-2 items-center justify-center gap-2">
+                <i class="fa-solid fa-magnifying-glass-plus"></i> Toca el certificado para ampliarlo • Descarga en calidad HD
             </p>
 
             <!-- Contenedor del Certificado Renderizado para html2canvas -->
-            <div class="contenedor-diploma-wrapper mt-4 shadow-2xl" id="contenedor-certificado">
+            <div class="contenedor-diploma-wrapper mt-4 shadow-2xl" id="contenedor-certificado" onclick="abrirZoomCertificado()" title="Toca para ampliar el certificado">
                 <div class="diploma-card" id="diploma-card-body">
                     <!-- Salpicaduras de Pintura Deportiva (Fondos Neón de alto impacto) -->
                     <div class="diploma-splash-1"></div>
@@ -778,8 +780,8 @@
                     </div>
 
                     <!-- Cuerpo Central del Certificado -->
-                    <div class="relative z-10 text-center my-auto py-5">
-                        <div class="inline-flex items-center gap-2.5 mb-2.5">
+                    <div class="relative z-10 text-center my-auto py-3">
+                        <div class="inline-flex items-center gap-2.5 mb-2">
                             <i class="fa-solid fa-medal text-amber-400 text-base md:text-lg"></i>
                             <span id="cert-subtitulo-honor" class="text-xs md:text-sm uppercase font-black tracking-[0.35em] text-[#00D2FF]">Certificado Oficial de Finalista</span>
                             <i class="fa-solid fa-medal text-amber-400 text-base md:text-lg"></i>
@@ -790,17 +792,17 @@
                         </p>
 
                         <!-- Nombre del Atleta -->
-                        <h2 id="cert-nombre" class="texto-atleta-diploma text-3xl md:text-5xl lg:text-6xl font-black uppercase tracking-wider py-2">
+                        <h2 id="cert-nombre" class="texto-atleta-diploma text-4xl font-black uppercase tracking-wider py-1.5 leading-tight">
                             ATLETA RETO VIRTUAL
                         </h2>
 
                         <!-- Leyenda Oficial Dinámica por Edición -->
-                        <p id="cert-leyenda-edicion" class="text-xs md:text-sm text-white/90 max-w-2xl mx-auto leading-relaxed mt-2 font-medium">
+                        <p id="cert-leyenda-edicion" class="text-xs md:text-sm text-white/90 max-w-2xl mx-auto leading-relaxed mt-1.5 font-medium">
                             Por superar el desafío de los 5 Kilómetros con determinación, pasión y constancia, coronando con orgullo la 3ra Edición del Reto Virtual VZLA.
                         </p>
 
                         <!-- Métricas del Corredor: Dorsal, Tiempo Oficial, Distancia -->
-                        <div class="flex items-center justify-center gap-4 md:gap-8 mt-6">
+                        <div class="flex items-center justify-center gap-5 mt-4">
                             <div class="bg-white/5 border border-white/10 rounded-2xl px-6 py-3 text-center min-w-[110px] backdrop-blur-sm">
                                 <span class="block text-[9px] md:text-[10px] uppercase font-black tracking-widest text-white/50">Dorsal</span>
                                 <span id="cert-dorsal" class="text-lg md:text-2xl font-black text-[#00D2FF]">#000</span>
@@ -856,12 +858,31 @@
             </div>
 
             <!-- Botón de Descarga -->
-            <div id="btn-descarga-box" class="hidden mt-8">
-                <button onclick="descargarImagenCertificado()" class="inline-flex items-center gap-3 bg-[#00D2FF] text-[#001E50] px-8 py-4 rounded-full font-black uppercase tracking-widest text-xs shadow-2xl hover:scale-105 active:scale-95 transition-all">
-                    <i class="fa-solid fa-download text-[#001E50]"></i> Descargar Diploma en Alta Resolución
+            <div id="btn-descarga-box" class="hidden mt-8 flex flex-wrap items-center justify-center gap-3">
+                <button id="btn-descargar-cert-hd" onclick="descargarImagenCertificado()" class="inline-flex items-center gap-3 bg-[#00D2FF] text-[#001E50] px-8 py-4 rounded-full font-black uppercase tracking-widest text-xs shadow-2xl hover:scale-105 active:scale-95 transition-all cursor-pointer">
+                    <i class="fa-solid fa-download text-[#001E50]"></i> Descargar Certificado en Alta Resolución
+                </button>
+                <button type="button" onclick="abrirZoomCertificado()" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 px-5 py-4 rounded-full font-bold uppercase tracking-widest text-xs transition-all cursor-pointer">
+                    <i class="fa-solid fa-magnifying-glass-plus text-[#00D2FF]"></i> Ampliar Vista
                 </button>
             </div>
         </section>
+
+        <!-- MODAL ZOOM FULLSCREEN DE CERTIFICADO -->
+        <div id="modal-zoom-certificado" class="hidden fixed inset-0 z-[100] bg-black/90 backdrop-blur-md flex flex-col items-center justify-center p-4" onclick="if(event.target===this) cerrarZoomCertificado()">
+            <button type="button" onclick="cerrarZoomCertificado()" aria-label="Cerrar vista ampliada" class="absolute top-4 right-4 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xl flex items-center justify-center transition-all cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="max-w-5xl w-full flex flex-col items-center gap-4">
+                <p id="zoom-cert-loading" class="text-xs font-bold text-[#00D2FF] uppercase tracking-widest flex items-center gap-2">
+                    <i class="fa-solid fa-spinner fa-spin"></i> Preparando vista HD...
+                </p>
+                <img id="img-zoom-certificado" src="" alt="Certificado Oficial Ampliado" class="hidden max-w-full max-h-[78vh] rounded-2xl shadow-2xl border border-white/15 object-contain">
+                <button type="button" onclick="descargarImagenCertificado()" class="inline-flex items-center gap-3 bg-[#00D2FF] text-[#001E50] px-7 py-3.5 rounded-full font-black uppercase tracking-widest text-xs shadow-2xl hover:scale-105 active:scale-95 transition-all cursor-pointer">
+                    <i class="fa-solid fa-download text-[#001E50]"></i> Descargar Certificado en Alta Resolución
+                </button>
+            </div>
+        </div>
 
     </main>
 
@@ -2208,6 +2229,7 @@
 
                 const contenedor = document.getElementById('contenedor-certificado');
                 contenedor.style.display = 'block';
+                ajustarEscalaCertificado();
                 const hintRotar = document.getElementById('hint-rotar-cert');
                 if (hintRotar) {
                     hintRotar.classList.remove('hidden');
@@ -2225,28 +2247,122 @@
             }
         }
 
-        function descargarImagenCertificado() {
+        function ajustarEscalaCertificado() {
+            const contenedor = document.getElementById('contenedor-certificado');
+            if (!contenedor || contenedor.style.display === 'none') return;
+            const padre = contenedor.parentElement;
+            const anchoDisponible = padre ? Math.max(280, padre.clientWidth - 4) : window.innerWidth - 32;
+
+            if (edicionActual === '1ra') {
+                const card1ra = document.getElementById('diploma-1ra-body');
+                if (!card1ra) return;
+                const baseW = 760;
+                const scale = Math.min(1, anchoDisponible / baseW);
+                card1ra.style.width = baseW + 'px';
+                card1ra.style.minWidth = baseW + 'px';
+                card1ra.style.transformOrigin = 'top left';
+                card1ra.style.transform = `scale(${scale})`;
+                const h = card1ra.offsetHeight || 540;
+                contenedor.style.width = Math.ceil(baseW * scale) + 'px';
+                contenedor.style.height = Math.ceil(h * scale) + 'px';
+            } else {
+                const cardBody = document.getElementById('diploma-card-body');
+                if (!cardBody) return;
+                const baseW = 880;
+                const baseH = 605;
+                const scale = Math.min(1, anchoDisponible / baseW);
+                cardBody.style.transform = `scale(${scale})`;
+                contenedor.style.width = Math.ceil(baseW * scale) + 'px';
+                contenedor.style.height = Math.ceil(baseH * scale) + 'px';
+            }
+        }
+
+        window.addEventListener('resize', ajustarEscalaCertificado);
+
+        async function capturarCanvasCertificadoHD(scaleFactor = 2.5) {
             const cardElement = (edicionActual === '1ra')
                 ? document.getElementById('diploma-1ra-body')
                 : document.getElementById('diploma-card-body');
+            const contenedor = document.getElementById('contenedor-certificado');
+            const prevTransform = cardElement.style.transform;
+            const prevContW = contenedor.style.width;
+            const prevContH = contenedor.style.height;
+            const prevOverflow = contenedor.style.overflow;
+
+            try {
+                cardElement.style.transform = 'none';
+                contenedor.style.overflow = 'visible';
+                contenedor.style.width = cardElement.offsetWidth + 'px';
+                contenedor.style.height = cardElement.offsetHeight + 'px';
+                await new Promise(r => setTimeout(r, 60));
+
+                return await html2canvas(cardElement, {
+                    scale: scaleFactor,
+                    width: cardElement.offsetWidth,
+                    height: cardElement.offsetHeight,
+                    useCORS: true,
+                    backgroundColor: null,
+                    logging: false
+                });
+            } finally {
+                cardElement.style.transform = prevTransform;
+                contenedor.style.width = prevContW;
+                contenedor.style.height = prevContH;
+                contenedor.style.overflow = prevOverflow;
+                ajustarEscalaCertificado();
+            }
+        }
+
+        async function abrirZoomCertificado() {
+            const modal = document.getElementById('modal-zoom-certificado');
+            const img = document.getElementById('img-zoom-certificado');
+            const loader = document.getElementById('zoom-cert-loading');
+            if (!modal || !img) return;
+            modal.classList.remove('hidden');
+            img.classList.add('hidden');
+            if (loader) loader.classList.remove('hidden');
+            try {
+                const canvas = await capturarCanvasCertificadoHD(2);
+                img.src = canvas.toDataURL('image/png');
+                img.classList.remove('hidden');
+            } catch (err) {
+                console.error("Error al ampliar certificado:", err);
+                cerrarZoomCertificado();
+            } finally {
+                if (loader) loader.classList.add('hidden');
+            }
+        }
+
+        function cerrarZoomCertificado() {
+            const modal = document.getElementById('modal-zoom-certificado');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        async function descargarImagenCertificado() {
+            const btn = document.getElementById('btn-descargar-cert-hd');
+            const originalHTML = btn ? btn.innerHTML : '';
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin text-[#001E50]"></i> Generando Certificado HD...';
+            }
             const numDorsal = document.getElementById('cert-dorsal').innerText.replace('#', '');
             const nombreAtleta = document.getElementById('cert-nombre').innerText.trim().replace(/\s+/g, '_');
 
-            // Renderizado en ultra alta resolución (escala 3x para nitidez de impresión)
-            html2canvas(cardElement, { 
-                scale: 3, 
-                useCORS: true, 
-                backgroundColor: null,
-                logging: false 
-            }).then(canvas => {
+            try {
+                const canvas = await capturarCanvasCertificadoHD(2.5);
                 const enlace = document.createElement('a');
-                enlace.download = `Diploma_Oficial_${edicionActual}Edicion_${nombreAtleta}_Dorsal${numDorsal}.png`;
+                enlace.download = `Certificado_Oficial_${edicionActual}Edicion_${nombreAtleta}_Dorsal${numDorsal}.png`;
                 enlace.href = canvas.toDataURL('image/png');
                 enlace.click();
-            }).catch(err => {
-                console.error("Error al generar imagen de diploma:", err);
-                alert("Ocurrió un detalle al descargar el diploma. Por favor intenta de nuevo.");
-            });
+            } catch (err) {
+                console.error("Error al generar imagen de certificado:", err);
+                alert("Ocurrió un detalle al descargar el certificado. Por favor intenta de nuevo.");
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = originalHTML;
+                }
+            }
         }
 
         // Menú hamburguesa móvil

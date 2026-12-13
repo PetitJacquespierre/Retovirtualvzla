@@ -174,7 +174,7 @@
         Elige tu Estilo de Celebración
       </h2>
     </div>
-    <span class="font-mono-tech text-xs text-slate-400">[ 17 ESTILOS ARTÍSTICOS ]</span>
+    <span class="font-mono-tech text-xs text-slate-400">[ 10 ESTILOS ARTÍSTICOS ]</span>
   </div>
 
   <!-- Galería Visual Mobile-First -->
@@ -184,282 +184,194 @@
 
 </main>
 
-<!-- Modal Interactivo al Seleccionar un Estilo -->
-<div id="modal-estilo" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
-  <div class="specular-card rounded-3xl max-w-2xl w-full p-4 sm:p-6 space-y-4 relative max-h-[95vh] overflow-y-auto">
-    <button onclick="cerrarModalEstilo()" class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer z-20">
+<!-- Modal Interactivo Simple (Pensado para Móvil y 3ra Edad) -->
+<div id="modal-estilo" class="hidden fixed inset-0 z-50 bg-black/92 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
+  <div class="specular-card rounded-3xl max-w-lg w-full p-5 sm:p-6 space-y-5 relative max-h-[95vh] overflow-y-auto">
+    <button onclick="cerrarModalEstilo()" aria-label="Cerrar" class="w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white text-lg font-bold flex items-center justify-center cursor-pointer z-20 absolute top-3.5 right-3.5 transition-all">
       ✕
     </button>
 
-    <div class="flex items-center gap-2.5 pr-10">
-      <span id="mod-badge" class="font-mono-tech text-[10px] px-2.5 py-1 rounded-lg bg-[#00D2FF]/15 text-[#00D2FF] border border-[#00D2FF]/30 font-bold shrink-0">#01</span>
-      <h3 id="mod-titulo" class="font-display font-black text-sm sm:text-lg uppercase text-white truncate">Medalla Monumental</h3>
+    <!-- Cabecera del estilo -->
+    <div class="pr-12">
+      <span id="mod-badge" class="inline-block font-mono-tech text-[11px] px-2.5 py-1 rounded-lg bg-[#00D2FF]/15 text-[#00D2FF] border border-[#00D2FF]/35 font-bold uppercase mb-1.5">ESTILO #01</span>
+      <h3 id="mod-titulo" class="font-display font-black text-lg sm:text-xl uppercase text-white leading-tight">Medalla Monumental</h3>
     </div>
 
-    <!-- Pestañas de Vista: [Referencia de Estilo] vs [Tu Arte Generado con IA] -->
-    <div class="flex items-center gap-2 border-b border-white/10 pb-2">
-      <button id="tab-btn-ref" onclick="cambiarTabModal('ref')" class="font-mono-tech text-[11px] font-bold px-3 py-1.5 rounded-lg bg-[#00D2FF] text-[#001438] transition-all cursor-pointer">
-        🖼️ Estilo de Referencia
-      </button>
-      <button id="tab-btn-gen" onclick="cambiarTabModal('gen')" class="font-mono-tech text-[11px] font-bold px-3 py-1.5 rounded-lg bg-white/5 text-slate-300 hover:bg-white/10 transition-all cursor-pointer">
-        ✨ Tu Arte Generado con IA
-      </button>
-    </div>
-
-    <!-- Contenedor Tab 1: Imagen de Referencia (NUNCA DESAPARECE) -->
-    <div id="tab-content-ref" class="rounded-2xl overflow-hidden border border-white/15 bg-black max-h-72 sm:max-h-80 flex items-center justify-center relative">
-      <img id="mod-img" src="" alt="Referencia" class="w-full h-full object-contain max-h-72 sm:max-h-80">
-      <span class="absolute bottom-2 right-2 font-mono-tech text-[9px] px-2 py-0.5 rounded bg-black/80 text-slate-300 border border-white/10">
-        Referencia Visual
+    <!-- Vista previa grande -->
+    <div class="rounded-2xl overflow-hidden border border-white/15 bg-black max-h-64 sm:max-h-72 flex items-center justify-center relative">
+      <img id="mod-img" src="" alt="Vista previa del estilo" class="w-full h-full object-contain max-h-64 sm:max-h-72">
+      <span id="mod-medalla-pill" class="hidden absolute top-2.5 left-2.5 font-mono-tech text-[10px] font-bold px-2.5 py-1 rounded-lg bg-amber-500/90 text-[#1a1100] shadow-lg">
+        <i class="fa-solid fa-medal mr-1"></i> Incluye tu Medalla 10K
       </span>
     </div>
 
-    <!-- Contenedor Tab 2: Arte Generado con IA / Loader -->
-    <div id="tab-content-gen" class="hidden rounded-2xl overflow-hidden border border-emerald-500/30 bg-[#05070c] p-4 text-center min-h-[260px] flex flex-col items-center justify-center relative">
-      <!-- Loader de Progreso IA -->
-      <div id="gen-loader" class="hidden space-y-3 w-full max-w-sm py-6">
-        <div class="w-12 h-12 mx-auto rounded-full border-2 border-[#00D2FF] border-t-transparent animate-spin"></div>
-        <p id="gen-loader-status" class="font-mono-tech text-xs text-[#00D2FF] font-bold">Conectando con Google Imagen 3...</p>
-        <div class="w-full bg-white/10 h-2 rounded-full overflow-hidden">
-          <div id="gen-progress-bar" class="bg-gradient-to-r from-[#00D2FF] to-[#FF007A] h-full w-[20%] transition-all duration-300"></div>
-        </div>
-        <span id="gen-progress-percent" class="font-mono-tech text-[10px] text-slate-400">00%</span>
-      </div>
+    <!-- Descripción simple -->
+    <p id="mod-desc" class="editorial-p text-sm text-slate-200 leading-relaxed"></p>
 
-      <!-- Imagen Finisher Generada Final (9:16 Vertical Stories + Reel) -->
-      <div id="gen-resultado-wrap" class="hidden space-y-3 w-full">
-        <div class="flex items-center justify-center gap-2">
-          <span id="gen-badge-pose" class="font-mono-tech text-[10px] font-bold px-2.5 py-1 rounded-lg bg-[#00D2FF]/15 text-[#00D2FF] border border-[#00D2FF]/30 uppercase">
-            9:16 STORY · POSE AUTOMÁTICA
-          </span>
-        </div>
-        <img id="gen-resultado-img" src="" alt="Arte Generado 9:16" class="max-h-[420px] w-auto mx-auto rounded-2xl border border-emerald-500/40 object-contain shadow-2xl">
-        <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
-          <a id="gen-btn-descargar" href="#" download="RetoVirtual10K_Story916.jpg" class="bg-emerald-500 hover:bg-emerald-400 text-[#04120c] font-display font-black text-[11px] uppercase px-4 py-2.5 rounded-xl cursor-pointer shadow-lg transition-transform hover:scale-105 inline-flex items-center gap-1.5">
-            <i class="fa-solid fa-download"></i> Descargar Foto 9:16
-          </a>
-          <button id="gen-btn-reel" onclick="descargarReelAnimado916()" class="bg-gradient-to-r from-[#FF007A] to-[#00D2FF] hover:opacity-95 text-white font-display font-black text-[11px] uppercase px-4 py-2.5 rounded-xl cursor-pointer shadow-lg transition-transform hover:scale-105 inline-flex items-center gap-1.5">
-            <i class="fa-solid fa-film"></i> Descargar Reel con Música
-          </button>
-        </div>
-        <p id="reel-status-txt" class="hidden font-mono-tech text-[10px] text-[#00D2FF] animate-pulse"></p>
-      </div>
-
-      <!-- Estado Vacío Inicial -->
-      <div id="gen-placeholder" class="space-y-2 py-8 text-slate-400">
-        <i class="fa-solid fa-wand-magic-sparkles text-3xl text-[#00D2FF]/60 mb-1"></i>
-        <p class="font-mono-tech text-xs text-white font-bold">Aún no has generado tu arte para este estilo.</p>
-        <p class="editorial-p text-[11px] text-slate-400 max-w-xs mx-auto">
-          Sube tus fotos abajo y presiona "Crear mi Imagen con este Estilo" para sintetizar tu póster con IA.
-        </p>
-      </div>
-    </div>
-
-    <!-- Descripción del Estilo -->
-    <p id="mod-desc" class="editorial-p text-xs text-slate-300 leading-relaxed"></p>
-
-    <!-- Datos sincronizados del atleta -->
-    <div class="bg-[#05070c] border border-white/10 rounded-2xl p-3 flex items-center justify-between text-xs">
+    <!-- Datos que se van a escribir en tu foto -->
+    <div class="bg-[#05070c] border border-white/10 rounded-2xl p-3.5 flex items-center justify-between gap-3">
       <div class="min-w-0">
-        <span class="block font-mono-tech text-[9px] text-slate-400 uppercase">Datos inyectados al Prompt:</span>
-        <strong id="mod-atleta-resumen" class="font-display font-bold text-white text-[11px] sm:text-xs truncate block">CARLOS GOITIA · Dorsal #025 · Punto Fijo</strong>
+        <span class="block font-mono-tech text-[10px] text-slate-400 uppercase">Tus datos listos:</span>
+        <strong id="mod-atleta-resumen" class="font-display font-bold text-white text-xs sm:text-sm truncate block">ATLETA 10K · Dorsal #000</strong>
       </div>
-      <span id="mod-atleta-tiempo" class="font-mono-tech text-[10px] text-[#00D2FF] font-bold shrink-0 ml-2">10K · 52:14</span>
+      <span id="mod-atleta-tiempo" class="font-mono-tech text-[11px] text-[#00D2FF] font-bold shrink-0">10.00 KM</span>
     </div>
 
-    <!-- Subida de Fotos / Ingredientes (Hasta 3 Slots) -->
-    <div class="space-y-2">
-      <span class="block font-mono-tech text-[10px] text-[#00D2FF] uppercase font-bold">
-        Sube tus Fotos / Ingredientes (Puedes subir 1, 2 o las 3):
-      </span>
-      <div class="grid grid-cols-3 gap-2">
-        <!-- Slot 1 -->
-        <label class="specular-card rounded-xl p-2.5 flex flex-col items-center justify-center text-center cursor-pointer hover:border-[#00D2FF] transition-all border border-white/10 min-h-[82px] relative overflow-hidden group">
-          <input type="file" accept="image/*" class="hidden" onchange="cargarIngredienteModal(this, 1)">
-          <img id="thumb-ing-1" class="hidden absolute inset-0 w-full h-full object-cover">
-          <div id="icon-ing-1" class="space-y-1">
-            <i class="fa-solid fa-user text-sm text-[#00D2FF]"></i>
-            <span class="block font-mono-tech text-[8px] text-slate-300 leading-tight">1. Tu Foto (Rostro/Cuerpo)</span>
-          </div>
-        </label>
-        <!-- Slot 2 -->
-        <label class="specular-card rounded-xl p-2.5 flex flex-col items-center justify-center text-center cursor-pointer hover:border-[#00D2FF] transition-all border border-white/10 min-h-[82px] relative overflow-hidden group">
-          <input type="file" accept="image/*" class="hidden" onchange="cargarIngredienteModal(this, 2)">
-          <img id="thumb-ing-2" class="hidden absolute inset-0 w-full h-full object-cover">
-          <div id="icon-ing-2" class="space-y-1">
-            <i class="fa-solid fa-map-location-dot text-sm text-[#FF007A]"></i>
-            <span class="block font-mono-tech text-[8px] text-slate-300 leading-tight">2. Strava / Métricas</span>
-          </div>
-        </label>
-        <!-- Slot 3 -->
-        <label class="specular-card rounded-xl p-2.5 flex flex-col items-center justify-center text-center cursor-pointer hover:border-[#00D2FF] transition-all border border-white/10 min-h-[82px] relative overflow-hidden group">
-          <input type="file" accept="image/*" class="hidden" onchange="cargarIngredienteModal(this, 3)">
-          <img id="thumb-ing-3" class="hidden absolute inset-0 w-full h-full object-cover">
-          <div id="icon-ing-3" class="space-y-1">
-            <i class="fa-solid fa-medal text-sm text-amber-400"></i>
-            <span class="block font-mono-tech text-[8px] text-slate-300 leading-tight">3. Zapatos / Splits</span>
-          </div>
-        </label>
-      </div>
-    </div>
+    <!-- PASOS GIGANTES Y CLAROS (3RA EDAD FRIENDLY) -->
+    <div class="space-y-3 pt-1">
 
-    <!-- Botonera de Acción: Generar con IA + Copiar Prompt -->
-    <div class="pt-1 flex flex-col sm:flex-row gap-2.5">
-      <button onclick="generarArteConIA()" id="btn-generar-ia" class="flex-1 bg-gradient-to-r from-[#00D2FF] to-[#FF007A] hover:opacity-95 text-white font-display font-black text-xs uppercase tracking-widest py-3.5 rounded-xl shadow-lg cursor-pointer flex items-center justify-center gap-2">
-        <i class="fa-solid fa-bolt"></i> Crear mi Imagen con este Estilo
+      <!-- PASO 1: COPIAR TEXTO -->
+      <button id="btn-paso1-copiar" onclick="copiarPromptCalibrado()" class="w-full bg-[#00D2FF] hover:bg-cyan-300 text-[#001438] font-display font-black text-base uppercase tracking-wide py-4 px-5 rounded-2xl shadow-lg cursor-pointer flex items-center justify-center gap-2.5 transition-all active:scale-[0.98]">
+        <i class="fa-solid fa-copy text-lg"></i>
+        <span id="btn-paso1-txt">1. Copiar texto del estilo</span>
       </button>
-      <button onclick="copiarPromptCalibrado()" class="bg-white/5 hover:bg-white/10 text-slate-200 border border-white/15 font-mono-tech text-[10px] uppercase px-4 py-3.5 rounded-xl cursor-pointer flex items-center justify-center gap-1.5 shrink-0 transition-all">
-        <i class="fa-solid fa-copy"></i> Copiar Prompt IA
-      </button>
+
+      <!-- PASO 2 (CONDICIONAL: SOLO SI EL ESTILO LLEVA MEDALLA) -->
+      <a id="btn-paso2-medalla" href="img/medalla_real_10k.jpg" download="Medalla_Oficial_10K_RetoVirtualVzla.jpg" onclick="marcarMedallaGuardada()" class="hidden w-full bg-amber-400 hover:bg-amber-300 text-[#1d1400] font-display font-black text-base uppercase tracking-wide py-4 px-5 rounded-2xl shadow-lg cursor-pointer flex items-center justify-center gap-2.5 transition-all active:scale-[0.98]">
+        <i class="fa-solid fa-download text-lg"></i>
+        <span id="btn-paso2-txt">2. Guardar foto de la medalla</span>
+      </a>
+
+      <!-- PASO FINAL: ABRIR GEMINI (Y CHATGPT OPCIONAL) -->
+      <a id="btn-paso3-gemini" href="https://gemini.google.com/app" target="_blank" rel="noopener" class="w-full bg-gradient-to-r from-[#FF007A] to-[#7B2FFF] hover:opacity-95 text-white font-display font-black text-base uppercase tracking-wide py-4 px-5 rounded-2xl shadow-lg cursor-pointer flex items-center justify-center gap-2.5 transition-all active:scale-[0.98]">
+        <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
+        <span id="btn-paso3-txt">2. Abrir Gemini (Gratis) →</span>
+      </a>
+
+      <a href="https://chatgpt.com/" target="_blank" rel="noopener" class="w-full bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 font-display font-bold text-sm uppercase tracking-wide py-3 px-4 rounded-xl cursor-pointer flex items-center justify-center gap-2 transition-all">
+        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+        <span>¿Prefieres ChatGPT? Ábrelo aquí</span>
+      </a>
     </div>
 
     <!-- Notificación Toast -->
-    <div id="modal-toast" class="hidden text-center py-2 px-3 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-mono-tech text-[11px] font-bold">
-      ¡Prompt calibrado copiado al portapapeles!
+    <div id="modal-toast" class="hidden text-center py-2.5 px-3 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-mono-tech text-xs font-bold">
+      ¡Listo! Texto copiado. Ahora sigue el siguiente paso.
     </div>
+
+    <!-- MINI-GUÍA VISUAL CON DIBUJITOS (4 CUADROS GRANDES) -->
+    <div class="bg-[#05070c] border border-white/10 rounded-2xl p-4 space-y-3">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-circle-info text-[#00D2FF] text-base"></i>
+        <h4 class="font-display font-black text-sm uppercase text-white">¿Cómo hacerlo en Gemini? (Súper fácil)</h4>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <div class="bg-white/5 border border-white/10 rounded-xl p-3 text-center space-y-1.5">
+          <div class="w-10 h-10 mx-auto rounded-full bg-[#00D2FF]/15 border border-[#00D2FF]/40 flex items-center justify-center text-[#00D2FF] text-lg font-black">+</div>
+          <p class="text-xs text-slate-200 leading-snug" style="text-align:center"><strong class="text-white block">1. Toca el "+"</strong>o el ícono de foto</p>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-xl p-3 text-center space-y-1.5">
+          <div class="w-10 h-10 mx-auto rounded-full bg-amber-400/15 border border-amber-400/40 flex items-center justify-center text-amber-300 text-lg"><i class="fa-solid fa-image"></i></div>
+          <p id="guia-foto-txt" class="text-xs text-slate-200 leading-snug" style="text-align:center"><strong class="text-white block">2. Elige tu foto</strong>(tu selfie clara)</p>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-xl p-3 text-center space-y-1.5">
+          <div class="w-10 h-10 mx-auto rounded-full bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-emerald-300 text-lg"><i class="fa-solid fa-paste"></i></div>
+          <p class="text-xs text-slate-200 leading-snug" style="text-align:center"><strong class="text-white block">3. Pega el texto</strong>mantén pulsado y Pegar</p>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-xl p-3 text-center space-y-1.5">
+          <div class="w-10 h-10 mx-auto rounded-full bg-[#FF007A]/15 border border-[#FF007A]/40 flex items-center justify-center text-[#FF007A] text-lg"><i class="fa-solid fa-paper-plane"></i></div>
+          <p class="text-xs text-slate-200 leading-snug" style="text-align:center"><strong class="text-white block">4. Toca Enviar</strong>en segundos sale tu foto</p>
+        </div>
+      </div>
+    </div>
+
   </div>
 </div>
 
 <script>
 
 
-// Catálogo Maestro de los 17 Estilos con sus Prompts Calibrados
+// Catálogo Curado de los 10 Mejores Estilos 10K con Prompts Calibrados
 const ESTILOS_CATALOGO = [
   {
     id: "01",
     titulo: "Medalla Monumental Edición 10K",
     ratio: "1:1",
-    img: "img/estudio/estilo_01.jpg",
-    desc: "Posando apoyado sobre una escultura gigante de nuestra Medalla 3D 10K (con el Puente sobre el Lago, Salto Ángel y Médanos) en estudio azul profundo.",
-    prompt: `https://www.retovirtualvzla.com/img/medalla_real_10k.jpg Use the exact physical marathon medal from the URL https://www.retovirtualvzla.com/img/medalla_real_10k.jpg as the exact 3D sculpture reference (preserve 100% exact rectangular die-cast gold shield shape with top royal-blue ribbon slot, embossed Rafael Urdaneta Maracaibo bridge, Médanos sand dunes, Angel Falls waterfall with orange sun, vertical black 3D 10K, and breaking cyan ocean wave with 2026 at the base). Avant-garde luxury sports editorial fashion advertising. In a burnt deep midnight-blue studio with a glossy dark reflective mirror floor, the monumental giant 3D medal sculpture stands upright. The athlete from the uploaded reference photo (preserve 100% exact facial identity and black athletic running outfit with RV emblem) stands confidently with hands on hips beside the giant medal. Massive clean white typography behind reads "RETO VIRTUAL VENEZUELA". Cinematic studio rim lighting, floor reflections, 8k, ultra-pure composition, 1:1 --sref https://www.retovirtualvzla.com/img/medalla_real_10k.jpg`
-  },
-  {
-    id: "02",
-    titulo: "Reflejo en Lentes + Splits Asfalto",
-    ratio: "4:5",
-    img: "img/estudio/estilo_02.jpg",
-    desc: "Tu imagen corriendo reflejada en lentes deportivos sobre el asfalto con tus parciales por kilómetro.",
-    prompt: `Cinematic athletic running photo, hyperrealistic, use the uploaded portrait as the runner (preserve 100% facial identity), full body mid-stride wearing a dark running kit with a small subtle "RETO VIRTUAL VZLA" chest logo/bib, confident and focused expression. Scene composed as a reflection inside oversized futuristic sports sunglasses placed on asphalt. The lens reflection shows a modern coastal city skyline with tall buildings, palm trees and bright blue sky, strong sunlight with lens flare, high contrast, crisp shadows. Foreground: detailed asphalt texture with a painted running path line (cyan/magenta or orange) leading toward the runner, perspective depth emphasized. Overlay text painted directly onto asphalt: Distance {DISTANCIA}, Time {TIEMPO}, Pace {RITMO}, and "RETO VIRTUAL VZLA" in corner. Aspect ratio 4:5.`
+    usaMedalla: true,
+    img: "img/estudio/estilo_01.jpg?v=2",
+    desc: "Posando junto a una escultura gigante de nuestra Medalla 3D 10K en un estudio azul profundo.",
+    prompt: `Use the uploaded physical marathon medal photo (exact rectangular die-cast gold shield shape with top royal-blue ribbon slot, embossed Rafael Urdaneta Maracaibo bridge, Médanos sand dunes, Angel Falls waterfall with orange sun, vertical black 3D 10K, and breaking cyan ocean wave with 2026 at the base) as the exact 3D sculpture reference. Avant-garde luxury sports editorial fashion advertising. In a burnt deep midnight-blue studio with a glossy dark reflective mirror floor, the monumental giant 3D medal sculpture stands upright. The athlete from the uploaded person reference photo (preserve 100% exact facial identity and athletic running outfit) stands confidently with hands on hips beside the giant medal. Massive clean white typography behind reads "RETO VIRTUAL VENEZUELA". Cinematic studio rim lighting, floor reflections, 8k, ultra-pure composition, 1:1.`
   },
   {
     id: "03",
     titulo: "Doble Exposición Montañas",
-    ratio: "9:16",
-    img: "img/estudio/estilo_03.jpg",
-    desc: "Retrato de perfil fusionado con paisajes de montaña, carretera húmeda y acabado motivacional.",
-    prompt: `Ultra-detailed double exposure portrait of the determined runner from the uploaded photo (preserve 100% exact facial identity), side profile close-up wearing dark sports gear, blended seamlessly with majestic mountain landscapes, misty lakes, winding asphalt road, pine forests, and a lone runner from behind on a reflective wet road, cinematic atmosphere, watercolor splash effects, ethereal clouds, soft midnight blue, cyan and gray tones, motivational poster aesthetic, high contrast lighting, clean editorial typography reading "DISCIPLINA · ENFOQUE · RESISTENCIA" on the right and "RETO VIRTUAL VZLA 10K" at the bottom left, ultra realistic, 9:16 HD.`
-  },
-  {
-    id: "04",
-    titulo: "Póster B&N + Color Selectivo",
-    ratio: "3:4",
-    img: "img/estudio/estilo_04.jpg",
-    desc: "Primer plano en blanco y negro al fondo y figura corriendo a color al frente con tu nombre y firma.",
-    prompt: `Cinematic collectible sports poster of the athlete "{NOMBRE_ATLETA}" (preserve 100% exact facial identity from the reference photo), dramatic double exposure composition, giant black and white close-up headshot profile in the background, smaller full-body running action shot in the foreground wearing athletic running gear in selective vibrant cyan and magenta color, minimal light grey textured paper background, large bold faded typography "RUNNERS" in background, clean bold title "{NOMBRE_ATLETA}" at top corner and subtle handwritten signature texture "{NOMBRE_ATLETA}" overlapping, smoke and dust particles blending layers, editorial lighting, crisp footer reading "RETO VIRTUAL VZLA · 10K FINISHER · DORSAL #{DORSAL} · retovirtualvzla.com", aspect ratio 3:4.`
+    ratio: "4:5",
+    usaMedalla: false,
+    img: "img/estudio/estilo_03.jpg?v=2",
+    desc: "Retrato de perfil fusionado con paisajes de montaña, carretera húmeda y frase motivacional.",
+    prompt: `Ultra-detailed double exposure portrait of the determined runner from the uploaded photo (preserve 100% exact facial identity), side profile close-up wearing dark sports gear, blended seamlessly with majestic mountain landscapes, misty lakes, winding asphalt road, pine forests, and a lone runner from behind on a reflective wet road, cinematic atmosphere, watercolor splash effects, ethereal clouds, soft midnight blue, cyan (#00D2FF) and gray tones, motivational poster aesthetic, high contrast lighting, clean editorial typography reading "DISCIPLINA · ENFOQUE · RESISTENCIA" on the right and "RETO VIRTUAL VZLA 10K" at the bottom left, ultra realistic, 4:5 HD.`
   },
   {
     id: "05",
     titulo: "Sentado en Escultura RUN",
     ratio: "1:1",
-    img: "img/estudio/estilo_05.jpg",
-    desc: "Sentado sobre la medalla monumental en estudio verde oliva con la palabra RUN gigante detrás.",
-    prompt: `https://www.retovirtualvzla.com/img/medalla_real_10k.jpg Use the exact physical marathon medal from the URL https://www.retovirtualvzla.com/img/medalla_real_10k.jpg as the exact 3D sculpture reference (preserve 100% exact rectangular die-cast gold shield shape with top royal-blue ribbon slot, embossed Rafael Urdaneta Maracaibo bridge, Médanos sand dunes, Angel Falls waterfall with orange sun, vertical black 3D 10K, and breaking cyan ocean wave with 2026 at the base). Avant-garde luxury sports editorial fashion advertising. Inside a burnt deep olive emerald green studio with a glossy dark reflective floor, the athlete from the reference photo (preserve 100% exact face identity and running outfit with bib) casually seated and lounging on top of the monumental giant 3D sculpture of the medal. Behind them, massive bold three-dimensional sculpted letters spelling "RUN". Dramatic luxury editorial lighting, subtle floor reflections, 8k, ultra-pure composition, 1:1 --sref https://www.retovirtualvzla.com/img/medalla_real_10k.jpg`
+    usaMedalla: true,
+    img: "img/estudio/estilo_05.jpg?v=2",
+    desc: "Sentado sobre nuestra medalla monumental en estudio verde oliva con la palabra RUN gigante detrás.",
+    prompt: `Use the uploaded physical marathon medal photo (exact rectangular die-cast gold shield shape with top royal-blue ribbon slot, embossed Rafael Urdaneta Maracaibo bridge, Médanos sand dunes, Angel Falls waterfall with orange sun, vertical black 3D 10K, and breaking cyan ocean wave with 2026 at the base) as the exact 3D sculpture reference. Avant-garde luxury sports editorial fashion advertising. Inside a burnt deep olive emerald green studio with a glossy dark reflective floor, the athlete from the uploaded person reference photo (preserve 100% exact face identity and running outfit with bib #{DORSAL}) casually seated on top of the monumental giant 3D sculpture of the medal. Behind them, massive bold three-dimensional sculpted letters spelling "RUN". Subtle clean branding "RETO VIRTUAL VZLA 10K". Dramatic luxury editorial lighting, floor reflections, 8k, 1:1.`
   },
   {
     id: "06",
     titulo: "Póster Dorsal Gigante + Métricas",
     ratio: "3:4",
-    img: "img/estudio/estilo_06.jpg",
+    usaMedalla: false,
+    img: "img/estudio/estilo_06.jpg?v=2",
     desc: "Tu número de dorsal oficial gigante al fondo con tu distancia, ritmo, tiempo y firma personalizada.",
-    prompt: `Cinematic sports poster of the athlete "{NOMBRE_ATLETA}" (preserve 100% exact facial identity from the reference photo), dramatic double exposure composition, giant black and white close-up headshot profile in the background, smaller full-body running action shot in the foreground wearing their exact athletic outfit and race bib in selective color, minimal light grey textured paper background, large faded giant number "{DORSAL}" in the background behind the athlete, clean editorial stats block reading "{NOMBRE_ATLETA}", "RUNNER", "DISTANCE {DISTANCIA}", "PACE {RITMO}", "TIME {TIEMPO}", subtle large signature "{NOMBRE_ATLETA}", bottom right logo text "RETO VIRTUAL VZLA", aspect ratio 3:4.`
+    prompt: `Cinematic sports poster of the athlete "{NOMBRE_ATLETA}" (preserve 100% exact facial identity from the uploaded photo), dramatic double exposure composition, giant black and white close-up headshot profile in the background, smaller full-body running action shot in the foreground wearing their exact athletic outfit and race bib in selective cyan/magenta color, minimal light grey textured paper background, large faded giant number "{DORSAL}" in the background behind the athlete, clean editorial stats block reading "{NOMBRE_ATLETA}", "RUNNER", "DISTANCE {DISTANCIA}", "PACE {RITMO}", "TIME {TIEMPO}", subtle large signature "{NOMBRE_ATLETA}", bottom right logo text "RETO VIRTUAL VZLA", aspect ratio 3:4.`
   },
   {
     id: "07",
     titulo: "Zapato Gigante + Huellas al Cielo",
     ratio: "4:5",
-    img: "img/estudio/estilo_07.jpg",
-    desc: "Relajado al atardecer dentro de tu propio zapato gigante con tus tiempos marcados en huellas en el cielo.",
-    prompt: `Use the uploaded photo as the exact face and body reference (preserve 100% exact facial identity). Create a hyperrealistic cinematic post-workout scene at golden hour sunset with the athlete relaxing comfortably inside a giant monumental version of their own running shoe seen in the photo. Keep the athlete smiling naturally, realistic skin texture, authentic golden hour lighting, athletic running outfit inspired by the uploaded photo. Add glowing shoe-sole footprint stats integrated naturally in the sky reading: "Distancia {DISTANCIA}", "Tiempo {TIEMPO}", "Ritmo {RITMO}". Subtle clean watermark "RETO VIRTUAL VZLA" in top corner, minimal clean composition, luxury running campaign mood, 4:5.`
-  },
-  {
-    id: "08",
-    titulo: "Anime Deportivo Nocturno",
-    ratio: "9:16",
-    img: "img/estudio/estilo_08.jpg",
-    desc: "Ciudad nocturna bajo lluvia estilo anime japonés con tu recorrido GPS en estelas de energía.",
-    prompt: `Using the uploaded athlete portrait and the uploaded Strava screenshot, create an epic cinematic anime-style running artwork inspired by modern Japanese sports anime (Makoto Shinkai realism). Preserve exact facial identity, outfit, shoes, and posture while transforming the scene into a dramatic night city skyline with glowing lights, rain reflections on wet asphalt, motion blur, glowing orange and electric cyan energy trails shaped from the Strava GPS route wrapping around the runner, futuristic HUD stats reading Distance {DISTANCIA}, Pace {RITMO} and Time {TIEMPO}, bottom-right branding reading "RETO VIRTUAL VZLA 10K", dynamic 9:16 composition.`
+    usaMedalla: false,
+    img: "img/estudio/estilo_07.jpg?v=2",
+    desc: "Relajado al atardecer dentro de tu propio zapato gigante con tus tiempos marcados en el cielo.",
+    prompt: `Use the uploaded photo as the exact face and body reference (preserve 100% exact facial identity). Create a hyperrealistic cinematic post-workout scene at golden hour sunset with the athlete relaxing comfortably inside a giant monumental version of their own running shoe seen in the photo (with subtle cyan and magenta accents). Keep the athlete smiling naturally, realistic skin texture, authentic golden hour lighting. Add glowing clean shoe-sole footprint stats integrated naturally in the sky reading: "Distancia {DISTANCIA}", "Tiempo {TIEMPO}", "Ritmo {RITMO}". Subtle clean watermark "RETO VIRTUAL VZLA" in top corner, minimal clean composition, luxury running campaign mood, 4:5.`
   },
   {
     id: "09",
     titulo: "DAY ONE vs ONE DAY (Pista)",
-    ratio: "9:16",
-    img: "img/estudio/estilo_09.jpg",
-    desc: "Vista cenital sobre pista dividida en blanco y negro vs color comparando tu evolución runner.",
-    prompt: `Create an ultra-realistic cinematic fitness transformation photograph in vertical 9:16 format. Perfectly symmetrical, 90-degree overhead bird's-eye photograph of the athlete from the reference photo (preserve exact identity, body proportions, shoes, and outfit) lying completely flat on their back across the center dividing line in the lower half of the frame. The outdoor running track is vertically divided into two contrasting halves: LEFT HALF dark charcoal-black desaturated B&W; RIGHT HALF deep burnt-red in vibrant full color. Top-left typography "DAY ONE" with {DISTANCIA} and route; top-right "ONE DAY" with {TIEMPO} and {RITMO}. Clean watermark "RETO VIRTUAL VZLA", 9:16.`
+    ratio: "4:5",
+    usaMedalla: false,
+    img: "img/estudio/estilo_09.jpg?v=2",
+    desc: "Vista desde arriba sobre pista dividida en blanco y negro vs color mostrando tu evolución runner.",
+    prompt: `Create an ultra-realistic cinematic fitness transformation photograph in vertical 4:5 format. Perfectly symmetrical, 90-degree overhead bird's-eye photograph of the athlete from the uploaded photo (preserve exact identity, body proportions, shoes, and outfit) lying completely flat on their back across the center dividing line. The outdoor running track is vertically divided into two contrasting halves: LEFT HALF dark charcoal-black desaturated B&W; RIGHT HALF deep burnt-red and cyan in vibrant full color. Top-left typography "DAY ONE · {DISTANCIA}"; top-right "ONE DAY · {TIEMPO} · {RITMO}". Clean branding "RETO VIRTUAL VZLA", 4:5.`
   },
   {
     id: "10",
     titulo: "Perspectiva Forzada en Ruta",
     ratio: "4:5",
-    img: "img/estudio/estilo_10.jpg",
-    desc: "Ángulo bajo creativo en carretera junto a zapatillas gigantes en primer plano y tus tiempos debajo.",
-    prompt: `Creative low-angle forced-perspective outdoor running photography on a sunny asphalt road lined with green trees. On the left, the athlete from the uploaded photo (preserve 100% exact facial identity, outfit, and running shoes) stands confidently smiling. In the right foreground, a giant monumental pair of bright running shoes creates a dynamic forced-perspective optical illusion. At the bottom, clean white minimalist running tracker overlay icons displaying: "Distancia {DISTANCIA}", "Tiempo {TIEMPO}", and "Ritmo {RITMO}", plus a small clean "RETO VIRTUAL VZLA" badge, 4:5 aspect ratio.`
-  },
-  {
-    id: "11",
-    titulo: "Pie en Zapato + Glass HUD",
-    ratio: "9:16",
-    img: "img/estudio/estilo_11.jpg",
-    desc: "Atardecer dorado con el pie sobre tu zapato gigante y tarjeta translúcida con tu ruta y tiempos.",
-    prompt: `Hyperrealistic cinematic 9:16 vertical sports photography at dramatic golden hour sunset. On the right, the athlete from the uploaded photo (preserve 100% exact facial identity, athletic outfit, and running shoes) stands in a powerful pose with hands on hips, resting one foot triumphantly on top of the toe box of a GIANT monumental running shoe resting on wet reflective asphalt. Wet asphalt mirroring the glowing sky. In the top-left sky, a sleek minimal translucent frosted-glass vertical HUD card displaying: "Distancia {DISTANCIA}", "Ritmo {RITMO}", "Tiempo {TIEMPO}", the glowing GPS route map, and "RETO VIRTUAL VZLA", 9:16.`
-  },
-  {
-    id: "12",
-    titulo: "Clones en Movimiento (Cenital)",
-    ratio: "4:5",
-    img: "img/estudio/estilo_12.jpg",
-    desc: "Firme en el centro mirando hacia arriba mientras tus propios clones corren desenfocados a tu alrededor.",
-    prompt: `An ultra-realistic cinematic running campaign poster inspired by futuristic sports editorials and underground urban fashion magazines. Vertical 4:5 ultra-wide top-angle perspective looking down. In the center, the athlete from the uploaded photo (preserve 100% exact facial identity) stands perfectly still staring directly up into the camera, wearing an athletic running kit with subtle "RV" emblem, carbon-plated running shoes, and sunglasses. Several motion-blurred clones of the exact same athlete sprint around them in various directions. Dark industrial urban alley, rough asphalt, strong sunlight from top right. Bold white typography at the top reading "RETO 10K". Minimalist HUD metrics on bottom-left reading: "{DISTANCIA}", "{RITMO} Pace", "{TIEMPO}", and small branding "RETO VIRTUAL VZLA", 4:5.`
-  },
-  {
-    id: "13",
-    titulo: "Ojo de Pez: Suelas + Splits",
-    ratio: "4:5",
-    img: "img/estudio/estilo_13.jpg",
-    desc: "Perspectiva ojo de pez sentado en asfalto con tus suelas gigantes al frente y barras de ritmo detrás.",
-    prompt: `Ultra-wide fisheye low-angle shot looking down at the athlete from the uploaded photo (preserve 100% exact facial identity and outfit) sitting casually on dark charcoal asphalt with both legs extended forward toward the lens so the soles of their running shoes look massive and dramatic in the foreground. Selective color aesthetic: desaturated dark asphalt while shoes pop in vibrant crimson/cyan color. Behind the athlete on the asphalt, glowing horizontal bar chart metrics (Distance {DISTANCIA}, Pace {RITMO}, Time {TIEMPO}) in bold white condensed typography, plus "RETO VIRTUAL VZLA" emblem, 4:5.`
+    usaMedalla: false,
+    img: "img/estudio/estilo_10.jpg?v=2",
+    desc: "Ángulo bajo creativo en carretera soleada junto a zapatillas gigantes y tus tiempos debajo.",
+    prompt: `Creative low-angle forced-perspective outdoor running photography on a sunny palm-lined asphalt road. On the left, the athlete from the uploaded photo (preserve 100% exact facial identity, outfit, and running shoes) stands confidently smiling. In the right foreground, a giant monumental pair of vibrant cyan/magenta/white running shoes creates a dynamic forced-perspective optical illusion. At the bottom, clean white minimalist running tracker overlay displaying: "Distancia {DISTANCIA}", "Tiempo {TIEMPO}", and "Ritmo {RITMO}", plus a small clean "RETO VIRTUAL VZLA" badge, 4:5 aspect ratio.`
   },
   {
     id: "14",
     titulo: "Asfalto B&N + Ruta GPS Roja",
     ratio: "4:5",
-    img: "img/estudio/estilo_14.jpg",
-    desc: "Carretera nublada en blanco y negro con color selectivo en tus zapatos y línea roja de tu ruta GPS.",
-    prompt: `Dramatic moody black-and-white sports photography on an empty overcast mountain asphalt road with stormy clouds. The athlete from the uploaded photo (preserve 100% exact identity and outfit) stands stepping onto a giant monumental foreground running shoe resting on asphalt. Selective color treatment: monochrome background, while the runner's shoes and a bold glowing crimson-red Strava GPS route line cutting horizontally behind pop in intense color. Faded road typography "CONQUISTA CADA KM", upper stats reading "{DISTANCIA} · {RITMO} · {TIEMPO}" and "RETO VIRTUAL VZLA", 4:5.`
-  },
-  {
-    id: "15",
-    titulo: "Tormenta + Zapatos Gemelos",
-    ratio: "9:16",
-    img: "img/estudio/estilo_15.jpg",
-    desc: "Cielo de tormenta épico con RUN gigante y dos zapatillas monumentales flanqueándote en la vía.",
-    prompt: `Epic dark stormy cinematic running poster on a wet asphalt mountain road with dark clouds, mist, and volumetric lighting. Giant faded bold typography "RUN" across upper sky. In the center, the athlete from the uploaded photo (preserve 100% exact facial identity, black running gear and accent running shoes) stands looking forward. Flanking the athlete symmetrically: on the LEFT, a giant side-profile of their exact running shoe; on the RIGHT, a giant upright outsole view of the shoe. Glowing energy GPS line crackling behind. Bottom translucent bar reading "RETO VIRTUAL VZLA | Distance {DISTANCIA} | Pace {RITMO} | Time {TIEMPO}", 9:16.`
+    usaMedalla: false,
+    img: "img/estudio/estilo_14.jpg?v=2",
+    desc: "Carretera nublada en blanco y negro con color selectivo en tus zapatos y línea roja de tu ruta.",
+    prompt: `Dramatic moody black-and-white sports photography on an empty overcast mountain asphalt road with stormy clouds. The athlete from the uploaded photo (preserve 100% exact identity and outfit) stands stepping onto a giant monumental foreground running shoe resting on asphalt. Selective color treatment: monochrome background, while the runner's shoes and a bold glowing crimson-red GPS route line cutting horizontally behind pop in intense color. Faded road typography "CONQUISTA CADA KM", upper stats reading "{DISTANCIA} · {RITMO} · {TIEMPO}" and "RETO VIRTUAL VZLA", 4:5.`
   },
   {
     id: "16",
     titulo: "Tornado de Fuego en Puente",
     ratio: "4:5",
-    img: "img/estudio/estilo_16.jpg",
-    desc: "Corriendo sobre un puente nocturno con un tornado de fuego detrás y panel holográfico flotante.",
-    prompt: `Epic cinematic fantasy-sports running photograph at sunset dusk. The athlete from the uploaded photo (preserve 100% exact facial identity, outfit, and shoes) runs directly toward the camera along a wet, glowing reflective suspension bridge. Behind the runner, a massive fiery swirling tornado of golden embers and flames rises into the twilight sky forming fiery glowing typography "RETO 10K". Floating to the right is a glowing orange holographic HUD panel displaying: "Distance {DISTANCIA}", "Time {TIEMPO}", "Pace {RITMO}", elevation line chart, and "RETO VIRTUAL VZLA", 4:5.`
+    usaMedalla: false,
+    img: "img/estudio/estilo_16.jpg?v=2",
+    desc: "Corriendo sobre un puente nocturno con tornado de fuego detrás y panel holográfico flotante.",
+    prompt: `Epic cinematic fantasy-sports running photograph at sunset dusk. The athlete from the uploaded photo (preserve 100% exact facial identity, outfit, and shoes) runs directly toward the camera along a wet, glowing reflective suspension bridge. Behind the runner, a massive fiery swirling tornado of golden embers and flames rises into the twilight sky forming glowing typography "RETO 10K". Floating to the right is a glowing translucent orange and cyan holographic HUD panel displaying: "Distance {DISTANCIA}", "Time {TIEMPO}", "Pace {RITMO}", elevation chart, and "RETO VIRTUAL VZLA", 4:5.`
   },
   {
     id: "17",
-    titulo: "El Árbol de mis Logros (Español)",
+    titulo: "El Árbol de mis Logros",
     ratio: "4:5",
-    img: "img/estudio/estilo_17.jpg",
-    desc: "Sentado frente al mar al atardecer bajo un árbol lleno de medallas reales de Reto Virtual Venezuela.",
-    prompt: `https://www.retovirtualvzla.com/img/medalla_real_10k.jpg Warm deeply emotional golden hour sunset sports portrait by a Venezuelan coastal beach. The athlete from the uploaded person reference photo (preserve 100% exact facial identity, outfit, and running shoes) sits relaxed against the roots of a majestic coastal tree overlooking the sparkling sunset ocean. Hanging from the tree branches above them are dozens of real marathon medals matching the exact official 10K rectangular medal from https://www.retovirtualvzla.com/img/medalla_real_10k.jpg. A rustic carved wooden sign nailed to the trunk reads in Spanish: "EL ÁRBOL DE MIS LOGROS", and a stone near the roots reads: "MÁS CARRERAS, MÁS SUEÑOS". Subtle elegant handwritten Spanish quote in the sky: "Cada medalla guarda una historia, cada reto una superación, y cada kilómetro una victoria." Stats on bottom-left: "RETO VIRTUAL VZLA | Distancia {DISTANCIA} | Tiempo {TIEMPO} | Ritmo {RITMO}", 4:5 --sref https://www.retovirtualvzla.com/img/medalla_real_10k.jpg`
+    usaMedalla: true,
+    img: "img/estudio/estilo_17.jpg?v=2",
+    desc: "Atardecer costero bajo un árbol del que cuelgan medallas oficiales de nuestra edición 10K.",
+    prompt: `Use the uploaded physical marathon medal photo (exact rectangular die-cast gold shield shape with top royal-blue ribbon slot, Rafael Urdaneta bridge, Médanos dunes, Angel Falls waterfall, vertical 3D 10K, cyan wave with 2026). Warm deeply emotional golden hour sunset sports portrait by a Venezuelan coastal beach. The athlete from the uploaded person reference photo (preserve 100% exact facial identity, outfit, and running shoes) sits relaxed against the roots of a majestic coastal tree overlooking the sparkling sunset ocean. Hanging from the tree branches above are several official 10K medals matching the uploaded medal photo. A rustic carved wooden sign nailed to the trunk reads in Spanish: "EL ÁRBOL DE MIS LOGROS". Clean subtle stats bottom-left: "RETO VIRTUAL VZLA | {DISTANCIA} | {TIEMPO} | {RITMO}", 4:5.`
   }
 ];
 
@@ -481,11 +393,8 @@ const REFERENCIAS_OFICIALES = {
 };
 
 let estiloModalActivo = null;
-let imgIngrediente1 = null;
-let imgIngrediente2 = null;
-let imgIngrediente3 = null;
 
-// Construye la galería visual
+// Construye la galería visual (10 estilos)
 function renderGaleria() {
   const grid = document.getElementById('grid-estilos');
   if (!grid) return;
@@ -495,6 +404,9 @@ function renderGaleria() {
     const card = document.createElement('div');
     card.className = "gallery-card specular-card rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col justify-between cursor-pointer group";
     card.onclick = () => abrirModalEstilo(est.id);
+    const badgeMedalla = est.usaMedalla
+      ? `<span class="absolute bottom-2.5 left-2.5 font-mono-tech text-[9px] font-bold px-2 py-0.5 rounded-md bg-amber-400/90 text-[#1a1100]"><i class="fa-solid fa-medal mr-1"></i>Medalla 10K</span>`
+      : '';
     card.innerHTML = `
       <div>
         <div class="relative aspect-[4/5] w-full overflow-hidden bg-[#04060b]">
@@ -506,6 +418,7 @@ function renderGaleria() {
           <span class="absolute top-2.5 right-2.5 font-mono-tech text-[9px] sm:text-[10px] font-bold px-2 py-0.5 rounded-md bg-black/75 backdrop-blur-md text-white/80 border border-white/10">
             ${est.ratio}
           </span>
+          ${badgeMedalla}
         </div>
         <div class="p-3 sm:p-4 pb-1.5">
           <h3 class="font-display font-black text-xs sm:text-sm uppercase text-white group-hover:text-[#00D2FF] transition-colors mb-1 leading-snug">
@@ -517,8 +430,8 @@ function renderGaleria() {
         </div>
       </div>
       <div class="px-3 sm:px-4 pb-3.5 pt-2">
-        <div class="w-full py-2 rounded-xl bg-white/5 group-hover:bg-[#00D2FF] text-white group-hover:text-[#001438] font-display font-black text-[10px] sm:text-[11px] uppercase tracking-wider text-center transition-all">
-          Seleccionar →
+        <div class="w-full py-2.5 rounded-xl bg-white/5 group-hover:bg-[#00D2FF] text-white group-hover:text-[#001438] font-display font-black text-[11px] uppercase tracking-wider text-center transition-all">
+          Usar este estilo →
         </div>
       </div>
     `;
@@ -535,565 +448,129 @@ function abrirModalEstilo(id) {
   document.getElementById('mod-titulo').innerText = est.titulo;
   document.getElementById('mod-img').src = est.img;
   document.getElementById('mod-desc').innerText = est.desc;
-  document.getElementById('mod-atleta-resumen').innerText = `${atletaActual.nombre} · Dorsal #${atletaActual.dorsal} · ${atletaActual.ciudad}`;
-  document.getElementById('mod-atleta-tiempo').innerText = `${atletaActual.distancia} · ${atletaActual.tiempo}`;
+  document.getElementById('mod-atleta-resumen').innerText = `${atletaActual.nombre} · Dorsal #${atletaActual.dorsal}`;
+  const tiempoLabel = (atletaActual.tiempo && atletaActual.tiempo !== '--:--' && atletaActual.tiempo !== 'Por cargar')
+    ? `10K · ${atletaActual.tiempo}`
+    : `10.00 KM`;
+  document.getElementById('mod-atleta-tiempo').innerText = tiempoLabel;
 
-  // Reset de vistas
-  cambiarTabModal('ref');
-  document.getElementById('gen-loader').classList.add('hidden');
-  document.getElementById('gen-resultado-wrap').classList.add('hidden');
-  document.getElementById('gen-placeholder').classList.remove('hidden');
+  // Reset del botón Copiar
+  const btnCopiar = document.getElementById('btn-paso1-copiar');
+  btnCopiar.className = "w-full bg-[#00D2FF] hover:bg-cyan-300 text-[#001438] font-display font-black text-base uppercase tracking-wide py-4 px-5 rounded-2xl shadow-lg cursor-pointer flex items-center justify-center gap-2.5 transition-all active:scale-[0.98]";
+  document.getElementById('btn-paso1-txt').innerText = "1. Copiar texto del estilo";
 
+  // Mostrar/ocultar Paso 2 (foto de medalla) solo si el estilo usa medalla
+  const btnMedalla = document.getElementById('btn-paso2-medalla');
+  const pillMedalla = document.getElementById('mod-medalla-pill');
+  const txtPaso3 = document.getElementById('btn-paso3-txt');
+  const guiaFoto = document.getElementById('guia-foto-txt');
+
+  if (est.usaMedalla) {
+    btnMedalla.classList.remove('hidden');
+    pillMedalla.classList.remove('hidden');
+    document.getElementById('btn-paso2-txt').innerText = "2. Guardar foto de la medalla";
+    txtPaso3.innerText = "3. Abrir Gemini (Gratis) →";
+    guiaFoto.innerHTML = `<strong class="text-white block">2. Elige 2 fotos</strong>tu selfie + la medalla`;
+  } else {
+    btnMedalla.classList.add('hidden');
+    pillMedalla.classList.add('hidden');
+    txtPaso3.innerText = "2. Abrir Gemini (Gratis) →";
+    guiaFoto.innerHTML = `<strong class="text-white block">2. Elige tu foto</strong>(tu selfie clara)`;
+  }
+
+  document.getElementById('modal-toast').classList.add('hidden');
   document.getElementById('modal-estilo').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
 }
 
 function cerrarModalEstilo() {
   document.getElementById('modal-estilo').classList.add('hidden');
+  document.body.style.overflow = '';
 }
 
-function cambiarTabModal(tab) {
-  const btnRef = document.getElementById('tab-btn-ref');
-  const btnGen = document.getElementById('tab-btn-gen');
-  const contentRef = document.getElementById('tab-content-ref');
-  const contentGen = document.getElementById('tab-content-gen');
-
-  if (tab === 'ref') {
-    btnRef.className = "font-mono-tech text-[11px] font-bold px-3 py-1.5 rounded-lg bg-[#00D2FF] text-[#001438] transition-all cursor-pointer";
-    btnGen.className = "font-mono-tech text-[11px] font-bold px-3 py-1.5 rounded-lg bg-white/5 text-slate-300 hover:bg-white/10 transition-all cursor-pointer";
-    contentRef.classList.remove('hidden');
-    contentGen.classList.add('hidden');
-  } else {
-    btnGen.className = "font-mono-tech text-[11px] font-bold px-3 py-1.5 rounded-lg bg-gradient-to-r from-[#00D2FF] to-[#FF007A] text-white transition-all cursor-pointer";
-    btnRef.className = "font-mono-tech text-[11px] font-bold px-3 py-1.5 rounded-lg bg-white/5 text-slate-300 hover:bg-white/10 transition-all cursor-pointer";
-    contentRef.classList.add('hidden');
-    contentGen.classList.remove('hidden');
-  }
+function marcarMedallaGuardada() {
+  const toast = document.getElementById('modal-toast');
+  toast.innerText = "✓ Guardando foto de la medalla en tu galería. Ahora toca el paso 3.";
+  toast.classList.remove('hidden');
+  setTimeout(() => toast.classList.add('hidden'), 4500);
 }
 
-function cargarIngredienteModal(input, slot) {
-  const file = input.files && input.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = (e) => {
-    const rawImg = new Image();
-    rawImg.onload = () => {
-      // Auto-compresión HD en canvas a max 1024px (preserva máxima fidelidad facial y pesa ~180KB, evitando error 413)
-      const maxDim = 1024;
-      let w = rawImg.width;
-      let h = rawImg.height;
-      if (w > maxDim || h > maxDim) {
-        if (w > h) {
-          h = Math.round((h * maxDim) / w);
-          w = maxDim;
-        } else {
-          w = Math.round((w * maxDim) / h);
-          h = maxDim;
-        }
-      }
-      const canvas = document.createElement('canvas');
-      canvas.width = w;
-      canvas.height = h;
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(rawImg, 0, 0, w, h);
-      const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.88);
-
-      const thumb = document.getElementById(`thumb-ing-${slot}`);
-      const icon = document.getElementById(`icon-ing-${slot}`);
-      thumb.src = compressedDataUrl;
-      thumb.classList.remove('hidden');
-      icon.classList.add('hidden');
-
-      const imgObj = new Image();
-      imgObj.src = compressedDataUrl;
-      if (slot === 1) imgIngrediente1 = imgObj;
-      if (slot === 2) imgIngrediente2 = imgObj;
-      if (slot === 3) imgIngrediente3 = imgObj;
-    };
-    rawImg.src = e.target.result;
-  };
-  reader.readAsDataURL(file);
-}
-
-// Genera el Prompt en Inglés reemplazando todas las variables del atleta
+// Genera el Prompt en Inglés reemplazando variables (solo inyecta medalla cuando usaMedalla === true)
 function obtenerPromptFormateado() {
   if (!estiloModalActivo) return "";
+  const tieneTiempo = atletaActual.tiempo && atletaActual.tiempo !== '--:--' && atletaActual.tiempo !== 'Por cargar';
   let p = estiloModalActivo.prompt;
   p = p.replaceAll('{NOMBRE_ATLETA}', atletaActual.nombre);
   p = p.replaceAll('{DORSAL}', atletaActual.dorsal);
   p = p.replaceAll('{DISTANCIA}', atletaActual.distancia);
-  p = p.replaceAll('{TIEMPO}', atletaActual.tiempo);
-  p = p.replaceAll('{RITMO}', atletaActual.ritmo);
+  p = p.replaceAll('{TIEMPO}', tieneTiempo ? atletaActual.tiempo : '10K FINISHER');
+  p = p.replaceAll('{RITMO}', tieneTiempo ? atletaActual.ritmo : '10.00 KM');
   p = p.replaceAll('{CIUDAD}', atletaActual.ciudad);
-  // Inyecta las URLs oficiales (medalla + logo) al inicio si el prompt aún no las trae
-  if (!p.includes(REFERENCIAS_OFICIALES.medalla)) {
-    p = `${REFERENCIAS_OFICIALES.medalla} ${REFERENCIAS_OFICIALES.logo} Reference images: the first URL is the exact official Reto Virtual Vzla 10K medal (reproduce it faithfully, same shape, colors and details), the second URL is the official Reto Virtual Vzla logo. ` + p;
-  } else if (!p.includes(REFERENCIAS_OFICIALES.logo)) {
-    p = `${REFERENCIAS_OFICIALES.logo} ` + p;
+  if (estiloModalActivo.usaMedalla) {
+    p = `Official medal reference URL: ${REFERENCIAS_OFICIALES.medalla} — ` + p;
   }
   return p;
 }
 
-// Botón: Copiar Prompt Oficial Calibrado
+// Botón Paso 1: Copiar texto del estilo
 function copiarPromptCalibrado() {
   const promptTxt = obtenerPromptFormateado();
-  navigator.clipboard.writeText(promptTxt).then(() => {
+  const marcarCopiado = () => {
+    const btn = document.getElementById('btn-paso1-copiar');
+    const txt = document.getElementById('btn-paso1-txt');
     const toast = document.getElementById('modal-toast');
-    toast.innerText = "¡Prompt copiado! Listo para pegar en Midjourney, ChatGPT o Leonardo AI.";
+    btn.className = "w-full bg-emerald-500 hover:bg-emerald-400 text-[#04140d] font-display font-black text-base uppercase tracking-wide py-4 px-5 rounded-2xl shadow-lg cursor-pointer flex items-center justify-center gap-2.5 transition-all";
+    txt.innerText = "✓ ¡Copiado! Pasa al paso 2";
+    toast.innerText = estiloModalActivo && estiloModalActivo.usaMedalla
+      ? "✓ ¡Texto copiado! Ahora guarda la medalla y abre Gemini."
+      : "✓ ¡Texto copiado! Ahora toca Abrir Gemini y pégalo.";
     toast.classList.remove('hidden');
-    setTimeout(() => toast.classList.add('hidden'), 4000);
-  }).catch(() => {
-    alert("Copia el prompt manualmente:\n\n" + promptTxt);
-  });
-}
+  };
 
-let ultimaImagenBase916 = null; // Imagen limpia generada por IA (para el Reel animado)
-
-// Dibuja el HUD editorial flotante (estilo Strava / Nike Run Club) con los datos reales de la Cédula
-function dibujarHUDLogrosFinisher(ctx, W, H) {
-  ctx.save();
-
-  // Degradado oscuro suave en la zona inferior (100% integrado, cero cajas pegadas)
-  const gradBot = ctx.createLinearGradient(0, H * 0.72, 0, H);
-  gradBot.addColorStop(0, 'rgba(2, 5, 12, 0)');
-  gradBot.addColorStop(0.45, 'rgba(3, 6, 15, 0.72)');
-  gradBot.addColorStop(1, 'rgba(2, 4, 10, 0.96)');
-  ctx.fillStyle = gradBot;
-  ctx.fillRect(0, H * 0.72, W, H * 0.28);
-
-  // Sello superior sutil en esquina superior derecha
-  ctx.textAlign = 'right';
-  ctx.fillStyle = 'rgba(0, 210, 255, 0.92)';
-  ctx.font = `700 ${Math.round(W * 0.028)}px "JetBrains Mono", "Courier New", monospace`;
-  ctx.fillText('RETO VIRTUAL VZLA · 10K 2026', W - 32, 48);
-
-  const padX = 36;
-  const baseY = H - 44;
-
-  // Línea superior de acento cian sutil
-  ctx.strokeStyle = 'rgba(0, 210, 255, 0.45)';
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(padX, H - 225);
-  ctx.lineTo(W - padX, H - 225);
-  ctx.stroke();
-
-  // Cruces arquitectónicas de precisión (+) en los extremos
-  ctx.fillStyle = '#00D2FF';
-  ctx.font = `700 ${Math.round(W * 0.026)}px "JetBrains Mono", monospace`;
-  ctx.textAlign = 'left';
-  ctx.fillText('+', padX - 4, H - 220);
-  ctx.textAlign = 'right';
-  ctx.fillText('+', W - padX + 4, H - 220);
-
-  // Dorsal + Nombre del Atleta
-  const dorsalStr = `#${String(atletaActual.dorsal || '025').padStart(3, '0')}`;
-  const nombreStr = (atletaActual.nombre || 'ATLETA OFICIAL').toUpperCase();
-
-  ctx.textAlign = 'left';
-  ctx.fillStyle = '#00D2FF';
-  ctx.font = `800 ${Math.round(W * 0.046)}px "JetBrains Mono", "Courier New", monospace`;
-  ctx.fillText(dorsalStr, padX, H - 172);
-
-  const dorsalW = ctx.measureText(dorsalStr).width;
-  ctx.fillStyle = '#FFFFFF';
-  // Ajustar tamaño de fuente si el nombre es muy largo
-  let fontName = Math.round(W * 0.052);
-  ctx.font = `900 ${fontName}px "Montserrat", sans-serif`;
-  while (ctx.measureText(nombreStr).width > (W - padX * 2 - dorsalW - 22) && fontName > 22) {
-    fontName -= 2;
-    ctx.font = `900 ${fontName}px "Montserrat", sans-serif`;
-  }
-  ctx.fillText(nombreStr, padX + dorsalW + 16, H - 172);
-
-  // 3 Columnas Técnicas Monospace: DISTANCIA | TIEMPO | RITMO
-  const colW = (W - padX * 2) / 3;
-  const stats = [
-    { label: 'DISTANCIA', val: atletaActual.distancia || '10.00 KM' },
-    { label: 'TIEMPO OFICIAL', val: atletaActual.tiempo || '52:14' },
-    { label: 'RITMO PROM.', val: atletaActual.ritmo || '5:13 /km' }
-  ];
-
-  stats.forEach((st, idx) => {
-    const cx = padX + colW * idx;
-    if (idx > 0) {
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(cx - 10, H - 142);
-      ctx.lineTo(cx - 10, H - 88);
-      ctx.stroke();
-    }
-    ctx.textAlign = 'left';
-    ctx.fillStyle = '#94A3B8';
-    ctx.font = `700 ${Math.round(W * 0.023)}px "JetBrains Mono", monospace`;
-    ctx.fillText(st.label, cx, H - 126);
-
-    ctx.fillStyle = idx === 1 ? '#00D2FF' : '#FFFFFF';
-    ctx.font = `800 ${Math.round(W * 0.044)}px "JetBrains Mono", monospace`;
-    ctx.fillText(st.val, cx, H - 90);
-  });
-
-  // Pie de página: Ciudad + Finisher Verificado
-  ctx.textAlign = 'left';
-  ctx.fillStyle = 'rgba(226, 232, 240, 0.85)';
-  ctx.font = `700 ${Math.round(W * 0.024)}px "Montserrat", sans-serif`;
-  ctx.fillText(`FINISHER OFICIAL · ${(atletaActual.ciudad || 'VENEZUELA').toUpperCase()}`, padX, baseY);
-
-  ctx.textAlign = 'right';
-  ctx.fillStyle = 'rgba(148, 163, 184, 0.85)';
-  ctx.font = `700 ${Math.round(W * 0.022)}px "JetBrains Mono", monospace`;
-  ctx.fillText('retovirtualvzla.com', W - padX, baseY);
-
-  ctx.restore();
-}
-
-// Estampa los logros exactos de la Cédula sobre el render 9:16 de FLUX.2
-function estamparLogrosFinisher916(rawImgDataUrl) {
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    img.onload = () => {
-      ultimaImagenBase916 = img;
-      const W = img.width || 720;
-      const H = img.height || 1280;
-      const canvas = document.createElement('canvas');
-      canvas.width = W;
-      canvas.height = H;
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(img, 0, 0, W, H);
-      dibujarHUDLogrosFinisher(ctx, W, H);
-      resolve(canvas.toDataURL('image/jpeg', 0.94));
-    };
-    img.onerror = () => reject(new Error('Error procesando imagen generada.'));
-    img.src = rawImgDataUrl;
-  });
-}
-
-// Genera y descarga un Video Reel 9:16 de 6 segundos con zoom cinematográfico, brillo en medalla y música épica (100% gratis en navegador)
-async function descargarReelAnimado916() {
-  if (!ultimaImagenBase916) {
-    return alert("Primero genera tu imagen 9:16 para poder exportar el Reel con música.");
-  }
-
-  const btnReel = document.getElementById('gen-btn-reel');
-  const statusEl = document.getElementById('reel-status-txt');
-  btnReel.disabled = true;
-  btnReel.classList.add('opacity-50');
-  statusEl.classList.remove('hidden');
-  statusEl.innerText = "🎬 Sintetizando Reel 9:16 + música épica (6 segundos)...";
-
-  try {
-    const W = 720;
-    const H = 1280;
-    const FPS = 30;
-    const DURACION_SEG = 6;
-    const TOTAL_FRAMES = FPS * DURACION_SEG;
-
-    const canvas = document.createElement('canvas');
-    canvas.width = W;
-    canvas.height = H;
-    const ctx = canvas.getContext('2d');
-
-    // Partículas luminosas cian/doradas flotantes
-    const particulas = Array.from({ length: 28 }, () => ({
-      x: Math.random() * W,
-      y: Math.random() * H,
-      r: Math.random() * 2.5 + 1,
-      vy: -(Math.random() * 1.4 + 0.6),
-      alpha: Math.random() * 0.6 + 0.2,
-      color: Math.random() > 0.45 ? '#00D2FF' : '#FBBF24'
-    }));
-
-    // Sintetizador Web Audio API: Beat motivacional épico 124 BPM libre de copyright
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    const audioCtx = new AudioCtx();
-    const dest = audioCtx.createMediaStreamDestination();
-    const masterGain = audioCtx.createGain();
-    masterGain.gain.value = 0.35;
-    masterGain.connect(dest);
-
-    const now = audioCtx.currentTime;
-    const beat = 60 / 124; // 124 BPM energético running
-    // Acordes épicos (Cm -> Ab -> Eb -> Bb)
-    const acordes = [
-      [130.81, 155.56, 196.00, 261.63],
-      [103.83, 130.81, 155.56, 207.65],
-      [155.56, 196.00, 233.08, 311.13],
-      [116.54, 146.83, 174.61, 233.08]
-    ];
-
-    // Pads armónicos
-    acordes.forEach((freqs, i) => {
-      const tStart = now + i * (DURACION_SEG / 4);
-      const tDur = DURACION_SEG / 4;
-      freqs.forEach(f => {
-        const osc = audioCtx.createOscillator();
-        const g = audioCtx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(f, tStart);
-        g.gain.setValueAtTime(0.001, tStart);
-        g.gain.linearRampToValueAtTime(0.11, tStart + 0.25);
-        g.gain.exponentialRampToValueAtTime(0.001, tStart + tDur);
-        osc.connect(g);
-        g.connect(masterGain);
-        osc.start(tStart);
-        osc.stop(tStart + tDur + 0.05);
-      });
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(promptTxt).then(marcarCopiado).catch(() => {
+      copiarFallback(promptTxt, marcarCopiado);
     });
-
-    // Pulso de bombo electrónico + bajo arpegiado
-    for (let s = 0; s < Math.floor(DURACION_SEG / beat); s++) {
-      const t = now + s * beat;
-      // Kick punchy
-      const kick = audioCtx.createOscillator();
-      const kg = audioCtx.createGain();
-      kick.type = 'sine';
-      kick.frequency.setValueAtTime(140, t);
-      kick.frequency.exponentialRampToValueAtTime(38, t + 0.14);
-      kg.gain.setValueAtTime(0.65, t);
-      kg.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
-      kick.connect(kg);
-      kg.connect(masterGain);
-      kick.start(t);
-      kick.stop(t + 0.2);
-
-      // Bajo rítmico
-      const bass = audioCtx.createOscillator();
-      const bg = audioCtx.createGain();
-      const chordIdx = Math.min(3, Math.floor((s * beat) / (DURACION_SEG / 4)));
-      bass.type = 'sawtooth';
-      bass.frequency.setValueAtTime(acordes[chordIdx][0] / 2, t + beat * 0.5);
-      bg.gain.setValueAtTime(0.001, t + beat * 0.5);
-      bg.gain.linearRampToValueAtTime(0.16, t + beat * 0.52);
-      bg.gain.exponentialRampToValueAtTime(0.001, t + beat * 0.95);
-      bass.connect(bg);
-      bg.connect(masterGain);
-      bass.start(t + beat * 0.5);
-      bass.stop(t + beat);
-    }
-
-    // Combinar video del canvas + audio sintetizado
-    const videoStream = canvas.captureStream(FPS);
-    const combinedStream = new MediaStream([
-      ...videoStream.getVideoTracks(),
-      ...dest.stream.getAudioTracks()
-    ]);
-
-    const mimeTypes = ['video/mp4;codecs=avc1,mp4a.40.2', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
-    const mimeElegido = mimeTypes.find(m => MediaRecorder.isTypeSupported(m)) || 'video/webm';
-    const ext = mimeElegido.includes('mp4') ? 'mp4' : 'webm';
-
-    const recorder = new MediaRecorder(combinedStream, { mimeType: mimeElegido, videoBitsPerSecond: 4500000 });
-    const chunks = [];
-    recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
-
-    const recDone = new Promise(resolve => {
-      recorder.onstop = () => {
-        const blob = new Blob(chunks, { type: mimeElegido });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `RetoVirtual10K_Reel916_Dorsal${atletaActual.dorsal || '025'}.${ext}`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 5000);
-        audioCtx.close();
-        resolve();
-      };
-    });
-
-    recorder.start();
-
-    let frame = 0;
-    const renderLoop = () => {
-      const progreso = frame / TOTAL_FRAMES;
-      // 1. Zoom cinematográfico suave (Ken Burns 1.00x -> 1.07x)
-      const zoom = 1.0 + progreso * 0.07;
-      const drawW = W * zoom;
-      const drawH = H * zoom;
-      const dx = (W - drawW) / 2;
-      const dy = (H - drawH) / 2 - progreso * 18;
-
-      ctx.clearRect(0, 0, W, H);
-      ctx.drawImage(ultimaImagenBase916, dx, dy, drawW, drawH);
-
-      // 2. Destello diagonal metálico recorriendo la medalla 10K
-      const sweepPos = ((progreso * 2.2) % 1.4) - 0.2;
-      const sx = sweepPos * W * 1.4;
-      const glint = ctx.createLinearGradient(sx - 120, 0, sx + 120, H * 0.6);
-      glint.addColorStop(0, 'rgba(255,255,255,0)');
-      glint.addColorStop(0.5, 'rgba(255,255,255,0.14)');
-      glint.addColorStop(1, 'rgba(255,255,255,0)');
-      ctx.fillStyle = glint;
-      ctx.fillRect(0, 0, W, H);
-
-      // 3. Partículas flotantes
-      particulas.forEach(p => {
-        p.y += p.vy;
-        if (p.y < -10) p.y = H + 10;
-        ctx.save();
-        ctx.globalAlpha = p.alpha;
-        ctx.fillStyle = p.color;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      });
-
-      // 4. HUD oficial de logros fijo y nítido encima
-      dibujarHUDLogrosFinisher(ctx, W, H);
-
-      frame++;
-      if (frame % 15 === 0) {
-        const seg = Math.min(DURACION_SEG, Math.ceil(frame / FPS));
-        statusEl.innerText = `🎬 Grabando Reel 9:16 con música... ${seg}s / ${DURACION_SEG}s`;
-      }
-
-      if (frame < TOTAL_FRAMES) {
-        requestAnimationFrame(renderLoop);
-      } else {
-        recorder.stop();
-      }
-    };
-
-    requestAnimationFrame(renderLoop);
-    await recDone;
-    statusEl.innerText = "✅ ¡Reel 9:16 con música descargado! Listo para Instagram Stories / Reels.";
-    setTimeout(() => statusEl.classList.add('hidden'), 5000);
-  } catch (err) {
-    statusEl.classList.add('hidden');
-    alert("No se pudo generar el video en este navegador: " + err.message);
-  } finally {
-    btnReel.disabled = false;
-    btnReel.classList.remove('opacity-50');
+  } else {
+    copiarFallback(promptTxt, marcarCopiado);
   }
 }
 
-// Botón Principal: Generar con IA Real Multi-Imagen (Cloudflare FLUX.2 Klein 9B — 9:16 Fijo + Pose Automática + Logros Reales)
-async function generarArteConIA() {
-  if (!estiloModalActivo) return;
-  if (!imgIngrediente1) {
-    return alert("📸 Por favor sube al menos tu Foto Personal (Casilla 1) antes de generar.");
-  }
-
-  // Cambiar a la pestaña de generación para ver el progreso en vivo
-  cambiarTabModal('gen');
-  const loader = document.getElementById('gen-loader');
-  const placeholder = document.getElementById('gen-placeholder');
-  const wrapResultado = document.getElementById('gen-resultado-wrap');
-  const statusTxt = document.getElementById('gen-loader-status');
-  const progressBar = document.getElementById('gen-progress-bar');
-  const percentTxt = document.getElementById('gen-progress-percent');
-  const btn = document.getElementById('btn-generar-ia');
-
-  placeholder.classList.add('hidden');
-  wrapResultado.classList.add('hidden');
-  loader.classList.remove('hidden');
-  btn.disabled = true;
-  btn.classList.add('opacity-50');
-
-  // Animación técnica de progreso Monospace
-  let prog = 12;
-  progressBar.style.width = "12%";
-  percentTxt.innerText = "12%";
-  statusTxt.innerText = "Bloqueando identidad facial y pose dinámica 9:16...";
-
-  const timer = setInterval(() => {
-    prog += Math.floor(Math.random() * 10) + 4;
-    if (prog > 92) prog = 92;
-    progressBar.style.width = `${prog}%`;
-    percentTxt.innerText = `${String(prog).padStart(2, '0')}%`;
-    if (prog >= 35 && prog < 68) statusTxt.innerText = "Esculpiendo medalla oficial 10K real en 3D...";
-    if (prog >= 68) statusTxt.innerText = "Estampando logros, dorsal y tiempos oficiales...";
-  }, 600);
-
-  const promptFinal = obtenerPromptFormateado();
-
-  try {
-    const res = await fetch('/api/generar-estudio', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        estiloId: estiloModalActivo.id,
-        prompt: promptFinal,
-        aspectRatio: "9:16",
-        atleta: atletaActual,
-        fotoBase64: imgIngrediente1 ? imgIngrediente1.src : null,
-        foto2Base64: imgIngrediente2 ? imgIngrediente2.src : null,
-        foto3Base64: imgIngrediente3 ? imgIngrediente3.src : null
-      })
-    });
-
-    clearInterval(timer);
-    progressBar.style.width = "100%";
-    percentTxt.innerText = "100%";
-
-    const resText = await res.text();
-    let data;
-    try {
-      data = JSON.parse(resText);
-    } catch (e) {
-      const errMsg = res.status === 413
-        ? "Las fotos superan el límite de subida. Recarga la página (Ctrl+F5) para comprimirlas automáticamente."
-        : `Respuesta del servidor (${res.status}): ${resText.slice(0, 120)}`;
-      throw new Error(errMsg);
-    }
-
-    if (res.ok && data.success && data.imagenBase64) {
-      statusTxt.innerText = "Estampando datos oficiales de tu cédula...";
-      const rawImgSrc = `data:${data.mimeType || 'image/jpeg'};base64,${data.imagenBase64}`;
-      const finalImgSrc = await estamparLogrosFinisher916(rawImgSrc);
-
-      const badgePose = document.getElementById('gen-badge-pose');
-      if (badgePose) {
-        badgePose.innerText = `9:16 STORY · POSE: ${(data.poseAplicada || 'DINÁMICA').toUpperCase()}`;
-      }
-
-      document.getElementById('gen-resultado-img').src = finalImgSrc;
-      document.getElementById('gen-btn-descargar').href = finalImgSrc;
-      document.getElementById('gen-btn-descargar').download = `RetoVirtual10K_Story916_Dorsal${atletaActual.dorsal || '025'}.jpg`;
-
-      setTimeout(() => {
-        loader.classList.add('hidden');
-        wrapResultado.classList.remove('hidden');
-      }, 350);
-    } else {
-      loader.classList.add('hidden');
-      placeholder.classList.remove('hidden');
-      const errDetalle = data.error || 'El motor FLUX.2 no devolvió resultado.';
-      alert(`⚠️ Diagnóstico del Motor de IA:\n\n${errDetalle}`);
-    }
-
-  } catch (err) {
-    clearInterval(timer);
-    loader.classList.add('hidden');
-    placeholder.classList.remove('hidden');
-    alert(`Error en el motor de IA Multi-Imagen: ${err.message}`);
-  } finally {
-    btn.disabled = false;
-    btn.classList.remove('opacity-50');
-  }
+function copiarFallback(texto, okCb) {
+  const ta = document.createElement('textarea');
+  ta.value = texto;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  try { document.execCommand('copy'); okCb(); }
+  catch (e) { alert("Copia el texto manualmente:\n\n" + texto); }
+  ta.remove();
 }
 
 function calcularRitmo10K(tiempoStr) {
-  if (!tiempoStr || tiempoStr.toLowerCase().includes('pendiente')) return '5:13 /km';
+  if (!tiempoStr || tiempoStr.toLowerCase().includes('pendiente')) return '--:-- /km';
   const partes = tiempoStr.trim().split(':').map(Number);
   let totalSeg = 0;
   if (partes.length === 3) totalSeg = partes[0] * 3600 + partes[1] * 60 + partes[2];
   else if (partes.length === 2) totalSeg = partes[0] * 60 + partes[1];
-  if (!totalSeg || isNaN(totalSeg)) return '5:13 /km';
+  if (!totalSeg || isNaN(totalSeg)) return '--:-- /km';
   const segPorKm = Math.round(totalSeg / 10);
   const m = Math.floor(segPorKm / 60);
   const s = String(segPorKm % 60).padStart(2, '0');
   return `${m}:${s} /km`;
 }
 
-// Identificación Automática en Vivo con Google Sheets (Inscripciones 10K + Evidencias)
+// Identificación Automática en Vivo con Google Sheets (Inscripciones 10K + Solvencia + Evidencias)
 async function identificarAtleta10K(silencioso = false) {
   const ci = document.getElementById('input-cedula-10k').value.replace(/\D/g, '').trim();
   const btn = document.getElementById('btn-buscar-10k');
-  let ok = false;
-  if (ci.length < 5) { if (!silencioso) alert("Ingresa un número de cédula válido."); return false; }
+  let resultado = { ok: false, motivo: 'no_encontrado', nombre: '', saldo: 0 };
+  if (ci.length < 5) {
+    if (!silencioso) alert("Ingresa un número de cédula válido.");
+    return resultado;
+  }
 
   btn.disabled = true;
   btn.innerText = "...";
@@ -1104,30 +581,49 @@ async function identificarAtleta10K(silencioso = false) {
     if (res.ok) {
       const csvText = await res.text();
       const filas = csvText.split(/\r?\n/).filter(f => f.trim().length > 0);
+      const parseCols = (line) => line.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map(c => c.replace(/^"|"$/g, '').trim());
+      const headers = parseCols(filas[0] || '');
+      const idxSaldo = headers.findIndex(h => h.toLowerCase().includes('saldo'));
+      const colSaldo = idxSaldo !== -1 ? idxSaldo : 13;
+
       let encontrado = null;
       for (let i = 1; i < filas.length; i++) {
-        const cols = filas[i].split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map(c => c.replace(/^"|"$/g, '').trim());
+        const cols = parseCols(filas[i]);
         const ciFila = (cols[1] || '').replace(/\D/g, '').trim();
         if (ciFila === ci) {
+          const saldoRaw = (cols[colSaldo] || '').trim();
+          const saldoNum = parseFloat(saldoRaw.replace(/[^0-9.]/g, '')) || 0;
+          const esSolvente = saldoRaw === '' || saldoRaw.toUpperCase().includes('SOLVENTE') || saldoNum <= 0;
           encontrado = {
             dorsal: (cols[0] || '001').padStart(3, '0'),
             cedula: ci,
             nombre: (cols[2] || 'ATLETA 10K').toUpperCase(),
             estado: cols[5] || '',
-            ciudad: cols[6] || 'Venezuela'
+            ciudad: cols[6] || 'Venezuela',
+            esSolvente,
+            saldo: esSolvente ? 0 : saldoNum
           };
           break;
         }
       }
 
       if (encontrado) {
+        if (!encontrado.esSolvente) {
+          resultado = { ok: false, motivo: 'saldo_pendiente', nombre: encontrado.nombre, saldo: encontrado.saldo };
+          if (!silencioso) {
+            document.getElementById('gate-cedula').classList.remove('hidden');
+            mostrarErrorGate(resultado, ci);
+          }
+          return resultado;
+        }
+
         atletaActual.cedula = encontrado.cedula;
         atletaActual.nombre = encontrado.nombre;
         atletaActual.dorsal = encontrado.dorsal;
         atletaActual.ciudad = encontrado.ciudad ? `${encontrado.ciudad}, ${encontrado.estado}` : encontrado.estado;
+        atletaActual.tiempo = 'Por cargar';
+        atletaActual.ritmo = '10K Oficial';
 
-        atletaActual.tiempo = '--:--';
-        atletaActual.ritmo = '--:-- /km';
         // Intentar traer su tiempo oficial si ya subió evidencia de 10K
         try {
           const resEv = await fetch(`/api/consultar-atleta?accion=ranking_evidencias&edicion=10k&t=${Date.now()}`);
@@ -1144,32 +640,52 @@ async function identificarAtleta10K(silencioso = false) {
         document.getElementById('cred-dorsal').innerText = `#${atletaActual.dorsal}`;
         document.getElementById('cred-cedula').innerText = `C.I. V-${atletaActual.cedula}`;
         document.getElementById('cred-nombre').innerText = atletaActual.nombre;
-        document.getElementById('cred-ubicacion').innerText = `📍 ${atletaActual.ciudad} · Edición Especial 10K`;
+        document.getElementById('cred-ubicacion').innerText = `${atletaActual.ciudad} · Edición Especial 10K`;
         document.getElementById('cred-tiempo').innerText = atletaActual.tiempo;
         document.getElementById('cred-ritmo').innerText = atletaActual.ritmo;
-        document.getElementById('cred-estado-badge').innerText = "● ATLETA 10K VERIFICADO";
+        document.getElementById('cred-estado-badge').innerText = "● ATLETA 10K SOLVENTE";
         sessionStorage.setItem('rv_estudio_ci', ci);
-        ok = true;
+        resultado = { ok: true, motivo: 'ok', nombre: encontrado.nombre, saldo: 0 };
       } else if (!silencioso) {
         alert(`La cédula ${ci} no aparece registrada aún en la lista oficial de los 10K.`);
       }
     }
   } catch (e) {
+    resultado = { ok: false, motivo: 'error_red', nombre: '', saldo: 0 };
     if (!silencioso) alert("Error de conexión al consultar la base de datos.");
   } finally {
     btn.disabled = false;
     btn.innerText = "Identificar";
   }
-  return ok;
+  return resultado;
 }
 
-// Puerta de acceso: valida la cédula y desbloquea el estudio
+function mostrarErrorGate(res, ci) {
+  const msg = document.getElementById('gate-msg');
+  if (res.motivo === 'saldo_pendiente') {
+    const monto = Number(res.saldo).toFixed(2).replace(/\.00$/, '');
+    msg.innerHTML = `
+      <div class="bg-amber-500/10 border border-amber-500/40 rounded-xl p-3.5 text-left space-y-2.5">
+        <p class="font-display font-bold text-sm text-amber-300 leading-snug">Hola ${res.nombre}, tu Estudio Finisher está reservado.</p>
+        <p class="text-xs text-slate-200 leading-relaxed" style="text-align:left">Te queda un saldo pendiente de <strong class="text-white">$${monto} USD</strong>. Completa tu pago para desbloquear todos los estilos con tu nombre y dorsal.</p>
+        <a href="inscripcion.html?modo=ABONO" class="block w-full text-center bg-amber-400 hover:bg-amber-300 text-[#1d1400] font-display font-black text-xs uppercase tracking-wider py-3 rounded-xl transition-all">Liquidar saldo pendiente →</a>
+      </div>`;
+  } else if (res.motivo === 'error_red') {
+    msg.innerText = 'No se pudo conectar en este momento. Revisa tu internet e intenta de nuevo.';
+  } else {
+    msg.innerText = `La cédula ${ci} no aparece en la lista oficial de los 10K. Revisa el número o escríbenos.`;
+  }
+  msg.classList.remove('hidden');
+}
+
+// Puerta de acceso: valida la cédula y solvencia para desbloquear el estudio
 async function desbloquearEstudio() {
   const input = document.getElementById('gate-input-cedula');
   const btn = document.getElementById('gate-btn');
   const msg = document.getElementById('gate-msg');
   const ci = input.value.replace(/\D/g, '').trim();
   msg.classList.add('hidden');
+  msg.innerHTML = '';
   if (ci.length < 5) {
     msg.innerText = 'Ingresa un número de cédula válido.';
     msg.classList.remove('hidden');
@@ -1178,15 +694,14 @@ async function desbloquearEstudio() {
   btn.disabled = true;
   btn.innerText = 'Verificando...';
   document.getElementById('input-cedula-10k').value = ci;
-  const ok = await identificarAtleta10K(true);
+  const res = await identificarAtleta10K(true);
   btn.disabled = false;
   btn.innerText = 'Desbloquear estudio';
-  if (ok) {
+  if (res && res.ok) {
     document.getElementById('gate-cedula').classList.add('hidden');
     window.scrollTo(0, 0);
   } else {
-    msg.innerText = `La cédula ${ci} no aparece en la lista oficial de los 10K. Revisa el número o escríbenos.`;
-    msg.classList.remove('hidden');
+    mostrarErrorGate(res || { motivo: 'no_encontrado' }, ci);
   }
 }
 
@@ -1196,7 +711,7 @@ document.getElementById('gate-input-cedula').addEventListener('keydown', e => {
 
 renderGaleria();
 
-// Si ya se verificó en esta sesión, desbloquear directo
+// Si ya se verificó en esta sesión, revalidar y desbloquear directo
 (async () => {
   const ciGuardada = sessionStorage.getItem('rv_estudio_ci');
   if (ciGuardada) {

@@ -855,7 +855,12 @@ function mostrarErrorGate(res, ci) {
   } else if (res.motivo === 'error_red') {
     msg.innerText = 'No se pudo conectar en este momento. Revisa tu internet e intenta de nuevo.';
   } else {
-    msg.innerText = `La cédula ${ci} no aparece en la lista oficial de los 10K. Revisa el número o escríbenos.`;
+    msg.innerHTML = `
+      <div class="bg-[#00D2FF]/10 border border-[#00D2FF]/40 rounded-xl p-4 text-left space-y-2.5">
+        <p class="font-display font-bold text-sm text-[#00D2FF] leading-snug">La cédula ${ci} aún no está inscrita en los 10K.</p>
+        <p class="text-xs text-slate-200 leading-relaxed" style="text-align:left">Todavía estás a tiempo de sumarte a la Edición Especial 10K y desbloquear tu Estudio Finisher. <strong class="text-white">Solo Medalla 3D en $25 USD</strong> — quedan solo <strong class="text-amber-300">4 cupos disponibles</strong>.</p>
+        <a href="inscripcion.html" class="block w-full text-center bg-[#00D2FF] hover:bg-cyan-300 text-[#001438] font-display font-black text-xs uppercase tracking-wider py-3.5 rounded-xl transition-all">Inscribirme ahora ($25) →</a>
+      </div>`;
   }
   msg.classList.remove('hidden');
 }

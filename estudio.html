@@ -280,7 +280,7 @@
   <!-- Sello editorial Grow Studio -->
   <footer class="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
     <p class="font-mono-tech text-[10px] sm:text-[11px] tracking-widest uppercase text-slate-400">
-      Experiencia digital diseñada y desarrollada por <strong class="text-white">Grow Studio</strong>
+      Experiencia digital diseñada y desarrollada por <a href="https://growstudioweb.vercel.app" target="_blank" rel="noopener" class="text-white hover:text-[#00D2FF] underline decoration-white/30 underline-offset-4 transition-colors"><strong>Grow Studio</strong></a>
     </p>
     <p class="font-mono-tech text-[10px] text-slate-500 uppercase tracking-wider">
       Reto Virtual Venezuela · Edición Especial 10K
@@ -671,10 +671,11 @@ function obtenerPromptFormateado() {
   } else if (prendaSeleccionada === 'franelilla') {
     reglaPrenda = `OFFICIAL APPAREL RULE: Dress the athlete in the exact official Reto Virtual Vzla 10K sleeveless Olympic running singlet shown in ${REFERENCIAS_OFICIALES.franelilla} (reproduce exact design, dark navy/cyan/magenta graphics, RV logo and patterns faithfully). `;
   }
+  const reglaZapatos = `SHOES RULE: Check if the athlete's running shoes are visible in the uploaded photo. If visible, reproduce those exact running shoes faithfully throughout the scene (including any giant shoe element). If the uploaded photo is cropped and the shoes are not visible, default to modern athletic running shoes in deep navy, electric cyan (#00D2FF), and vibrant magenta (#FF007A) matching the Reto Virtual Vzla 10K style. `;
   const refPrefix = estiloModalActivo.usaMedalla
     ? `Official medal reference URL: ${REFERENCIAS_OFICIALES.medalla} — Official logo URL: ${REFERENCIAS_OFICIALES.logo} — `
     : `Official event logo URL (reproduce faithfully): ${REFERENCIAS_OFICIALES.logo} — `;
-  return reglaIdentidad + reglaPrenda + refPrefix + p;
+  return reglaIdentidad + reglaPrenda + reglaZapatos + refPrefix + p;
 }
 
 // Botón Paso 1: Copiar texto del estilo

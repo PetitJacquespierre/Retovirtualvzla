@@ -331,13 +331,9 @@
           <span class="block font-mono-tech text-[9px] opacity-80 font-normal mt-0.5">de la selfie</span>
         </button>
       </div>
-      <a id="btn-descargar-prenda" href="img/franela_mangas_10k_real.jpg" download="Franela_Oficial_10K_RetoVirtualVzla.jpg" onclick="marcarPrendaGuardada()" class="hidden w-full bg-white/5 hover:bg-white/10 border border-[#00D2FF]/35 text-[#00D2FF] font-mono-tech text-[11px] font-bold py-2.5 px-3 rounded-xl flex items-center justify-center gap-2 transition-all">
-        <i class="fa-solid fa-shirt"></i>
-        <span id="btn-descargar-prenda-txt">Guardar foto de la franela (opcional)</span>
-      </a>
     </div>
 
-    <!-- PASOS GIGANTES Y CLAROS (3RA EDAD FRIENDLY) -->
+    <!-- PASOS GIGANTES Y CLAROS (SOLO 2 PASOS — 3RA EDAD FRIENDLY) -->
     <div class="space-y-3 pt-1">
 
       <!-- PASO 1: COPIAR TEXTO -->
@@ -346,13 +342,7 @@
         <span id="btn-paso1-txt">1. Copiar texto del estilo</span>
       </button>
 
-      <!-- PASO 2 (CONDICIONAL: SOLO SI EL ESTILO LLEVA MEDALLA) -->
-      <a id="btn-paso2-medalla" href="img/medalla_real_10k.jpg" download="Medalla_Oficial_10K_RetoVirtualVzla.jpg" onclick="marcarMedallaGuardada()" class="hidden w-full bg-amber-400 hover:bg-amber-300 text-[#1d1400] font-display font-black text-base uppercase tracking-wide py-4 px-5 rounded-2xl shadow-lg cursor-pointer flex items-center justify-center gap-2.5 transition-all active:scale-[0.98]">
-        <i class="fa-solid fa-download text-lg"></i>
-        <span id="btn-paso2-txt">2. Guardar foto de la medalla</span>
-      </a>
-
-      <!-- PASO FINAL: ABRIR GEMINI (Y CHATGPT OPCIONAL) -->
+      <!-- PASO 2: ABRIR GEMINI (Y CHATGPT OPCIONAL) -->
       <a id="btn-paso3-gemini" href="https://gemini.google.com/app" target="_blank" rel="noopener" class="w-full bg-gradient-to-r from-[#FF007A] to-[#7B2FFF] hover:opacity-95 text-white font-display font-black text-base uppercase tracking-wide py-4 px-5 rounded-2xl shadow-lg cursor-pointer flex items-center justify-center gap-2.5 transition-all active:scale-[0.98]">
         <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
         <span id="btn-paso3-txt">2. Abrir Gemini (Gratis) →</span>
@@ -609,24 +599,18 @@ function abrirModalEstilo(id) {
   btnCopiar.className = "w-full bg-[#00D2FF] hover:bg-cyan-300 text-[#001438] font-display font-black text-base uppercase tracking-wide py-4 px-5 rounded-2xl shadow-lg cursor-pointer flex items-center justify-center gap-2.5 transition-all active:scale-[0.98]";
   document.getElementById('btn-paso1-txt').innerText = "1. Copiar texto del estilo";
 
-  // Mostrar/ocultar Paso 2 (foto de medalla) solo si el estilo usa medalla
-  const btnMedalla = document.getElementById('btn-paso2-medalla');
+  // Badge informativo de medalla (sin descarga manual — ya va incrustada en el prompt)
   const pillMedalla = document.getElementById('mod-medalla-pill');
   const txtPaso3 = document.getElementById('btn-paso3-txt');
   const guiaFoto = document.getElementById('guia-foto-txt');
 
   if (est.usaMedalla) {
-    btnMedalla.classList.remove('hidden');
     pillMedalla.classList.remove('hidden');
-    document.getElementById('btn-paso2-txt').innerText = "2. Guardar foto de la medalla";
-    txtPaso3.innerText = "3. Abrir Gemini (Gratis) →";
-    guiaFoto.innerHTML = `<strong class="text-white block">2. Elige 2 fotos</strong>tu selfie + la medalla`;
   } else {
-    btnMedalla.classList.add('hidden');
     pillMedalla.classList.add('hidden');
-    txtPaso3.innerText = "2. Abrir Gemini (Gratis) →";
-    guiaFoto.innerHTML = `<strong class="text-white block">2. Elige tu foto</strong>(tu selfie clara)`;
   }
+  txtPaso3.innerText = "2. Abrir Gemini (Gratis) →";
+  guiaFoto.innerHTML = `<strong class="text-white block">2. Elige tu foto</strong>(tu selfie clara)`;
 
   // Preseleccionar automáticamente la prenda registrada del atleta
   seleccionarPrendaModal(atletaActual.prendaDefault || 'propia');
@@ -644,22 +628,6 @@ function seleccionarPrendaModal(tipo) {
   document.getElementById('prenda-btn-franelilla').className = tipo === 'franelilla' ? activo : inactivo;
   document.getElementById('prenda-btn-propia').className = tipo === 'propia' ? activo : inactivo;
 
-  const btnPrenda = document.getElementById('btn-descargar-prenda');
-  const txtPrenda = document.getElementById('btn-descargar-prenda-txt');
-  if (tipo === 'franela') {
-    btnPrenda.href = 'img/franela_mangas_10k_real.jpg';
-    btnPrenda.download = 'Franela_Oficial_10K_RetoVirtualVzla.jpg';
-    txtPrenda.innerText = 'Guardar foto de la franela (para Gemini)';
-    btnPrenda.classList.remove('hidden');
-  } else if (tipo === 'franelilla') {
-    btnPrenda.href = 'img/franelilla_olimpica_10k_real.jpg';
-    btnPrenda.download = 'Franelilla_Oficial_10K_RetoVirtualVzla.jpg';
-    txtPrenda.innerText = 'Guardar foto de la franelilla (para Gemini)';
-    btnPrenda.classList.remove('hidden');
-  } else {
-    btnPrenda.classList.add('hidden');
-  }
-
   // Reiniciar el botón Copiar para que el atleta vuelva a copiar si cambió de prenda
   const btnCopiar = document.getElementById('btn-paso1-copiar');
   if (btnCopiar) {
@@ -668,24 +636,9 @@ function seleccionarPrendaModal(tipo) {
   }
 }
 
-function marcarPrendaGuardada() {
-  const toast = document.getElementById('modal-toast');
-  const nombre = prendaSeleccionada === 'franelilla' ? 'franelilla' : 'franela';
-  toast.innerText = `✓ Guardando foto de la ${nombre} oficial en tu galería.`;
-  toast.classList.remove('hidden');
-  setTimeout(() => toast.classList.add('hidden'), 4000);
-}
-
 function cerrarModalEstilo() {
   document.getElementById('modal-estilo').classList.add('hidden');
   document.body.style.overflow = '';
-}
-
-function marcarMedallaGuardada() {
-  const toast = document.getElementById('modal-toast');
-  toast.innerText = "✓ Guardando foto de la medalla en tu galería. Ahora toca el paso 3.";
-  toast.classList.remove('hidden');
-  setTimeout(() => toast.classList.add('hidden'), 4500);
 }
 
 // Genera el Prompt en Inglés reemplazando variables (identidad/cuerpo natural + prenda oficial + 9:16)
@@ -721,9 +674,7 @@ function copiarPromptCalibrado() {
     const toast = document.getElementById('modal-toast');
     btn.className = "w-full bg-emerald-500 hover:bg-emerald-400 text-[#04140d] font-display font-black text-base uppercase tracking-wide py-4 px-5 rounded-2xl shadow-lg cursor-pointer flex items-center justify-center gap-2.5 transition-all";
     txt.innerText = "✓ ¡Copiado! Pasa al paso 2";
-    toast.innerText = estiloModalActivo && estiloModalActivo.usaMedalla
-      ? "✓ ¡Texto copiado! Ahora guarda la medalla y abre Gemini."
-      : "✓ ¡Texto copiado! Ahora toca Abrir Gemini y pégalo.";
+    toast.innerText = "✓ ¡Texto copiado! Ahora toca Abrir Gemini, sube tu selfie y pégalo.";
     toast.classList.remove('hidden');
   };
 

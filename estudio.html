@@ -312,6 +312,31 @@
       <span id="mod-atleta-tiempo" class="font-mono-tech text-[11px] text-[#00D2FF] font-bold shrink-0">10.00 KM</span>
     </div>
 
+    <!-- Selector táctil de prenda oficial (Franela / Franelilla / Mi ropa) -->
+    <div class="space-y-2">
+      <span class="block font-mono-tech text-[10px] text-[#00D2FF] uppercase font-bold">
+        ¿Qué ropa quieres usar en tu foto?
+      </span>
+      <div class="grid grid-cols-3 gap-2">
+        <button type="button" id="prenda-btn-franela" onclick="seleccionarPrendaModal('franela')" class="min-w-0 rounded-xl px-2 py-2.5 border border-white/15 bg-white/5 text-slate-200 font-display font-bold text-xs leading-tight text-center cursor-pointer transition-all">
+          <span class="block">Franela</span>
+          <span class="block font-mono-tech text-[9px] opacity-80 font-normal mt-0.5">mangas</span>
+        </button>
+        <button type="button" id="prenda-btn-franelilla" onclick="seleccionarPrendaModal('franelilla')" class="min-w-0 rounded-xl px-2 py-2.5 border border-white/15 bg-white/5 text-slate-200 font-display font-bold text-xs leading-tight text-center cursor-pointer transition-all">
+          <span class="block">Franelilla</span>
+          <span class="block font-mono-tech text-[9px] opacity-80 font-normal mt-0.5">olímpica</span>
+        </button>
+        <button type="button" id="prenda-btn-propia" onclick="seleccionarPrendaModal('propia')" class="min-w-0 rounded-xl px-2 py-2.5 border border-white/15 bg-white/5 text-slate-200 font-display font-bold text-xs leading-tight text-center cursor-pointer transition-all">
+          <span class="block">Mi ropa</span>
+          <span class="block font-mono-tech text-[9px] opacity-80 font-normal mt-0.5">de la selfie</span>
+        </button>
+      </div>
+      <a id="btn-descargar-prenda" href="img/franela_mangas_10k_real.jpg" download="Franela_Oficial_10K_RetoVirtualVzla.jpg" onclick="marcarPrendaGuardada()" class="hidden w-full bg-white/5 hover:bg-white/10 border border-[#00D2FF]/35 text-[#00D2FF] font-mono-tech text-[11px] font-bold py-2.5 px-3 rounded-xl flex items-center justify-center gap-2 transition-all">
+        <i class="fa-solid fa-shirt"></i>
+        <span id="btn-descargar-prenda-txt">Guardar foto de la franela (opcional)</span>
+      </a>
+    </div>
+
     <!-- PASOS GIGANTES Y CLAROS (3RA EDAD FRIENDLY) -->
     <div class="space-y-3 pt-1">
 
@@ -479,18 +504,22 @@ let atletaActual = {
   ciudad: "Venezuela",
   distancia: "10.00 KM",
   tiempo: "--:--",
-  ritmo: "--:-- /km"
+  ritmo: "--:-- /km",
+  prendaDefault: "propia"
 };
 
-// Imágenes oficiales que se inyectan como referencia (URL pública) en TODOS los prompts
+// Imágenes oficiales que se inyectan como referencia (URL pública) en los prompts
 const REFERENCIAS_OFICIALES = {
   medalla: "https://www.retovirtualvzla.com/img/medalla_real_10k.jpg",
   medallaFrente: "https://www.retovirtualvzla.com/img/medalla-frente.webp",
-  logo: "https://www.retovirtualvzla.com/img/RV_logo_oficial.webp"
+  logo: "https://www.retovirtualvzla.com/img/RV_logo_oficial.webp",
+  franela: "https://www.retovirtualvzla.com/img/franela_mangas_10k_real.jpg",
+  franelilla: "https://www.retovirtualvzla.com/img/franelilla_olimpica_10k_real.jpg"
 };
 
 let estiloModalActivo = null;
 let filtroActivo = 'todos';
+let prendaSeleccionada = 'propia';
 
 function cambiarFiltroEstilos(filtro) {
   filtroActivo = filtro;
@@ -599,9 +628,52 @@ function abrirModalEstilo(id) {
     guiaFoto.innerHTML = `<strong class="text-white block">2. Elige tu foto</strong>(tu selfie clara)`;
   }
 
+  // Preseleccionar automáticamente la prenda registrada del atleta
+  seleccionarPrendaModal(atletaActual.prendaDefault || 'propia');
+
   document.getElementById('modal-toast').classList.add('hidden');
   document.getElementById('modal-estilo').classList.remove('hidden');
   document.body.style.overflow = 'hidden';
+}
+
+function seleccionarPrendaModal(tipo) {
+  prendaSeleccionada = tipo;
+  const activo = "min-w-0 rounded-xl px-2 py-2.5 border border-[#00D2FF] bg-[#00D2FF] text-[#001438] font-display font-black text-xs leading-tight text-center cursor-pointer transition-all shadow-md";
+  const inactivo = "min-w-0 rounded-xl px-2 py-2.5 border border-white/15 bg-white/5 hover:bg-white/10 text-slate-200 font-display font-bold text-xs leading-tight text-center cursor-pointer transition-all";
+  document.getElementById('prenda-btn-franela').className = tipo === 'franela' ? activo : inactivo;
+  document.getElementById('prenda-btn-franelilla').className = tipo === 'franelilla' ? activo : inactivo;
+  document.getElementById('prenda-btn-propia').className = tipo === 'propia' ? activo : inactivo;
+
+  const btnPrenda = document.getElementById('btn-descargar-prenda');
+  const txtPrenda = document.getElementById('btn-descargar-prenda-txt');
+  if (tipo === 'franela') {
+    btnPrenda.href = 'img/franela_mangas_10k_real.jpg';
+    btnPrenda.download = 'Franela_Oficial_10K_RetoVirtualVzla.jpg';
+    txtPrenda.innerText = 'Guardar foto de la franela (para Gemini)';
+    btnPrenda.classList.remove('hidden');
+  } else if (tipo === 'franelilla') {
+    btnPrenda.href = 'img/franelilla_olimpica_10k_real.jpg';
+    btnPrenda.download = 'Franelilla_Oficial_10K_RetoVirtualVzla.jpg';
+    txtPrenda.innerText = 'Guardar foto de la franelilla (para Gemini)';
+    btnPrenda.classList.remove('hidden');
+  } else {
+    btnPrenda.classList.add('hidden');
+  }
+
+  // Reiniciar el botón Copiar para que el atleta vuelva a copiar si cambió de prenda
+  const btnCopiar = document.getElementById('btn-paso1-copiar');
+  if (btnCopiar) {
+    btnCopiar.className = "w-full bg-[#00D2FF] hover:bg-cyan-300 text-[#001438] font-display font-black text-base uppercase tracking-wide py-4 px-5 rounded-2xl shadow-lg cursor-pointer flex items-center justify-center gap-2.5 transition-all active:scale-[0.98]";
+    document.getElementById('btn-paso1-txt').innerText = "1. Copiar texto del estilo";
+  }
+}
+
+function marcarPrendaGuardada() {
+  const toast = document.getElementById('modal-toast');
+  const nombre = prendaSeleccionada === 'franelilla' ? 'franelilla' : 'franela';
+  toast.innerText = `✓ Guardando foto de la ${nombre} oficial en tu galería.`;
+  toast.classList.remove('hidden');
+  setTimeout(() => toast.classList.add('hidden'), 4000);
 }
 
 function cerrarModalEstilo() {
@@ -616,7 +688,7 @@ function marcarMedallaGuardada() {
   setTimeout(() => toast.classList.add('hidden'), 4500);
 }
 
-// Genera el Prompt en Inglés reemplazando variables (identidad/cuerpo natural + 9:16 + referencias fieles)
+// Genera el Prompt en Inglés reemplazando variables (identidad/cuerpo natural + prenda oficial + 9:16)
 function obtenerPromptFormateado() {
   if (!estiloModalActivo) return "";
   const tieneTiempo = atletaActual.tiempo && atletaActual.tiempo !== '--:--' && atletaActual.tiempo !== 'Por cargar';
@@ -628,10 +700,16 @@ function obtenerPromptFormateado() {
   p = p.replaceAll('{RITMO}', tieneTiempo ? atletaActual.ritmo : '10.00 KM');
   p = p.replaceAll('{CIUDAD}', atletaActual.ciudad);
   const reglaIdentidad = `CRITICAL IDENTITY RULE: Preserve 100% of the exact facial identity, facial structure, skin tone, hair, age, and natural exact body build and proportions of the person in the uploaded photo. Do NOT make the person thinner, heavier, or alter/distort their face in any way; keep them looking natural, authentic, and great just as they are. Vertical 9:16 full-screen format for Instagram Stories and WhatsApp Status. `;
+  let reglaPrenda = `Keep the exact running outfit the athlete is wearing in the uploaded photo. `;
+  if (prendaSeleccionada === 'franela') {
+    reglaPrenda = `OFFICIAL APPAREL RULE: Dress the athlete in the exact official Reto Virtual Vzla 10K short-sleeve running jersey shown in ${REFERENCIAS_OFICIALES.franela} (reproduce exact design, dark navy/cyan/magenta graphics, RV logo and patterns faithfully). `;
+  } else if (prendaSeleccionada === 'franelilla') {
+    reglaPrenda = `OFFICIAL APPAREL RULE: Dress the athlete in the exact official Reto Virtual Vzla 10K sleeveless Olympic running singlet shown in ${REFERENCIAS_OFICIALES.franelilla} (reproduce exact design, dark navy/cyan/magenta graphics, RV logo and patterns faithfully). `;
+  }
   const refPrefix = estiloModalActivo.usaMedalla
     ? `Official medal reference URL: ${REFERENCIAS_OFICIALES.medalla} — Official logo URL: ${REFERENCIAS_OFICIALES.logo} — `
     : `Official event logo URL (reproduce faithfully): ${REFERENCIAS_OFICIALES.logo} — `;
-  return reglaIdentidad + refPrefix + p;
+  return reglaIdentidad + reglaPrenda + refPrefix + p;
 }
 
 // Botón Paso 1: Copiar texto del estilo
@@ -707,6 +785,8 @@ async function identificarAtleta10K(silencioso = false) {
       const headers = parseCols(filas[0] || '');
       const idxSaldo = headers.findIndex(h => h.toLowerCase().includes('saldo'));
       const colSaldo = idxSaldo !== -1 ? idxSaldo : 13;
+      const idxTextil = headers.findIndex(h => h.toLowerCase().includes('textil'));
+      const colTextil = idxTextil !== -1 ? idxTextil : 14;
 
       let encontrado = null;
       for (let i = 1; i < filas.length; i++) {
@@ -716,6 +796,10 @@ async function identificarAtleta10K(silencioso = false) {
           const saldoRaw = (cols[colSaldo] || '').trim();
           const saldoNum = parseFloat(saldoRaw.replace(/[^0-9.]/g, '')) || 0;
           const esSolvente = saldoRaw === '' || saldoRaw.toUpperCase().includes('SOLVENTE') || saldoNum <= 0;
+          const textilRaw = (cols[colTextil] || '').toLowerCase();
+          let prendaDefault = 'propia';
+          if (textilRaw.includes('franelilla')) prendaDefault = 'franelilla';
+          else if (textilRaw.includes('franela')) prendaDefault = 'franela';
           encontrado = {
             dorsal: (cols[0] || '001').padStart(3, '0'),
             cedula: ci,
@@ -723,7 +807,8 @@ async function identificarAtleta10K(silencioso = false) {
             estado: cols[5] || '',
             ciudad: cols[6] || 'Venezuela',
             esSolvente,
-            saldo: esSolvente ? 0 : saldoNum
+            saldo: esSolvente ? 0 : saldoNum,
+            prendaDefault
           };
           break;
         }
@@ -743,6 +828,7 @@ async function identificarAtleta10K(silencioso = false) {
         atletaActual.nombre = encontrado.nombre;
         atletaActual.dorsal = encontrado.dorsal;
         atletaActual.ciudad = encontrado.ciudad ? `${encontrado.ciudad}, ${encontrado.estado}` : encontrado.estado;
+        atletaActual.prendaDefault = encontrado.prendaDefault;
         atletaActual.tiempo = 'Por cargar';
         atletaActual.ritmo = '10K Oficial';
 

@@ -63,6 +63,24 @@
     word-break: normal;
   }
 
+  .vip-pass-card {
+    background: linear-gradient(145deg, rgba(11, 20, 42, 0.96) 0%, rgba(6, 10, 22, 0.98) 65%, rgba(18, 12, 34, 0.95) 100%);
+    border-top: 1px solid rgba(0, 210, 255, 0.45);
+    border-left: 1px solid rgba(255, 255, 255, 0.12);
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: 0 24px 55px rgba(0, 0, 0, 0.6), 0 0 40px rgba(0, 210, 255, 0.08);
+    position: relative;
+    overflow: hidden;
+  }
+  .vip-pass-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(125deg, rgba(0, 210, 255, 0.08) 0%, transparent 38%, rgba(255, 0, 122, 0.05) 100%);
+    pointer-events: none;
+  }
+
   @keyframes pulseSlow {
     0%, 100% { opacity: 0.3; }
     50% { opacity: 0.8; }
@@ -124,57 +142,134 @@
 
 <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-7">
 
-  <!-- Credencial Automática del Atleta -->
-  <section class="specular-card rounded-3xl p-4 sm:p-6">
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+  <!-- PLUS 1: Credencial Pase VIP Exclusivo + Barra de 3 Checks Reales -->
+  <section class="vip-pass-card rounded-3xl p-4 sm:p-6 space-y-4">
+    <div class="relative z-10 flex items-center justify-between gap-2 border-b border-white/10 pb-3">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-glow"></span>
+        <span class="font-mono-tech text-[10px] sm:text-[11px] font-extrabold tracking-[0.2em] text-[#00D2FF] uppercase">PASE VIP FINISHER · 10K</span>
+      </div>
+      <span id="cred-estado-badge" class="font-mono-tech text-[9px] sm:text-[10px] px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/35 font-bold uppercase">
+        ● ACCESO ACTIVO
+      </span>
+    </div>
+
+    <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
       <div class="flex items-center gap-3.5 sm:gap-4">
-        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#00D2FF]/15 border border-[#00D2FF]/40 flex flex-col items-center justify-center shrink-0">
-          <span class="font-mono-tech text-[8px] text-[#00D2FF] uppercase font-bold">DORSAL</span>
-          <span id="cred-dorsal" class="font-mono-tech font-black text-lg sm:text-xl text-white leading-none">#---</span>
+        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-[#00D2FF]/20 to-[#001438] border border-[#00D2FF]/45 flex flex-col items-center justify-center shrink-0 shadow-[0_0_20px_rgba(0,210,255,0.18)]">
+          <span class="font-mono-tech text-[8px] text-[#00D2FF] uppercase font-bold tracking-wider">DORSAL</span>
+          <span id="cred-dorsal" class="font-mono-tech font-black text-xl sm:text-2xl text-white leading-none mt-0.5">#---</span>
         </div>
         <div class="min-w-0">
-          <div class="flex flex-wrap items-center gap-2 mb-0.5">
-            <span id="cred-estado-badge" class="font-mono-tech text-[9px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 font-bold uppercase">
-              ● PERFIL CARGADO
-            </span>
-            <span id="cred-cedula" class="font-mono-tech text-[11px] text-slate-400">C.I. ---</span>
-          </div>
-          <h1 id="cred-nombre" class="font-display font-black text-lg sm:text-2xl uppercase italic text-white truncate">
+          <span id="cred-cedula" class="font-mono-tech text-[11px] text-slate-400">C.I. ---</span>
+          <h1 id="cred-nombre" class="font-display font-black text-lg sm:text-2xl uppercase italic text-white truncate leading-tight">
             ATLETA 10K
           </h1>
-          <p id="cred-ubicacion" class="font-mono-tech text-[11px] sm:text-xs text-[#00D2FF] truncate">
+          <p id="cred-ubicacion" class="font-mono-tech text-[11px] sm:text-xs text-[#00D2FF] truncate mt-0.5">
             Edición Especial 10K
           </p>
         </div>
       </div>
 
       <!-- Métricas detectadas automáticamente -->
-      <div class="grid grid-cols-3 gap-2.5 md:w-auto w-full border-t md:border-t-0 pt-3.5 md:pt-0 border-white/10">
-        <div class="bg-white/5 border border-white/10 rounded-2xl px-3 py-2 text-center">
+      <div class="grid grid-cols-3 gap-2 sm:gap-2.5 md:w-auto w-full border-t md:border-t-0 pt-3.5 md:pt-0 border-white/10">
+        <div class="bg-white/5 border border-white/10 rounded-2xl px-3 py-2.5 text-center">
           <span class="block font-mono-tech text-[9px] text-slate-400 uppercase">Distancia</span>
           <span id="cred-distancia" class="font-mono-tech font-extrabold text-xs sm:text-sm text-white">10.00 KM</span>
         </div>
-        <div class="bg-white/5 border border-white/10 rounded-2xl px-3 py-2 text-center">
-          <span class="block font-mono-tech text-[9px] text-slate-400 uppercase">Tiempo Oficial</span>
+        <div class="bg-white/5 border border-white/10 rounded-2xl px-3 py-2.5 text-center">
+          <span class="block font-mono-tech text-[9px] text-slate-400 uppercase">Tiempo</span>
           <span id="cred-tiempo" class="font-mono-tech font-extrabold text-xs sm:text-sm text-[#00D2FF]">--:--</span>
         </div>
-        <div class="bg-white/5 border border-white/10 rounded-2xl px-3 py-2 text-center">
+        <div class="bg-white/5 border border-white/10 rounded-2xl px-3 py-2.5 text-center">
           <span class="block font-mono-tech text-[9px] text-slate-400 uppercase">Ritmo</span>
           <span id="cred-ritmo" class="font-mono-tech font-extrabold text-xs sm:text-sm text-emerald-400">--:-- /km</span>
         </div>
       </div>
     </div>
+
+    <!-- Barra de 3 Checks Reales -->
+    <div class="relative z-10 grid grid-cols-3 gap-2 pt-3 border-t border-white/10">
+      <div class="flex items-center justify-center gap-1.5 bg-emerald-500/10 border border-emerald-500/25 rounded-xl py-2 px-2">
+        <span class="text-emerald-400 font-black text-xs">✓</span>
+        <span class="font-mono-tech text-[10px] sm:text-[11px] font-bold text-emerald-300 truncate">Inscrito</span>
+      </div>
+      <div class="flex items-center justify-center gap-1.5 bg-emerald-500/10 border border-emerald-500/25 rounded-xl py-2 px-2">
+        <span class="text-emerald-400 font-black text-xs">✓</span>
+        <span class="font-mono-tech text-[10px] sm:text-[11px] font-bold text-emerald-300 truncate">Solvente</span>
+      </div>
+      <div id="vip-check-evidencia" class="flex items-center justify-center gap-1.5 bg-amber-500/10 border border-amber-500/30 rounded-xl py-2 px-2">
+        <a href="evidencias2.html" class="font-mono-tech text-[10px] sm:text-[11px] font-bold text-amber-300 hover:text-amber-200 truncate">Por cargar →</a>
+      </div>
+    </div>
   </section>
 
-  <!-- Encabezado de la Galería -->
-  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-white/10 pb-3.5">
-    <div>
-      <span class="font-mono-tech text-[10px] text-[#00D2FF] font-bold uppercase tracking-widest">CATÁLOGO VIRAL FINISHER</span>
-      <h2 class="font-display font-black text-xl sm:text-3xl uppercase italic text-white">
-        Elige tu Estilo de Celebración
-      </h2>
+  <!-- PLUS 2: Bloque visual "De tu selfie → a tu foto 10K en 15 segundos" -->
+  <section class="specular-card rounded-3xl p-4 sm:p-5">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+      <div class="md:col-span-6 space-y-2">
+        <span class="font-mono-tech text-[10px] text-[#00D2FF] font-bold uppercase tracking-widest">Así funciona · Gratis</span>
+        <h2 class="font-display font-black text-lg sm:text-xl uppercase italic text-white leading-tight">
+          De tu selfie a tu foto 10K en 15 segundos
+        </h2>
+        <p class="editorial-p text-xs sm:text-sm text-slate-300 leading-relaxed">
+          No necesitas saber de diseño ni pagar aplicaciones. Eliges un estilo abajo, tocas copiar, subes tu selfie en Gemini y listo: sale en formato historia (9:16) con tu rostro natural y tu dorsal real.
+        </p>
+        <div class="pt-1">
+          <button onclick="abrirModalEstilo('01')" class="bg-[#00D2FF] hover:bg-cyan-300 text-[#001438] font-display font-black text-xs uppercase tracking-wider px-5 py-3 rounded-xl cursor-pointer transition-all inline-flex items-center gap-2">
+            Probar el #01 ahora →
+          </button>
+        </div>
+      </div>
+
+      <div class="md:col-span-6 flex items-center justify-center gap-2.5 sm:gap-4">
+        <!-- Miniatura: Tu selfie normal -->
+        <div class="w-28 sm:w-32 aspect-[9/16] max-h-44 rounded-2xl bg-[#05070c] border border-dashed border-white/25 flex flex-col items-center justify-center text-center p-2.5 shrink-0">
+          <div class="w-11 h-11 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-slate-300 text-lg mb-2">
+            <i class="fa-solid fa-camera"></i>
+          </div>
+          <span class="font-display font-bold text-[11px] text-white leading-tight">Tu selfie normal</span>
+          <span class="font-mono-tech text-[9px] text-slate-400 mt-1">desde tu galería</span>
+        </div>
+
+        <div class="w-8 h-8 rounded-full bg-[#00D2FF]/15 border border-[#00D2FF]/40 flex items-center justify-center text-[#00D2FF] font-black text-sm shrink-0">
+          →
+        </div>
+
+        <!-- Miniatura: Resultado 9:16 -->
+        <div onclick="abrirModalEstilo('01')" class="relative w-28 sm:w-32 aspect-[9/16] max-h-44 rounded-2xl overflow-hidden border border-[#00D2FF]/50 shadow-[0_0_24px_rgba(0,210,255,0.2)] cursor-pointer group shrink-0">
+          <img src="img/estudio/estilo_01.jpg?v=3" alt="Ejemplo foto 10K" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <span class="absolute bottom-1.5 inset-x-1.5 text-center font-mono-tech text-[8px] font-bold px-1.5 py-0.5 rounded-md bg-black/80 text-[#00D2FF] border border-[#00D2FF]/35">
+            9:16 · Historia
+          </span>
+        </div>
+      </div>
     </div>
-    <span class="font-mono-tech text-xs text-slate-400">[ 10 ESTILOS ARTÍSTICOS ]</span>
+  </section>
+
+  <!-- Encabezado de la Galería + PLUS 3: Filtros táctiles grandes -->
+  <div class="space-y-4 border-b border-white/10 pb-4">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+      <div>
+        <span class="font-mono-tech text-[10px] text-[#00D2FF] font-bold uppercase tracking-widest">CATÁLOGO VIRAL FINISHER · 9:16</span>
+        <h2 class="font-display font-black text-xl sm:text-3xl uppercase italic text-white">
+          Elige tu Estilo de Celebración
+        </h2>
+      </div>
+      <span id="contador-estilos" class="font-mono-tech text-xs text-slate-400">[ 10 ESTILOS ARTÍSTICOS ]</span>
+    </div>
+
+    <div class="flex flex-wrap gap-2">
+      <button id="filtro-todos" onclick="cambiarFiltroEstilos('todos')" class="px-4 py-2.5 rounded-xl bg-[#00D2FF] text-[#001438] font-display font-black text-xs uppercase tracking-wider cursor-pointer transition-all">
+        Todos (10)
+      </button>
+      <button id="filtro-medalla" onclick="cambiarFiltroEstilos('medalla')" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 border border-white/15 font-display font-bold text-xs uppercase tracking-wider cursor-pointer transition-all">
+        Con Medalla 10K (3)
+      </button>
+      <button id="filtro-ruta" onclick="cambiarFiltroEstilos('ruta')" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 border border-white/15 font-display font-bold text-xs uppercase tracking-wider cursor-pointer transition-all">
+        Ruta y Acción (7)
+      </button>
+    </div>
   </div>
 
   <!-- Galería Visual Mobile-First -->
@@ -288,6 +383,7 @@ const ESTILOS_CATALOGO = [
     titulo: "Medalla Monumental Edición 10K",
     ratio: "9:16",
     usaMedalla: true,
+    favorito: true,
     img: "img/estudio/estilo_01.jpg?v=3",
     desc: "Posando junto a una escultura gigante de nuestra Medalla 3D 10K en un estudio azul profundo.",
     prompt: `Use the uploaded physical marathon medal photo (exact rectangular die-cast gold shield shape with top royal-blue ribbon slot, embossed Rafael Urdaneta Maracaibo bridge, Médanos sand dunes, Angel Falls waterfall with orange sun, vertical black 3D 10K, and breaking cyan ocean wave with 2026 at the base) as the exact 3D sculpture reference. Avant-garde luxury sports editorial fashion advertising. In a burnt deep midnight-blue studio with a glossy dark reflective mirror floor, the monumental giant 3D medal sculpture stands upright. The athlete from the uploaded person reference photo stands confidently with hands on hips beside the giant medal wearing dark athletic gear with the official RV logo. Massive clean white typography behind reads "RETO VIRTUAL VENEZUELA". Cinematic studio rim lighting, floor reflections, 8k, ultra-pure composition, 9:16 vertical format (Instagram Stories / WhatsApp Status).`
@@ -306,6 +402,7 @@ const ESTILOS_CATALOGO = [
     titulo: "Sentado en Escultura RUN",
     ratio: "9:16",
     usaMedalla: true,
+    favorito: true,
     img: "img/estudio/estilo_05.jpg?v=3",
     desc: "Sentado sobre nuestra medalla monumental en estudio verde oliva con la palabra RUN gigante detrás.",
     prompt: `Use the uploaded physical marathon medal photo (exact rectangular die-cast gold shield shape with top royal-blue ribbon slot, embossed Rafael Urdaneta Maracaibo bridge, Médanos sand dunes, Angel Falls waterfall with orange sun, vertical black 3D 10K, and breaking cyan ocean wave with 2026 at the base) as the exact 3D sculpture reference. Avant-garde luxury sports editorial fashion advertising. Inside a burnt deep olive emerald green studio with a glossy dark reflective floor, the athlete from the uploaded person reference photo casually seated on top of the monumental giant 3D sculpture of the medal wearing running outfit with race bib #{DORSAL} and official RV logo. Behind them, massive bold three-dimensional sculpted letters spelling "RUN". Subtle clean branding "RETO VIRTUAL VZLA 10K". Dramatic luxury editorial lighting, floor reflections, 8k, 9:16 vertical format (Instagram Stories / WhatsApp Status).`
@@ -393,19 +490,42 @@ const REFERENCIAS_OFICIALES = {
 };
 
 let estiloModalActivo = null;
+let filtroActivo = 'todos';
 
-// Construye la galería visual (10 estilos)
-function renderGaleria() {
+function cambiarFiltroEstilos(filtro) {
+  filtroActivo = filtro;
+  const activos = "px-4 py-2.5 rounded-xl bg-[#00D2FF] text-[#001438] font-display font-black text-xs uppercase tracking-wider cursor-pointer transition-all";
+  const inactivos = "px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 border border-white/15 font-display font-bold text-xs uppercase tracking-wider cursor-pointer transition-all";
+  document.getElementById('filtro-todos').className = filtro === 'todos' ? activos : inactivos;
+  document.getElementById('filtro-medalla').className = filtro === 'medalla' ? activos : inactivos;
+  document.getElementById('filtro-ruta').className = filtro === 'ruta' ? activos : inactivos;
+  renderGaleria(filtro);
+}
+
+// Construye la galería visual con filtros táctiles y sello Favorito
+function renderGaleria(filtro = 'todos') {
   const grid = document.getElementById('grid-estilos');
   if (!grid) return;
   grid.innerHTML = '';
 
-  ESTILOS_CATALOGO.forEach(est => {
+  const lista = ESTILOS_CATALOGO.filter(est => {
+    if (filtro === 'medalla') return est.usaMedalla === true;
+    if (filtro === 'ruta') return !est.usaMedalla;
+    return true;
+  });
+
+  const contador = document.getElementById('contador-estilos');
+  if (contador) contador.innerText = `[ ${lista.length} ${lista.length === 1 ? 'ESTILO' : 'ESTILOS'} ]`;
+
+  lista.forEach(est => {
     const card = document.createElement('div');
     card.className = "gallery-card specular-card rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col justify-between cursor-pointer group";
     card.onclick = () => abrirModalEstilo(est.id);
     const badgeMedalla = est.usaMedalla
       ? `<span class="absolute bottom-2.5 left-2.5 font-mono-tech text-[9px] font-bold px-2 py-0.5 rounded-md bg-amber-400/90 text-[#1a1100]"><i class="fa-solid fa-medal mr-1"></i>Medalla 10K</span>`
+      : '';
+    const badgeFavorito = est.favorito
+      ? `<span class="absolute bottom-2.5 right-2.5 font-mono-tech text-[9px] font-bold px-2 py-0.5 rounded-md bg-[#FF007A]/90 text-white shadow-lg">★ Favorito</span>`
       : '';
     card.innerHTML = `
       <div>
@@ -419,6 +539,7 @@ function renderGaleria() {
             ${est.ratio}
           </span>
           ${badgeMedalla}
+          ${badgeFavorito}
         </div>
         <div class="p-3 sm:p-4 pb-1.5">
           <h3 class="font-display font-black text-xs sm:text-sm uppercase text-white group-hover:text-[#00D2FF] transition-colors mb-1 leading-snug">
@@ -645,6 +766,16 @@ async function identificarAtleta10K(silencioso = false) {
         document.getElementById('cred-tiempo').innerText = atletaActual.tiempo;
         document.getElementById('cred-ritmo').innerText = atletaActual.ritmo;
         document.getElementById('cred-estado-badge').innerText = "● ATLETA 10K SOLVENTE";
+        const checkEv = document.getElementById('vip-check-evidencia');
+        if (checkEv) {
+          if (atletaActual.tiempo && atletaActual.tiempo !== 'Por cargar' && atletaActual.tiempo !== '--:--') {
+            checkEv.className = "flex items-center justify-center gap-1.5 bg-emerald-500/10 border border-emerald-500/25 rounded-xl py-2 px-2";
+            checkEv.innerHTML = `<span class="text-emerald-400 font-black text-xs">✓</span><span class="font-mono-tech text-[10px] sm:text-[11px] font-bold text-emerald-300 truncate">Tiempo listo</span>`;
+          } else {
+            checkEv.className = "flex items-center justify-center gap-1.5 bg-amber-500/10 border border-amber-500/30 rounded-xl py-2 px-2";
+            checkEv.innerHTML = `<a href="evidencias2.html" class="font-mono-tech text-[10px] sm:text-[11px] font-bold text-amber-300 hover:text-amber-200 truncate">Por cargar →</a>`;
+          }
+        }
         sessionStorage.setItem('rv_estudio_ci', ci);
         resultado = { ok: true, motivo: 'ok', nombre: encontrado.nombre, saldo: 0 };
       } else if (!silencioso) {

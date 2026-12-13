@@ -171,35 +171,35 @@
         </div>
       </div>
 
-      <!-- Métricas detectadas automáticamente -->
-      <div class="grid grid-cols-3 gap-2 sm:gap-2.5 md:w-auto w-full border-t md:border-t-0 pt-3.5 md:pt-0 border-white/10">
-        <div class="bg-white/5 border border-white/10 rounded-2xl px-3 py-2.5 text-center">
-          <span class="block font-mono-tech text-[9px] text-slate-400 uppercase">Distancia</span>
+      <!-- Métricas detectadas automáticamente (líneas editoriales de 1px, sin cajitas) -->
+      <div class="grid grid-cols-3 divide-x divide-white/10 md:w-auto w-full border-t md:border-t-0 md:border-l pt-3.5 md:pt-0 md:pl-5 border-white/10">
+        <div class="px-3 py-1 text-center md:text-left">
+          <span class="block font-mono-tech text-[9px] text-slate-400 uppercase tracking-wider">Distancia</span>
           <span id="cred-distancia" class="font-mono-tech font-extrabold text-xs sm:text-sm text-white">10.00 KM</span>
         </div>
-        <div class="bg-white/5 border border-white/10 rounded-2xl px-3 py-2.5 text-center">
-          <span class="block font-mono-tech text-[9px] text-slate-400 uppercase">Tiempo</span>
+        <div class="px-3 py-1 text-center md:text-left">
+          <span class="block font-mono-tech text-[9px] text-slate-400 uppercase tracking-wider">Tiempo</span>
           <span id="cred-tiempo" class="font-mono-tech font-extrabold text-xs sm:text-sm text-[#00D2FF]">--:--</span>
         </div>
-        <div class="bg-white/5 border border-white/10 rounded-2xl px-3 py-2.5 text-center">
-          <span class="block font-mono-tech text-[9px] text-slate-400 uppercase">Ritmo</span>
+        <div class="px-3 py-1 text-center md:text-left">
+          <span class="block font-mono-tech text-[9px] text-slate-400 uppercase tracking-wider">Ritmo</span>
           <span id="cred-ritmo" class="font-mono-tech font-extrabold text-xs sm:text-sm text-emerald-400">--:-- /km</span>
         </div>
       </div>
     </div>
 
-    <!-- Barra de 3 Checks Reales -->
-    <div class="relative z-10 grid grid-cols-3 gap-2 pt-3 border-t border-white/10">
-      <div class="flex items-center justify-center gap-1.5 bg-emerald-500/10 border border-emerald-500/25 rounded-xl py-2 px-2">
+    <!-- Barra editorial de 3 Checks Reales (sin cajitas repetidas) -->
+    <div class="relative z-10 grid grid-cols-3 divide-x divide-white/10 pt-3.5 border-t border-white/10">
+      <div class="flex items-center justify-center gap-1.5 px-2 py-0.5">
         <span class="text-emerald-400 font-black text-xs">✓</span>
-        <span class="font-mono-tech text-[10px] sm:text-[11px] font-bold text-emerald-300 truncate">Inscrito</span>
+        <span class="font-mono-tech text-[10px] sm:text-[11px] font-bold text-slate-200 uppercase tracking-wide truncate">Inscrito</span>
       </div>
-      <div class="flex items-center justify-center gap-1.5 bg-emerald-500/10 border border-emerald-500/25 rounded-xl py-2 px-2">
+      <div class="flex items-center justify-center gap-1.5 px-2 py-0.5">
         <span class="text-emerald-400 font-black text-xs">✓</span>
-        <span class="font-mono-tech text-[10px] sm:text-[11px] font-bold text-emerald-300 truncate">Solvente</span>
+        <span class="font-mono-tech text-[10px] sm:text-[11px] font-bold text-slate-200 uppercase tracking-wide truncate">Solvente</span>
       </div>
-      <div id="vip-check-evidencia" class="flex items-center justify-center gap-1.5 bg-amber-500/10 border border-amber-500/30 rounded-xl py-2 px-2">
-        <a href="evidencias2.html" class="font-mono-tech text-[10px] sm:text-[11px] font-bold text-amber-300 hover:text-amber-200 truncate">Por cargar →</a>
+      <div id="vip-check-evidencia" class="flex items-center justify-center gap-1.5 px-2 py-0.5">
+        <a href="evidencias2.html" class="font-mono-tech text-[10px] sm:text-[11px] font-bold text-amber-300 hover:text-amber-200 uppercase tracking-wide truncate">Por cargar →</a>
       </div>
     </div>
   </section>
@@ -276,6 +276,16 @@
   <section id="grid-estilos" class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5 sm:gap-6">
     <!-- Renderizado dinámico de estilos -->
   </section>
+
+  <!-- Sello editorial Grow Studio -->
+  <footer class="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+    <p class="font-mono-tech text-[10px] sm:text-[11px] tracking-widest uppercase text-slate-400">
+      Experiencia digital diseñada y desarrollada por <strong class="text-white">Grow Studio</strong>
+    </p>
+    <p class="font-mono-tech text-[10px] text-slate-500 uppercase tracking-wider">
+      Reto Virtual Venezuela · Edición Especial 10K
+    </p>
+  </footer>
 
 </main>
 
@@ -359,31 +369,33 @@
       ¡Listo! Texto copiado. Ahora sigue el siguiente paso.
     </div>
 
-    <!-- MINI-GUÍA VISUAL CON DIBUJITOS (4 CUADROS GRANDES) -->
-    <div class="bg-[#05070c] border border-white/10 rounded-2xl p-4 space-y-3">
-      <div class="flex items-center gap-2">
-        <i class="fa-solid fa-circle-info text-[#00D2FF] text-base"></i>
-        <h4 class="font-display font-black text-sm uppercase text-white">¿Cómo hacerlo en Gemini? (Súper fácil)</h4>
-      </div>
-      <div class="grid grid-cols-2 gap-2.5">
-        <div class="bg-white/5 border border-white/10 rounded-xl p-3 text-center space-y-1.5">
-          <div class="w-10 h-10 mx-auto rounded-full bg-[#00D2FF]/15 border border-[#00D2FF]/40 flex items-center justify-center text-[#00D2FF] text-lg font-black">+</div>
-          <p class="text-xs text-slate-200 leading-snug" style="text-align:center"><strong class="text-white block">1. Toca el "+"</strong>o el ícono de foto</p>
-        </div>
-        <div class="bg-white/5 border border-white/10 rounded-xl p-3 text-center space-y-1.5">
-          <div class="w-10 h-10 mx-auto rounded-full bg-amber-400/15 border border-amber-400/40 flex items-center justify-center text-amber-300 text-lg"><i class="fa-solid fa-image"></i></div>
-          <p id="guia-foto-txt" class="text-xs text-slate-200 leading-snug" style="text-align:center"><strong class="text-white block">2. Elige tu foto</strong>(tu selfie clara)</p>
-        </div>
-        <div class="bg-white/5 border border-white/10 rounded-xl p-3 text-center space-y-1.5">
-          <div class="w-10 h-10 mx-auto rounded-full bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-emerald-300 text-lg"><i class="fa-solid fa-paste"></i></div>
-          <p class="text-xs text-slate-200 leading-snug" style="text-align:center"><strong class="text-white block">3. Pega el texto</strong>mantén pulsado y Pegar</p>
-        </div>
-        <div class="bg-white/5 border border-white/10 rounded-xl p-3 text-center space-y-1.5">
-          <div class="w-10 h-10 mx-auto rounded-full bg-[#FF007A]/15 border border-[#FF007A]/40 flex items-center justify-center text-[#FF007A] text-lg"><i class="fa-solid fa-paper-plane"></i></div>
-          <p class="text-xs text-slate-200 leading-snug" style="text-align:center"><strong class="text-white block">4. Toca Enviar</strong>en segundos sale tu foto</p>
-        </div>
-      </div>
+    <!-- Guía editorial limpia (numerada, líneas de 1px, cero cajitas) -->
+    <div class="pt-2 border-t border-white/10 space-y-2.5">
+      <h4 class="font-mono-tech text-[11px] font-bold uppercase tracking-widest text-[#00D2FF]">Cómo hacerlo en Gemini · 4 pasos</h4>
+      <ol class="divide-y divide-white/10">
+        <li class="flex items-baseline gap-3 py-2.5">
+          <span class="font-mono-tech text-xs font-extrabold text-[#00D2FF] shrink-0">01</span>
+          <p class="text-sm text-slate-200 leading-snug"><strong class="text-white">Toca el "+"</strong> o el ícono de foto dentro de Gemini.</p>
+        </li>
+        <li class="flex items-baseline gap-3 py-2.5">
+          <span class="font-mono-tech text-xs font-extrabold text-[#00D2FF] shrink-0">02</span>
+          <p id="guia-foto-txt" class="text-sm text-slate-200 leading-snug"><strong class="text-white">Elige tu selfie clara</strong> desde tu galería.</p>
+        </li>
+        <li class="flex items-baseline gap-3 py-2.5">
+          <span class="font-mono-tech text-xs font-extrabold text-[#00D2FF] shrink-0">03</span>
+          <p class="text-sm text-slate-200 leading-snug"><strong class="text-white">Pega el texto</strong> (mantén pulsado donde se escribe y toca Pegar).</p>
+        </li>
+        <li class="flex items-baseline gap-3 py-2.5">
+          <span class="font-mono-tech text-xs font-extrabold text-[#00D2FF] shrink-0">04</span>
+          <p class="text-sm text-slate-200 leading-snug"><strong class="text-white">Toca Enviar</strong> y en pocos segundos sale tu foto 9:16 lista.</p>
+        </li>
+      </ol>
     </div>
+
+    <!-- Aviso honesto sobre errores de la IA -->
+    <p class="editorial-p text-[11px] text-slate-400 leading-relaxed pt-3 border-t border-white/10">
+      <strong class="text-slate-300">Nota:</strong> las imágenes son creadas por Inteligencia Artificial (Gemini / ChatGPT) y ocasionalmente pueden variar algún rasgo del rostro, los ojos o algún detalle. Si no te convence al primer intento, toca generar de nuevo o prueba con una selfie con buena luz.
+    </p>
 
   </div>
 </div>
@@ -610,7 +622,7 @@ function abrirModalEstilo(id) {
     pillMedalla.classList.add('hidden');
   }
   txtPaso3.innerText = "2. Abrir Gemini (Gratis) →";
-  guiaFoto.innerHTML = `<strong class="text-white block">2. Elige tu foto</strong>(tu selfie clara)`;
+  guiaFoto.innerHTML = `<strong class="text-white">Elige tu selfie clara</strong> desde tu galería.`;
 
   // Preseleccionar automáticamente la prenda registrada del atleta
   seleccionarPrendaModal(atletaActual.prendaDefault || 'propia');
@@ -806,11 +818,11 @@ async function identificarAtleta10K(silencioso = false) {
         const checkEv = document.getElementById('vip-check-evidencia');
         if (checkEv) {
           if (atletaActual.tiempo && atletaActual.tiempo !== 'Por cargar' && atletaActual.tiempo !== '--:--') {
-            checkEv.className = "flex items-center justify-center gap-1.5 bg-emerald-500/10 border border-emerald-500/25 rounded-xl py-2 px-2";
-            checkEv.innerHTML = `<span class="text-emerald-400 font-black text-xs">✓</span><span class="font-mono-tech text-[10px] sm:text-[11px] font-bold text-emerald-300 truncate">Tiempo listo</span>`;
+            checkEv.className = "flex items-center justify-center gap-1.5 px-2 py-0.5";
+            checkEv.innerHTML = `<span class="text-emerald-400 font-black text-xs">✓</span><span class="font-mono-tech text-[10px] sm:text-[11px] font-bold text-slate-200 uppercase tracking-wide truncate">Tiempo listo</span>`;
           } else {
-            checkEv.className = "flex items-center justify-center gap-1.5 bg-amber-500/10 border border-amber-500/30 rounded-xl py-2 px-2";
-            checkEv.innerHTML = `<a href="evidencias2.html" class="font-mono-tech text-[10px] sm:text-[11px] font-bold text-amber-300 hover:text-amber-200 truncate">Por cargar →</a>`;
+            checkEv.className = "flex items-center justify-center gap-1.5 px-2 py-0.5";
+            checkEv.innerHTML = `<a href="evidencias2.html" class="font-mono-tech text-[10px] sm:text-[11px] font-bold text-amber-300 hover:text-amber-200 uppercase tracking-wide truncate">Por cargar →</a>`;
           }
         }
         sessionStorage.setItem('rv_estudio_ci', ci);

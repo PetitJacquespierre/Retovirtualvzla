@@ -441,7 +441,7 @@ const ESTILOS_CATALOGO = [
     usaMedalla: false,
     img: "img/estudio/estilo_06.jpg?v=3",
     desc: "Tu número de dorsal oficial gigante al fondo con tu distancia, ritmo, tiempo y firma personalizada.",
-    prompt: `Cinematic vertical sports poster of the athlete "{NOMBRE_ATLETA}", dramatic double exposure composition, giant black and white close-up headshot profile in the background, smaller full-body running action shot in the foreground wearing dark athletic outfit with the official RV logo and race bib in selective cyan/magenta color, minimal light grey textured paper background, large faded giant number "{DORSAL}" in the background behind the athlete, clean editorial stats block reading "{NOMBRE_ATLETA}", "RUNNER", "DISTANCE {DISTANCIA}", "PACE {RITMO}", "TIME {TIEMPO}", subtle large signature "{NOMBRE_ATLETA}", bottom right official RV logo and "RETO VIRTUAL VZLA 10K", 9:16 vertical format (Instagram Stories / WhatsApp Status).`
+    prompt: `Cinematic vertical sports poster of the athlete "{NOMBRE_ATLETA}", dramatic double exposure composition, giant black and white close-up headshot profile in the background, smaller full-body running action shot in the foreground wearing dark athletic outfit with the official RV logo and race bib in selective cyan/magenta color, minimal light grey textured paper background, large faded giant number "{DORSAL}" in the background behind the athlete, clean editorial stats block reading "{NOMBRE_ATLETA}", "RUNNER", "DISTANCE {DISTANCIA}", "PACE {RITMO}", "TIME {TIEMPO}", subtle large signature "{NOMBRE_ATLETA}", bottom right place the EXACT official logo from https://www.retovirtualvzla.com/img/RV_logo_oficial.webp (reproduce its exact electric cyan/magenta/blue RV runner emblem faithfully, do NOT invent a black shield or different badge) alongside "RETO VIRTUAL VZLA 10K", 9:16 vertical format (Instagram Stories / WhatsApp Status).`
   },
   {
     id: "07",
@@ -673,8 +673,8 @@ function obtenerPromptFormateado() {
   }
   const reglaZapatos = `SHOES RULE: Check if the athlete's running shoes are visible in the uploaded photo. If visible, reproduce those exact running shoes faithfully throughout the scene (including any giant shoe element). If the uploaded photo is cropped and the shoes are not visible, default to modern athletic running shoes in deep navy, electric cyan (#00D2FF), and vibrant magenta (#FF007A) matching the Reto Virtual Vzla 10K style. `;
   const refPrefix = estiloModalActivo.usaMedalla
-    ? `Official medal reference URL: ${REFERENCIAS_OFICIALES.medalla} — Official logo URL: ${REFERENCIAS_OFICIALES.logo} — `
-    : `Official event logo URL (reproduce faithfully): ${REFERENCIAS_OFICIALES.logo} — `;
+    ? `Official medal reference URL: ${REFERENCIAS_OFICIALES.medalla} — Official logo URL (reproduce faithfully, do NOT invent a different logo or shield): ${REFERENCIAS_OFICIALES.logo} — `
+    : `Official event logo URL (reproduce faithfully, do NOT invent a different logo or shield): ${REFERENCIAS_OFICIALES.logo} — `;
   return reglaIdentidad + reglaPrenda + reglaZapatos + refPrefix + p;
 }
 

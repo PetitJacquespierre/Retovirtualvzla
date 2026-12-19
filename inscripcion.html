@@ -480,18 +480,18 @@
                     <div class="flex flex-col gap-2">
                         <label class="text-[10px] font-bold uppercase text-slate-400">Modalidad / Kit 10K <span class="req">*</span></label>
                         <select id="tipoTextil10k" onchange="cambiarTipoKit10k()" class="bg-white border rounded-xl px-4 py-3 font-bold text-sm text-[#001E50]">
-                            <option value="Solo Medalla" selected>Solo Medalla de Metal 3D + Dorsal ($25.00)</option>
-                            <option value="Franelilla Oscura" disabled class="text-slate-400 bg-slate-100">🔒 Kit Completo + Franelilla Olímpica ($35.00) — [CONFECCIÓN CERRADA]</option>
-                            <option value="Franela Oscura">🔥 Kit Completo + Franela con Mangas Caballero Talla XL ($40.00) — [ÚLTIMA EN STOCK]</option>
+                            <option value="Solo Medalla" selected>Solo Medalla de Metal 3D + Dorsal Digital ($25.00)</option>
+                            <option value="Franelilla Oscura">Combo Medalla 3D + Franelilla Olímpica Dama Talla S + Dorsal Digital ($35.00) — [ÚLTIMA EN STOCK]</option>
+                            <option value="Franela Oscura">Combo Medalla 3D + Franela con Mangas Dama Talla S + Dorsal Digital ($40.00) — [ÚLTIMA EN STOCK]</option>
                         </select>
                     </div>
                     <div id="contenedor-talla-10k" class="hidden flex-col gap-2">
-                        <label class="text-[10px] font-bold uppercase text-slate-400">Talla Disponible (Caballero) <span class="req">*</span></label>
+                        <label class="text-[10px] font-bold uppercase text-slate-400">Talla Disponible (Dama) <span class="req">*</span></label>
                         <select id="tallaTextil10k" class="bg-white border rounded-xl px-4 py-3 font-bold text-sm text-[#001E50]">
-                            <option value="S" disabled class="text-slate-400 bg-slate-100">S (Agotada)</option>
+                            <option value="S" selected>S — Dama (Única disponible)</option>
                             <option value="M" disabled class="text-slate-400 bg-slate-100">M (Agotada)</option>
                             <option value="L" disabled class="text-slate-400 bg-slate-100">L (Agotada)</option>
-                            <option value="XL" selected>XL — Caballero (Única disponible)</option>
+                            <option value="XL" disabled class="text-slate-400 bg-slate-100">XL (Agotada)</option>
                         </select>
                     </div>
                 </div>
@@ -504,11 +504,11 @@
                         </div>
                         <div class="space-y-1.5 text-[11px] leading-relaxed" style="text-align: justify; text-justify: inter-word; hyphens: none; word-break: normal;">
                             <p class="font-bold text-white uppercase tracking-wider text-xs flex items-center gap-2">
-                                <span class="text-amber-400"><i class="fa-solid fa-clock"></i> Confección Textil Cerrada</span>
-                                <span class="bg-[#00D2FF]/20 text-[#00D2FF] text-[9px] px-2 py-0.5 rounded-full border border-[#00D2FF]/40 font-mono">CORTE EN TALLER EN CURSO</span>
+                                <span class="text-amber-400"><i class="fa-solid fa-clock"></i> Últimos Cupos de Cierre (Dorsal Digital)</span>
+                                <span class="bg-[#00D2FF]/20 text-[#00D2FF] text-[9px] px-2 py-0.5 rounded-full border border-[#00D2FF]/40 font-mono">STOCK LIBERADO</span>
                             </p>
                             <p class="text-slate-300">
-                                La lista oficial de confección para franelillas y franelas técnicas ha sido enviada a fábrica para garantizar la producción y entrega a tiempo. Actualmente están disponibles los últimos cupos para la <strong class="text-emerald-400 font-bold">Medalla 3D de Colección ($25.00 USD)</strong> y <strong class="text-cyan-400 font-bold">1 última unidad en stock físico de Franela con Mangas Caballero Talla XL ($40.00 USD)</strong> en pago completo hasta agotar inventario.
+                                La confección textil por pedido está cerrada. Quedan habilitados únicamente los últimos cupos de cierre con <strong class="text-white font-bold">Dorsal Digital</strong> en pago completo: <strong class="text-emerald-400 font-bold">Solo Medalla 3D ($25.00 USD)</strong> y los <strong class="text-cyan-400 font-bold">2 últimos combos liberados en stock físico (Dama Talla S)</strong>: <strong class="text-cyan-300 font-bold">Medalla 3D + Franelilla Olímpica ($35.00 USD)</strong> y <strong class="text-cyan-300 font-bold">Medalla 3D + Franela con Mangas ($40.00 USD)</strong>. Envíos nacionales Cobro a Destino por MRW o ZOOM.
                             </p>
                         </div>
                     </div>
@@ -533,7 +533,7 @@
                     <label id="card-pago-completo-10k" class="cursor-pointer flex items-start gap-3 bg-[#00D2FF]/15 border-2 border-[#00D2FF] p-4 rounded-2xl transition-all shadow-lg ring-2 ring-[#00D2FF]/30 active:scale-[0.99]">
                         <input type="radio" name="opcion10k" value="completo" onchange="actualizarTotal()" checked class="w-6 h-6 mt-0.5 accent-[#00D2FF] cursor-pointer">
                         <div>
-                            <span class="text-xs md:text-sm font-black text-white uppercase block">Pagar 100% Completo ($25)</span>
+                            <span id="label-pago-completo-10k" class="text-xs md:text-sm font-black text-white uppercase block">Pagar 100% Completo ($25)</span>
                             <span class="text-[#00D2FF] block font-bold text-[11px] mt-0.5">Saldas tu inscripción completa hoy.</span>
                         </div>
                     </label>
@@ -1337,8 +1337,8 @@
                     imgTextil.classList.remove('hidden');
                 }
                 if (tabPrenda) tabPrenda.className = activeTabClass;
-                if (badgeTexto) badgeTexto.innerText = "Kit + Franelilla Olímpica (Referencia)";
-                if (subLabel) subLabel.innerText = "Frontal & Dorsal · Confección Cerrada";
+                if (badgeTexto) badgeTexto.innerText = "Combo Medalla + Franelilla ($35)";
+                if (subLabel) subLabel.innerText = "Dama Talla S · Dorsal Digital · Última Disponible";
                 const optFranelilla = selectTipo ? selectTipo.querySelector('option[value="Franelilla Oscura"]') : null;
                 if (selectTipo && vista === 'prenda_franelilla' && optFranelilla && !optFranelilla.disabled && selectTipo.value !== "Franelilla Oscura") {
                     selectTipo.value = "Franelilla Oscura";
@@ -1350,8 +1350,8 @@
                     imgTextil.classList.remove('hidden');
                 }
                 if (tabPrenda) tabPrenda.className = activeTabClass;
-                if (badgeTexto) badgeTexto.innerText = "Kit + Franela con Mangas ($40)";
-                if (subLabel) subLabel.innerText = "Caballero Talla XL · ¡Última Disponible!";
+                if (badgeTexto) badgeTexto.innerText = "Combo Medalla + Franela ($40)";
+                if (subLabel) subLabel.innerText = "Dama Talla S · Dorsal Digital · Última Disponible";
                 const optFranela = selectTipo ? selectTipo.querySelector('option[value="Franela Oscura"]') : null;
                 if (selectTipo && optFranela && !optFranela.disabled && selectTipo.value !== "Franela Oscura") {
                     selectTipo.value = "Franela Oscura";
@@ -1378,8 +1378,8 @@
                     contTalla.classList.remove('hidden');
                     contTalla.classList.add('flex');
                 }
-                if (selectTalla && tipo === "Franela Oscura") {
-                    selectTalla.value = "XL";
+                if (selectTalla && (tipo === "Franelilla Oscura" || tipo === "Franela Oscura")) {
+                    selectTalla.value = "S";
                 }
                 if (autoSwitchVista) {
                     if (tipo === "Franelilla Oscura") {
@@ -1436,6 +1436,11 @@
                         }
                     }
 
+                    const labelPagoCompleto = document.getElementById('label-pago-completo-10k');
+                    if (labelPagoCompleto) {
+                        labelPagoCompleto.innerText = `Pagar 100% Completo ($${costoKitCompleto})`;
+                    }
+
                     document.getElementById('label-abono-dinamico').innerText = "Saldas tu inscripción completa hoy.";
                     if (cupon10kActivo) {
                         campoNota.innerText = `🎟️ Beneficio VIP (${cupon10kActivo}) activo: Precio especial aplicado sobre pago único de $${netoUSD.toFixed(2)} USD.`;
@@ -1458,10 +1463,14 @@
                 // Sincronizar estilos visuales de las tarjetas de selección en 10K
                 const cardInicial = document.getElementById('card-pago-inicial-10k');
                 const cardCompleto = document.getElementById('card-pago-completo-10k');
+                const radioInicialEl = document.querySelector('input[name="opcion10k"][value="inicial"]');
+                const inicialBloqueado = radioInicialEl ? radioInicialEl.disabled : false;
                 if (cardInicial && cardCompleto) {
                     if (tipoPago === "completo") {
                         cardCompleto.className = "cursor-pointer flex items-start gap-3 bg-[#00D2FF]/15 border-2 border-[#00D2FF] p-4 rounded-2xl transition-all shadow-lg ring-2 ring-[#00D2FF]/30 active:scale-[0.99]";
-                        cardInicial.className = "cursor-pointer flex items-start gap-3 bg-white/5 border border-white/20 p-4 rounded-2xl transition-all opacity-70 hover:opacity-100 active:scale-[0.99]";
+                        cardInicial.className = inicialBloqueado
+                            ? "cursor-not-allowed flex items-start gap-3 bg-slate-900/80 border border-white/10 p-4 rounded-2xl opacity-55 relative overflow-hidden select-none"
+                            : "cursor-pointer flex items-start gap-3 bg-white/5 border border-white/20 p-4 rounded-2xl transition-all opacity-70 hover:opacity-100 active:scale-[0.99]";
                     } else {
                         cardInicial.className = "cursor-pointer flex items-start gap-3 bg-[#00D2FF]/15 border-2 border-[#00D2FF] p-4 rounded-2xl transition-all shadow-lg ring-2 ring-[#00D2FF]/30 active:scale-[0.99]";
                         cardCompleto.className = "cursor-pointer flex items-start gap-3 bg-white/5 border border-white/20 p-4 rounded-2xl transition-all opacity-70 hover:opacity-100 active:scale-[0.99]";
@@ -1823,22 +1832,23 @@
                     let preTextil = document.getElementById('tipoTextil10k').value;
                     let costoKitCompleto = 25;
 
-                    // CANDADO OPERATIVO (Cierre de Confección Textil — Solo Medalla o Franela Caballero XL en stock)
+                    // CANDADO OPERATIVO (Últimos cupos de cierre con Dorsal Digital — Solo Medalla o Combos Dama Talla S)
                     const tallSeleccionada = document.getElementById('tallaTextil10k')?.value;
-                    if (preTextil !== "Solo Medalla" && !(preTextil === "Franela Oscura" && tallSeleccionada === "XL")) {
-                        alert("⚠️ CONFECCIÓN TEXTIL CERRADA:\n\nLa lista oficial de franelillas y demás tallas ya fue enviada a corte en taller.\n\nÚnicamente están disponibles 'Solo Medalla de Metal 3D ($25.00 USD)' o la última unidad en stock de 'Franela con Mangas Caballero Talla XL ($40.00 USD)'. Tu selección ha sido ajustada.");
+                    const esComboSValido = (preTextil === "Franelilla Oscura" || preTextil === "Franela Oscura") && tallSeleccionada === "S";
+                    if (preTextil !== "Solo Medalla" && !esComboSValido) {
+                        alert("⚠️ CONFECCIÓN TEXTIL CERRADA:\n\nÚnicamente están disponibles con Dorsal Digital: 'Solo Medalla de Metal 3D ($25.00 USD)', 'Combo Medalla 3D + Franelilla Olímpica Dama Talla S ($35.00 USD)' y 'Combo Medalla 3D + Franela con Mangas Dama Talla S ($40.00 USD)'. Tu selección ha sido ajustada.");
                         document.getElementById('tipoTextil10k').value = "Solo Medalla";
                         cambiarTipoKit10k();
                         return;
                     }
 
                     if (preTextil === "Solo Medalla") {
-                        kitTextilFinal = "Solo Medalla (Sin Prenda)";
+                        kitTextilFinal = "Solo Medalla (Dorsal Digital)";
                         costoKitCompleto = 25;
                     } else {
                         let tallTextil = document.getElementById('tallaTextil10k').value;
                         if (!tallTextil) return alert("⚠️ Selecciona tu talla de prenda.");
-                        kitTextilFinal = `${preTextil} Talla: ${tallTextil}`;
+                        kitTextilFinal = `${preTextil} Talla: ${tallTextil} Dama (Dorsal Digital)`;
                         costoKitCompleto = (preTextil === "Franela Oscura") ? 40 : 35;
                     }
 

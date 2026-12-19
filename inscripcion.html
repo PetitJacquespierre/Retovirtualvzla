@@ -215,23 +215,23 @@
                             <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500 shadow-[0_0_8px_#ef4444]"></span>
                         </span>
                         <span class="text-xs uppercase font-extrabold tracking-wider text-red-400">
-                            <span class="cupos-pct">98%</span> AGOTADO
+                            <span class="cupos-pct">96%</span> AGOTADO
                         </span>
                     </div>
                     <span class="text-[11px] font-bold text-white/90 bg-white/10 px-2.5 py-0.5 rounded-full border border-white/10 font-mono">
-                        <span class="cupos-restantes text-cyan-400 font-black">2</span> restantes
+                        <span class="cupos-restantes text-cyan-400 font-black">4</span> restantes
                     </span>
                 </div>
 
                 <!-- Barra de progreso -->
                 <div class="relative w-full rounded-full overflow-hidden bg-white/10 h-2.5 mb-2">
                     <div class="cupos-barra h-full rounded-full transition-all duration-1000 ease-out"
-                         style="width:98%;background:linear-gradient(90deg, #00D2FF 0%, #ff5757 100%);box-shadow: 0 0 10px rgba(255, 87, 87, 0.5);"></div>
+                         style="width:96%;background:linear-gradient(90deg, #00D2FF 0%, #ff5757 100%);box-shadow: 0 0 10px rgba(255, 87, 87, 0.5);"></div>
                 </div>
 
                 <!-- Microcopy persuasivo -->
                 <div class="flex items-center justify-between text-[10px] text-white/60 tracking-tight font-medium">
-                    <span class="cupos-meta-text">98 inscritos de 100 cupos</span>
+                    <span class="cupos-meta-text">96 inscritos de 100 cupos</span>
                     <span class="text-amber-400/90 font-semibold flex items-center gap-1">
                         <i class="fa-solid fa-stopwatch text-[9px]"></i> Cierre de lote oficial
                     </span>
@@ -361,23 +361,23 @@
                                 <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500 shadow-[0_0_8px_#ef4444]"></span>
                             </span>
                             <span class="text-xs uppercase font-extrabold tracking-wider text-red-400">
-                                <span class="cupos-pct">98%</span> AGOTADO
+                                <span class="cupos-pct">96%</span> AGOTADO
                             </span>
                         </div>
                         <span class="text-[11px] font-bold text-white/90 bg-white/10 px-2.5 py-0.5 rounded-full border border-white/10 font-mono">
-                            <span class="cupos-restantes text-cyan-400 font-black">2</span> restantes
+                            <span class="cupos-restantes text-cyan-400 font-black">4</span> restantes
                         </span>
                     </div>
 
                     <!-- Barra de progreso -->
                     <div class="relative w-full rounded-full overflow-hidden bg-white/10 h-2.5 mb-2">
                         <div class="cupos-barra h-full rounded-full transition-all duration-1000 ease-out"
-                             style="width:98%;background:linear-gradient(90deg, #00D2FF 0%, #ff5757 100%);box-shadow: 0 0 10px rgba(255, 87, 87, 0.5);"></div>
+                             style="width:96%;background:linear-gradient(90deg, #00D2FF 0%, #ff5757 100%);box-shadow: 0 0 10px rgba(255, 87, 87, 0.5);"></div>
                     </div>
 
                     <!-- Microcopy persuasivo -->
                     <div class="flex items-center justify-between text-[10px] text-white/60 tracking-tight font-medium">
-                        <span class="cupos-meta-text">98 inscritos de 100 cupos</span>
+                        <span class="cupos-meta-text">96 inscritos de 100 cupos</span>
                         <span class="text-amber-400/90 font-semibold flex items-center gap-1">
                             <i class="fa-solid fa-stopwatch text-[9px]"></i> Cierre de lote oficial
                         </span>
@@ -1039,13 +1039,15 @@
         // ========== MOTOR DE FOMO EN TIEMPO REAL (CONECTADO A GOOGLE SHEETS) ==========
         async function initCuposFOMO() {
             const CUPOS_TOTALES = 100;
+            const CUPOS_LIBERADOS_AJUSTE = 4;
             const elsRestantes = document.querySelectorAll('.cupos-restantes');
             const elsPct       = document.querySelectorAll('.cupos-pct');
             const elsBarra     = document.querySelectorAll('.cupos-barra');
             const elsMetaText  = document.querySelectorAll('.cupos-meta-text');
 
-            function renderCupos(inscritos) {
-                const totalInscritos = Math.max(0, parseInt(inscritos, 10) || 0);
+            function renderCupos(rawInscritos) {
+                const rawTotal = Math.max(0, parseInt(rawInscritos, 10) || 100);
+                const totalInscritos = Math.min(CUPOS_TOTALES, Math.max(0, rawTotal - CUPOS_LIBERADOS_AJUSTE));
                 const restantes = Math.max(0, CUPOS_TOTALES - totalInscritos);
                 const pct = Math.min(Math.round((totalInscritos / CUPOS_TOTALES) * 100), 100);
 
@@ -1060,7 +1062,7 @@
             }
 
             // 1. Render inmediato con caché o valor por defecto para cero parpadeo
-            const cachedInscritos = sessionStorage.getItem('rv_inscritos_10k') || '92';
+            const cachedInscritos = sessionStorage.getItem('rv_inscritos_10k') || '100';
             renderCupos(cachedInscritos);
 
             // 2. Consulta en vivo al backend conectado con Google Sheets
